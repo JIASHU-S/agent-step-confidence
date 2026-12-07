@@ -1,0 +1,108 @@
+{
+ "protocol": "main_confirmation_v1.1 (protocols/main_confirmation_v1.md, section 8)",
+ "heldout_manifest": {
+  "path": "manifests/heldout_v1/heldout_manifest.json",
+  "sha256": "0a782a753944a5c840c2e24d7940c85d893469152327edf28ea854c8c850074e"
+ },
+ "split": "final",
+ "output": "results/main_confirmation.json",
+ "scoring": {
+  "pca": 64,
+  "n_boot": 2000,
+  "draws": 1000,
+  "tune": 1000,
+  "chains": 4,
+  "few_shot": 50,
+  "few_shot_reps": 20,
+  "text_encoder": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+ },
+ "code": {
+  "scripts/07_preaction_features.py": "30a729c664297e9ee0170b658980b3eaa1c172712e88292716de458a80e67044",
+  "scripts/06_robustness.py": "9780c80e79c90e4c9fece07f1bc352f7b8c98d3b7798afc268b45725fd655770",
+  "scripts/16_review_checks.py": "9f1fbaad3ba542ecf294421dc68ffca1b6359285e427ccd55760591b5f439245",
+  "scripts/23_confirm_main.py": "8b63eaec01cb540ca0502f0e0207e13caf5c5afaba134723c2f710cb503b1c4a",
+  "agentconf/checkpoints.py": "2896d857ffe8913cdd83bb3fbc78ab0385e66f7d073295d76f8b1cf9fb3f7750",
+  "agentconf/io.py": "017d8eb3dd3ae4d2b0de449be51fbb746afcef28b0192d235040d4b7a3d9dff3",
+  "agentconf/metrics.py": "174cfaecf3fb1f928d573d4f43fd1ef1f8d212191cb470b6e526f740eb0aea53",
+  "agentconf/probes.py": "eb04f2b46ef165b13b2dc249eda934e099643f1e6f1d6a1f92c767e977704ad8",
+  "agentconf/runs.py": "7ee2fc3e4a721c23ec23496aa0a53b8bc1d6a7c0d2a80e85c0724617cba804db",
+  "agentconf/seqmodel.py": "48cea8849ae790d18be6dc9e60f037e9248fc1bdfae2e2e8782c7d9259ddaa32",
+  "agentconf/textbase.py": "47009a86009fc4f9f4cf53272c4b0d5012361684ab8900cd212147200a44fe9f"
+ },
+ "models": {
+  "runs/qwen7b": {
+   "target_run": "runs/qwen7b-final",
+   "model": "Qwen/Qwen2.5-7B-Instruct",
+   "layers": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    28
+   ],
+   "max_steps": 6,
+   "target_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+   "readouts": {
+    "action": [
+     "mean",
+     20
+    ],
+    "pre_step": 20,
+    "pre_action": 20,
+    "question_only": 20,
+    "trivia": [
+     "last",
+     20
+    ]
+   },
+   "train_inputs": {
+    "sha256": "60fb2f41df5334b04a53ff13f5e52caf3824cf2c2332a6e2ac0443a726515ad0",
+    "n_files": 1805
+   },
+   "target_inputs": {
+    "sha256": "52ce4eb7c88e054bebe5db3f04d202e1dcd3c92d84531eb0deb4b140dfce06f0",
+    "n_files": 1203
+   }
+  },
+  "runs/llama8b": {
+   "target_run": "runs/llama8b-final",
+   "model": "meta-llama/Llama-3.1-8B-Instruct",
+   "layers": [
+    0,
+    5,
+    9,
+    14,
+    18,
+    23,
+    27,
+    32
+   ],
+   "max_steps": 6,
+   "target_revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+   "readouts": {
+    "action": [
+     "last",
+     23
+    ],
+    "pre_step": 18,
+    "pre_action": 18,
+    "question_only": 18,
+    "trivia": [
+     "last",
+     14
+    ]
+   },
+   "train_inputs": {
+    "sha256": "c1217fbee656534b63f00f8a1eb2728f5f8c10d708eee8d5317c0b0fb317d0e1",
+    "n_files": 1805
+   },
+   "target_inputs": {
+    "sha256": "bde7d59246713a0daf12ce021d5c76278bda849b0f6f35c5fcb24c0970502252",
+    "n_files": 1203
+   }
+  }
+ }
+}
