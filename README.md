@@ -176,6 +176,34 @@ model and automatic label.
 .\scripts\python_local.ps1 scripts/24_label_audit.py score --out audit/label_audit_v1 --annotator A=audit/label_audit_v1/A --annotator B=audit/label_audit_v1/B
 ```
 
+### 13. Exploratory: a stronger text baseline (development data only)
+
+Written after the MC1 text baselines were fixed and not part of that protocol. It adds features from the document
+titles listed in the prompt and from paragraphs already read, and tries boosted trees. It fits on the development
+training split and scores the development test split; the held-out questions are not used.
+
+```powershell
+.\scripts\python_local.ps1 scripts/25_strong_text_baseline.py --run runs/qwen7b
+.\scripts\python_local.ps1 scripts/25_strong_text_baseline.py --run runs/llama8b
+```
+
+Needs the HotpotQA parquet file (`scripts/14_p0_datasets.py --download`). Step-correctness AUROC on the development
+test split, with 95% question-bootstrap intervals for the differences:
+
+| | Qwen | Llama |
+|---|---|---|
+| Text baseline selected in MC1 (TF-IDF) | 0.752 | 0.752 |
+| Stronger text baseline (boosted trees) | 0.827 | 0.857 |
+| Action probe | 0.835 | 0.878 |
+| Probe − stronger text | +0.007 [−0.020, 0.032] | +0.022 [−0.004, 0.046] |
+| Text + probe − text | +0.027 [0.012, 0.041] | +0.035 [0.019, 0.051] |
+| Text + probe − text + consistency | +0.009 [−0.007, 0.026] | +0.016 [−0.000, 0.032] |
+
+The probe's lead over text in MC1 (P2) therefore holds for the registered baselines, but depends on their strength.
+The probe still adds to the stronger text baseline. Its gain over adding sampling consistency instead is small, and
+both intervals include zero. The features were designed on development data, so these numbers are not a confirmation.
+Full output: `results/<model>/strong_text_baseline.json`.
+
 After an interruption, resume the interrupted command in the same environment and output directory. Each collector
 skips completed questions with valid checkpoints. The scorer retains completed read-outs and writes
 `results/source_swap_confirmation.json` after both models pass. Launching it again reports the existing result.
