@@ -1,0 +1,166 @@
+{
+ "protocol": "main_confirmation_v1.1 (protocols/main_confirmation_v1.md, section 8)",
+ "split": "final",
+ "frozen_sha256": "b4c1d6ccfaf50037533ee567a0ce35dfe9c5fa587594909facb8b06604fead75",
+ "models": [
+  "runs/qwen7b",
+  "runs/llama8b"
+ ],
+ "joint": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S5": true,
+  "S6": true
+ },
+ "framing": [
+  "P1 confirmed: report final-split numbers in the main table",
+  "P2 confirmed: the probe beats the strongest pre-specified text baseline",
+  "P3 confirmed: keep the pre-step detection claim",
+  "S6 confirmed: the pre-step signal goes beyond question difficulty and position",
+  "S5 confirmed: keep the error-association description"
+ ],
+ "flags": {
+  "runs/qwen7b": {
+   "P1": true,
+   "P2": true,
+   "P3": true,
+   "S1": true,
+   "S2": true,
+   "S3": true,
+   "S5": true,
+   "S6": true
+  },
+  "runs/llama8b": {
+   "P1": true,
+   "P2": true,
+   "P3": true,
+   "S1": true,
+   "S2": true,
+   "S3": true,
+   "S5": true,
+   "S6": true
+  }
+ },
+ "primary": {
+  "runs/qwen7b": {
+   "P1_probe_minus_consistency": {
+    "estimate": 0.08531563095457617,
+    "ci_lo": 0.05292505798380274,
+    "ci_hi": 0.11912980524394953,
+    "level": 0.9833333333333333,
+    "n_boot_valid": 2000
+   },
+   "P2_probe_minus_text_best": {
+    "estimate": 0.05291121150654632,
+    "ci_lo": 0.028023332599797123,
+    "ci_hi": 0.07979701868050017,
+    "level": 0.9833333333333333,
+    "n_boot_valid": 2000
+   },
+   "P3_prestep_minus_step_index": {
+    "estimate": 0.08253554817956443,
+    "ci_lo": 0.05827600849657002,
+    "ci_hi": 0.10734318077920273,
+    "level": 0.9833333333333333,
+    "n_boot_valid": 2000
+   }
+  },
+  "runs/llama8b": {
+   "P1_probe_minus_consistency": {
+    "estimate": 0.10938482548353279,
+    "ci_lo": 0.08345981182657279,
+    "ci_hi": 0.13579307677361532,
+    "level": 0.9833333333333333,
+    "n_boot_valid": 2000
+   },
+   "P2_probe_minus_text_best": {
+    "estimate": 0.08226569695429853,
+    "ci_lo": 0.05857999806381368,
+    "ci_hi": 0.10822286906431193,
+    "level": 0.9833333333333333,
+    "n_boot_valid": 2000
+   },
+   "P3_prestep_minus_step_index": {
+    "estimate": 0.10819544573951156,
+    "ci_lo": 0.08560802947269869,
+    "ci_hi": 0.13018732598215482,
+    "level": 0.9833333333333333,
+    "n_boot_valid": 2000
+   }
+  }
+ },
+ "secondary": {
+  "runs/qwen7b": {
+   "S1_search_probe_minus_consistency": {
+    "estimate": 0.10916707213638699,
+    "ci_lo": 0.07688551218793148,
+    "ci_hi": 0.14008526391650847,
+    "level": 0.95,
+    "n_boot_valid": 2000
+   },
+   "S2_within_question_probe_minus_consistency": {
+    "estimate": 0.06619537275064269,
+    "ci_lo": 0.017942073170731657,
+    "ci_hi": 0.11429718022762005,
+    "level": 0.95
+   },
+   "S3_probe_minus_step_index_type": {
+    "estimate": 0.12986418444075642,
+    "ci_lo": 0.10650792005897818,
+    "ci_hi": 0.1554826948794192,
+    "level": 0.95,
+    "n_boot_valid": 2000
+   },
+   "S6_prestep_minus_question_only_step_index": {
+    "estimate": 0.03746516893068619,
+    "ci_lo": 0.019150840113467734,
+    "ci_hi": 0.05481536616390957,
+    "level": 0.95,
+    "n_boot_valid": 2000
+   },
+   "S5_g_final_q95": {
+    "mean": -0.5843235805058101,
+    "q05": -0.8248263491907728,
+    "q95": -0.333655464630548
+   }
+  },
+  "runs/llama8b": {
+   "S1_search_probe_minus_consistency": {
+    "estimate": 0.12406166070246183,
+    "ci_lo": 0.10053574573967089,
+    "ci_hi": 0.14816476808394421,
+    "level": 0.95,
+    "n_boot_valid": 2000
+   },
+   "S2_within_question_probe_minus_consistency": {
+    "estimate": 0.09181532004197268,
+    "ci_lo": 0.050896018773264294,
+    "ci_hi": 0.13111604778468258,
+    "level": 0.95
+   },
+   "S3_probe_minus_step_index_type": {
+    "estimate": 0.15077862821693588,
+    "ci_lo": 0.12752299072330853,
+    "ci_hi": 0.1747660182730218,
+    "level": 0.95,
+    "n_boot_valid": 2000
+   },
+   "S6_prestep_minus_question_only_step_index": {
+    "estimate": 0.05040069446649931,
+    "ci_lo": 0.03466512913203405,
+    "ci_hi": 0.06671189298138214,
+    "level": 0.95,
+    "n_boot_valid": 2000
+   },
+   "S5_g_final_q95": {
+    "mean": -0.467624294677321,
+    "q05": -0.7159872704868576,
+    "q95": -0.21835772755481903
+   }
+  }
+ }
+}
