@@ -7,24 +7,24 @@
 - MC1 修订到 v1.1。P2 改为对比最强的预设文本基线，新增 S6（只看问题的对照），S4 改为描述性结果，LOO 降为辅助证据。
 - 审计抽样改为层内等概率抽样。
 
-MC1 v1.1 **还没冻结，也没评分**。
+MC1 v1.1 已完成。冻结提交为 `201a471`，单次评分结果提交为 `4d1a866`。
 
 ---
 
 **1. Windows 上的运行（按顺序；命令见 README 第 11、12 节）**
 
-- [ ] 1.1 对 final 轨迹做 pre-action 回放，需要 GPU，不读标签。
+- [x] 1.1 对 final 轨迹做 pre-action 回放。两个模型各完成 600 题，回放输入和特征哈希已收录于 `201a471`。
   - `scripts/07_preaction_features.py --run runs/qwen7b-final`
   - `scripts/07_preaction_features.py --run runs/llama8b-final`
-- [ ] 1.2 运行 `scripts/23_confirm_main.py --dev-check`。
+- [x] 1.2 运行 `scripts/23_confirm_main.py --dev-check`。编码器 revision 已记入 `201a471`。
   - 它在 legacy train 上拟合，在 legacy test 上评分，不读 final。
   - 首次运行会从 HuggingFace 下载 `sentence-transformers/all-MiniLM-L6-v2`。
   - 这一步只用来发现实现问题。不能据此改候选、C 网格或选择规则；要改就另起 v1.2 并写明原因。
-  - 把输出贴回对话，核对三个文本基线的 OOF AUROC 和最终选中项。
-- [ ] 1.3 运行 `scripts/23_confirm_main.py --freeze`。它会写 `manifests/main_confirmation/v1_frozen_inputs.json`，并记录编码器 commit。**冻结文件要先提交、推送，再做下一步**，提交时间就是预登记的证据。
-- [ ] 1.4 运行 `scripts/23_confirm_main.py`，只评分一次。
-  - 结果写入 `results/main_confirmation.json` 和 `runs/<m>-final/results/main_confirmation_model.json`。
-  - 两个文件都提交。
+  - 按 handcrafted / TF-IDF / embedding 的顺序，Qwen 的训练集 OOF AUROC 为 0.766 / 0.774 / 0.725，Llama 为 0.774 / 0.780 / 0.724。两个模型均选中 TF-IDF，在 legacy 测试集上的 AUROC 均为 0.752。
+- [x] 1.3 运行 `scripts/23_confirm_main.py --freeze`。冻结清单 `manifests/main_confirmation/v1_frozen_inputs.json` 随 `201a471` 推送到 `origin/main-nei4zu`，随后启动评分。
+- [x] 1.4 运行 `scripts/23_confirm_main.py`，对每个模型的 600 道 final 题各评分一次（`4d1a866`）。
+  - 联合判定写入 [`results/main_confirmation.json`](../results/main_confirmation.json)。P1–P3、S1–S3、S5 和 S6 均达到预设的双模型判据。
+  - 逐模型报告由脚本写入 `runs/<m>-final/results/main_confirmation_model.json`，并原样归档到 [`results/qwen7b-final/`](../results/qwen7b-final/main_confirmation_model.json) 和 [`results/llama8b-final/`](../results/llama8b-final/main_confirmation_model.json)。
 - [ ] 1.5 运行 `scripts/24_label_audit.py sample --runs runs/qwen7b runs/llama8b --out audit/label_audit_v1`。只抽一次，`key.json` 先不给标注者看。
 
 **2. 标签审计**
