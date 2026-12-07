@@ -26,3 +26,6 @@ data/submission_v2/**/*.part
 Jiashu*pytensor*/
 data/source_swap/**/*.parquet
 *.lock
+
+# open-retrieval datasets (pinned by sha256 in manifests/open_retrieval/)
+data/open_retrieval/
