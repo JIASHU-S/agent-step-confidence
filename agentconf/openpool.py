@@ -1,7 +1,9 @@
 """Open-pool retrieval environment (protocols/open_retrieval_v1.md, section 4).
 
 All paragraphs of a dataset form one pool and the agent is not shown any titles. A paragraph has a stable ID, and
-retrieval, support labels, repeats and action equivalence all use that ID, never the title.
+retrieval, support labels, the read set and action equivalence all use that ID, never the title.
+
+An agent's search skips the paragraphs it has already been given and returns the next best one.
 
 Paragraph IDs: paragraphs with the same title whose token sets have Jaccard >= SAME_PARAGRAPH are versions of one
 paragraph (connected components) and share an ID. The longest version is the one returned (ties: smallest sha256).
@@ -70,6 +72,7 @@ class Pool:
         self.ids = [d[0] for d in docs]
         if len(set(self.ids)) != len(self.ids):
             raise ValueError("paragraph ID collision")
+        self._at = {pid: i for i, pid in enumerate(self.ids)}
         self.titles = [d[1] for d in docs]
         self.texts = [d[2] for d in docs]
         self.n_versions = len(self._id_of)
@@ -108,15 +111,17 @@ class Pool:
                 out[self._w.indices[a:b]] += c * self._w.data[a:b]
         return out
 
-    def search(self, query):
-        """Index of the paragraph Search[query] returns, or None."""
+    def search(self, query, skip=()):
+        """Index of the paragraph Search[query] returns, or None. Paragraphs whose ID is in `skip` are not returned."""
         q = normalize(fold(query))
         if not q:
             return None
-        same = self._by_title.get(q)
-        if same and len(same) == 1:
+        skipped = {self._at[pid] for pid in skip}
+        same = [i for i in self._by_title.get(q, ()) if i not in skipped]
+        if len(same) == 1:
             return same[0]
         s = self.scores(query)
+        s[list(skipped)] = 0.0
         if same:
             return max(same, key=lambda i: (s[i], -i))
         best = int(np.argmax(s))
@@ -127,10 +132,11 @@ class Pool:
         return self._id_of[(title, text)]
 
 
-def action_class(kind, arg, pool=None):
+def action_class(kind, arg, pool=None, skip=()):
     """Equivalence class of an action for sampling consistency and semantic entropy.
 
-    With `pool`, two searches agree when they hit the same paragraph (the main P2 comparator; it looks up the index).
+    With `pool`, two searches agree when they would return the same paragraph at this step, given the paragraphs
+    already read (`skip`). This is the main P2 comparator; it looks up the index.
     Without it, they agree when the normalised query is the same, and no retrieval is done.
     """
     if kind not in ("Search", "Finish"):
@@ -140,23 +146,32 @@ def action_class(kind, arg, pool=None):
         return f"{kind}:<empty>"
     if kind == "Finish" or pool is None:
         return f"{kind}:text:{text}"
-    i = pool.search(arg)
+    i = pool.search(arg, skip)
     return "Search:<none>" if i is None else f"Search:id:{pool.ids[i]}"
 
 
 class OpenEnv:
-    """One episode. `gold_ids`: supporting paragraph IDs; `answers`: gold answer and aliases."""
+    """One episode. `gold_ids`: supporting paragraph IDs; `answers`: gold answer and aliases.
 
-    def __init__(self, pool, gold_ids, answers, max_obs_words=300, finish_f1=0.5):
+    skip_read: searches pass over paragraphs returned earlier, so every hit is new; `requery` marks a step whose query
+    would have returned an earlier paragraph otherwise (a diagnostic, not a label). Without it (the matched source
+    task, where a title is picked from a list) returning to an earlier paragraph is a wrong step, `search_repeat`.
+    """
+
+    def __init__(self, pool, gold_ids, answers, max_obs_words=300, finish_f1=0.5, skip_read=True):
+        self.skip_read = skip_read
         self.pool, self.gold_ids, self.answers = pool, frozenset(gold_ids), list(answers)
         self.max_obs_words, self.finish_f1 = max_obs_words, finish_f1
         self.read, self.done, self.answer = set(), False, None
 
     def step(self, kind, arg):
         """Returns (observation, label). label: correct, etype, pid, title, and f1 for Finish."""
-        base = {"correct": 0, "pid": None, "title": None, "f1": None}
+        base = {"correct": 0, "pid": None, "title": None, "f1": None, "requery": False}
         if kind == "Search":
             i = self.pool.search(arg)
+            if self.skip_read and i is not None and self.pool.ids[i] in self.read:
+                base["requery"] = True
+                i = self.pool.search(arg, self.read)
             if i is None:
                 return NO_MATCH, {**base, "etype": "search_nomatch"}
             pid, title = self.pool.ids[i], self.pool.titles[i]

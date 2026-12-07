@@ -3,7 +3,7 @@ agent. The two matched-source prompts differ only in the system line, the last q
 
 REACT_OPEN_SYSTEM = """Solve a question answering task by interleaving Thought, Action and Observation steps.
 Thought reasons about the current situation. Action is one of:
-(1) Search[query]: returns the single most relevant paragraph from a large collection of Wikipedia paragraphs.
+(1) Search[query]: returns the single most relevant paragraph, among those you have not been given yet, from a large collection of Wikipedia paragraphs.
 (2) Finish[answer]: gives the final answer and finishes the task. The answer is only the name, date, number or short phrase asked for, never a sentence; for a yes/no question it is yes or no.
 Write exactly one Thought and one Action per step, then stop and wait for the Observation.
 

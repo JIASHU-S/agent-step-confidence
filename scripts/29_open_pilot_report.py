@@ -17,6 +17,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from agentconf.io import read_jsonl, write_json, write_jsonl  # noqa: E402
 from agentconf.openrun import DATASETS, ROOT, shard_dirs  # noqa: E402
+from agentconf.text import normalize  # noqa: E402
 
 LIMITS = {"invalid_steps_max": 0.05, "unfinished_max": 0.30, "step_error": (0.15, 0.70)}
 P3_PER_100 = {"distractor_steps": 17, "distractor_groups": 14, "pairs": 280}  # for a 100-question pilot
@@ -40,6 +41,19 @@ def load_pilot(path):
     return metas, eps, steps, res
 
 
+def requeries(steps):
+    """Searches that would have returned an earlier paragraph again if read paragraphs were not skipped, and searches
+    that use an earlier query word for word."""
+    asked, n, same = {}, 0, 0
+    for s in steps:  # ordered by (qid, t) within a shard
+        if s["kind"] == "Search":
+            q = normalize(s["arg"])
+            seen = asked.setdefault(s["qid"], set())
+            n, same = n + s["requery"], same + (q in seen)
+            seen.add(q)
+    return {"requery_steps": n, "identical_queries": same}
+
+
 def report(dataset, eps, steps):
     n, etypes = len(eps), Counter(s["etype"] for s in steps)
     ok, dis = Counter(), Counter()
@@ -47,6 +61,7 @@ def report(dataset, eps, steps):
         ok[s["t"]] += s["etype"] == "search_ok"
         dis[s["t"]] += s["etype"] == "search_distractor"
     pairs = {t: ok[t] * dis[t] for t in sorted(set(ok) | set(dis))}
+    yes_no = [e for e in eps if normalize(e["gold"]) in ("yes", "no") and e["finished"]]
     wrong_par = {e["qid"]: set(e["gold_titles"]) for e in eps}
     distractors = [s for s in steps if s["etype"] == "search_distractor"]
     out = {
@@ -55,8 +70,10 @@ def report(dataset, eps, steps):
         "invalid_steps": etypes["invalid"] / len(steps), "unfinished": float(np.mean([not e["finished"] for e in eps])),
         "step_error": float(np.mean([1 - s["correct"] for s in steps])),
         "per_step": {t: {"search_ok": ok[t], "distractor": dis[t], "pairs": p} for t, p in pairs.items()},
-        "distractor_steps": len(distractors), "distractor_questions": len({s["qid"] for s in distractors}),
+        **requeries(steps), "distractor_steps": len(distractors), "distractor_questions": len({s["qid"] for s in distractors}),
         "distractor_groups": len({s["group"] for s in distractors}), "pairs": sum(pairs.values()),
+        "yes_no_questions": len(yes_no),
+        "yes_no_answered_otherwise": sum(normalize(e["answer"] or "") not in ("yes", "no") for e in yes_no),
         "right_page_wrong_paragraph": sum(s["title"] in wrong_par[s["qid"]] for s in distractors),
         "p_true_mass_median": float(np.median([s["p_true_mass"] for s in steps])),
         "verbalized_missing": float(np.mean([not np.isfinite(s["verbalized"]) for s in steps])),

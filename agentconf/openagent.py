@@ -28,12 +28,13 @@ def agreement(main, others):
     return float(np.mean([o == main for o in others])), float(-(p * np.log(p)).sum() + 0.0)
 
 
-def sampling_signals(kind, arg, samples, pool):
-    """samples: [{"text", "kind", "arg"}] in sampling order. k = all samples, and the first 5 separately."""
+def sampling_signals(kind, arg, samples, pool, read=()):
+    """samples: [{"text", "kind", "arg"}] in sampling order. k = all samples, and the first 5 separately.
+    read: IDs of the paragraphs returned in earlier steps."""
     out = {}
     for name, p in (("hit", pool), ("text", None)):
-        main = action_class(kind, arg, p)
-        others = [action_class(s["kind"], s["arg"], p) for s in samples]
+        main = action_class(kind, arg, p, read)
+        others = [action_class(s["kind"], s["arg"], p, read) for s in samples]
         out[f"consistency_{name}"], out[f"entropy_{name}"] = agreement(main, others)
         out[f"consistency_{name}_5"], out[f"entropy_{name}_5"] = agreement(main, others[:5])
     return out
@@ -102,7 +103,7 @@ def run_open_episode(model, tok, record, pool, gold, layers, max_steps=8, k_samp
                         max_new_tokens=max_new_tokens, stop_strings=STOP, sample_batch_size=k_samples)
         samples = [dict(zip(("text", "kind", "arg"), _cut_step(f"Thought {t}:" + r))) for r in raws]
         clock.lap("sampling")
-        signals = sampling_signals(kind, arg, samples, pool)
+        signals = sampling_signals(kind, arg, samples, pool, frozenset(env.read))
         clock.lap("grouping")
 
         shown = traj + step_text + "\n"
@@ -152,7 +153,7 @@ def matched_item(record, hop):
     paragraphs; for hop 2 the first supporting paragraph has been read."""
     pool = Pool(record["paragraphs"])
     gold = [pool.id_of(*record["paragraphs"][i]) for i in record["gold"]]
-    env, read = OpenEnv(pool, gold, record["answers"]), []
+    env, read = OpenEnv(pool, gold, record["answers"], skip_read=False), []
     if hop == 2:
         i = pool.ids.index(gold[0])
         text = " ".join(pool.texts[i].split()[:env.max_obs_words])

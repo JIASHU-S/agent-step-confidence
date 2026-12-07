@@ -61,7 +61,8 @@ def test_scripted_episode(tok, pool, monkeypatch):  # noqa: F811
     monkeypatch.setattr(openagent, "generate", fake)
     gold = [pool.id_of(*PARS[0]), pool.id_of(*PARS[1])]
     ep, steps, mean, last = openagent.run_open_episode(next(_models(tok)), tok, REC, pool, gold, [0, 2])
-    assert [s["etype"] for s in steps] == ["search_ok", "search_distractor", "search_repeat", "invalid", "finish_ok"]
+    assert [s["etype"] for s in steps] == ["search_ok", "search_distractor", "search_nomatch", "invalid", "finish_ok"]
+    assert [s["requery"] for s in steps] == [False, False, True, False, False]  # Osaka was read, nothing else matches
     assert ep["success"] == 1 and ep["finished"] and mean.shape == last.shape == (5, 2, 32)
     s = steps[0]
     assert s["consistency_hit"] == 0.4 and s["consistency_hit_5"] == 0.8  # same paragraph, different wording
@@ -211,11 +212,16 @@ def test_report_counts_pairs_within_a_step():
     s29 = script("29_open_pilot_report")
     cost = {"seconds": {"action": 1.0}, "prompt_tokens": 1, "action_tokens": 1, "sample_tokens": 1, "verbal_tokens": 1}
     kinds = [("a", 1, "search_ok", "T"), ("b", 1, "search_distractor", "T"), ("b", 2, "search_distractor", "U"),
-             ("c", 1, "search_repeat", "U"), ("c", 2, "finish_ok", None)]
+             ("c", 1, "search_nomatch", None), ("c", 2, "finish_ok", None)]
     steps = [{"qid": q, "t": t, "etype": e, "title": ti, "group": q, "correct": int(e.endswith("_ok")), "cost": cost,
-              "p_true_mass": 1.0, "verbalized": 0.5} for q, t, e, ti in kinds]
-    eps = [{"qid": q, "finished": True, "success": 0, "gold_titles": ["T"]} for q in "abc"]
+              "p_true_mass": 1.0, "verbalized": 0.5, "kind": "Finish" if e == "finish_ok" else "Search",
+              "arg": "Same query", "requery": q == "c" and t == 1} for q, t, e, ti in kinds]
+    eps = [{"qid": q, "finished": True, "success": 0, "gold_titles": ["T"], "gold": g, "answer": "No."}
+           for q, g in (("a", "yes"), ("b", "Paris"), ("c", "no"))]
+    eps[2]["answer"] = "Osaka"
     r = s29.report("musique", eps, steps)
     assert r["pairs"] == 1 and r["distractor_steps"] == 2 and r["distractor_questions"] == 1
     assert r["right_page_wrong_paragraph"] == 1 and r["step_error"] == pytest.approx(0.6)
     assert r["p3_required"]["distractor_steps"] == pytest.approx(0.51)
+    assert r["requery_steps"] == 1 and r["identical_queries"] == 1  # question b asks the same thing twice
+    assert r["yes_no_questions"] == 2 and r["yes_no_answered_otherwise"] == 1

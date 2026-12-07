@@ -49,20 +49,34 @@ def test_equal_scores_resolve_to_the_smallest_id():
     assert p.search("shared words") == 0
 
 
-def test_same_title_new_paragraph_is_a_distractor_then_a_repeat(pool):
+def test_read_paragraphs_are_skipped_and_the_next_best_is_returned(pool):
     env = OpenEnv(pool, [pool.id_of(*A)], ["x"])
-    kinds = [env.step("Search", q)[1] for q in ("flightless sea birds", "Allen Lane publisher London",
-                                                "paperback line founded 1935", "birds Southern Hemisphere")]
-    assert [k["etype"] for k in kinds] == ["search_ok", "search_distractor", "search_repeat", "search_repeat"]
-    assert [k["correct"] for k in kinds] == [1, 0, 0, 0]
-    assert kinds[0]["title"] == kinds[1]["title"] and kinds[0]["pid"] != kinds[1]["pid"]
+    steps = [env.step("Search", q)[1] for q in ("Allen Lane publisher London", "Penguin", "Penguin")]
+    # the same title is searched twice: B was read, so the supporting paragraph A comes next, then another page or none
+    assert [s["etype"] for s in steps[:2]] == ["search_distractor", "search_ok"]
+    assert steps[0]["title"] == steps[1]["title"] and steps[0]["pid"] != steps[1]["pid"]
+    assert steps[2]["requery"] and steps[2]["pid"] not in (steps[0]["pid"], steps[1]["pid"])
+    assert steps[2]["etype"] in ("search_distractor", "search_nomatch") and not steps[0]["requery"]
+    for _ in range(4):
+        s = env.step("Search", "Penguin")[1]
+    assert s["etype"] == "search_nomatch" and s["requery"]  # nothing with a matching word is left
+    assert OpenEnv(pool, [], ["x"]).step("Search", "Penguin")[1]["pid"] in {pool.id_of(*A), pool.id_of(*B)}  # per episode
 
 
 def test_a_version_of_the_supporting_paragraph_counts_as_support():
     p = Pool([A, A2, C])
     env = OpenEnv(p, [p.id_of(*A)], ["x"])  # the question's own context has the shorter version
     assert env.step("Search", "Penguin")[1]["etype"] == "search_ok"
-    assert env.step("Search", "exclusively Southern Hemisphere today")[1]["etype"] == "search_repeat"
+    again = env.step("Search", "exclusively Southern Hemisphere today")[1]
+    assert again["requery"] and again["pid"] != p.id_of(*A)  # both versions count as read
+
+
+def test_without_skipping_a_read_paragraph_is_a_repeat(pool):
+    env = OpenEnv(pool, [pool.id_of(*A)], ["x"], skip_read=False)
+    kinds = [env.step("Search", q)[1] for q in ("flightless sea birds", "Allen Lane publisher London",
+                                                "paperback line founded 1935", "birds Southern Hemisphere")]
+    assert [k["etype"] for k in kinds] == ["search_ok", "search_distractor", "search_repeat", "search_repeat"]
+    assert [k["correct"] for k in kinds] == [1, 0, 0, 0] and not any(k["requery"] for k in kinds)
 
 
 def test_finish_uses_the_best_alias_and_other_outcomes(pool):
@@ -78,8 +92,15 @@ def test_action_classes(pool, monkeypatch):
     q1, q2 = "flightless sea birds", "birds Southern Hemisphere"
     assert action_class("Search", q1, pool) == action_class("Search", q2, pool)
     assert action_class("Search", "xylophone", pool) == action_class("Search", "kazoo", pool) == "Search:<none>"
+    # with paragraphs read, the class is the paragraph this step would return
+    read = {pool.id_of(*C)}
+    env = OpenEnv(pool, [], ["x"])
+    env.read |= read
+    assert action_class("Search", "Emperor", pool, read) != action_class("Search", "Emperor", pool)
+    pid = env.step("Search", "emperor species")[1]["pid"]
+    assert action_class("Search", "emperor species", pool, read) == (f"Search:id:{pid}" if pid else "Search:<none>")
     calls = []
-    monkeypatch.setattr(Pool, "search", lambda self, q: calls.append(q))
+    monkeypatch.setattr(Pool, "search", lambda self, q, skip=(): calls.append(q))
     assert action_class("Search", q1) != action_class("Search", q2)
     assert action_class("Search", "The  Emperor!") == action_class("Search", "emperor")
     assert action_class("Finish", "the USA", pool) == action_class("Finish", "usa") != action_class("Search", "usa")
