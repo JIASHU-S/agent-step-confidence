@@ -1,0 +1,2235 @@
+{
+ "protocol": {
+  "path": "protocols/open_retrieval_v1.md",
+  "sha256": "c37dec2099f9fbb872f973e027b30061e883a409e04f0d10358dd0eac60b8c37"
+ },
+ "collection_code_sha256": "d698dce2cf99a686c10edee0622910a013082de2dabcfb8ddc5ab7e8dffdb9e4",
+ "questions_sha256": "f60f545d425a8a8cf7a254e273e67a8448378c9bbfc293624e6268373cfc303b",
+ "source_code_sha256": "fe1bcc96764aea42b9d9f27c65f471cad6ceba491c6b89d0f5098e41c6e76aa8",
+ "source_roles": [
+  "main"
+ ],
+ "analysis_code_sha256": "1fbd2fa8d03a65e602a65674d1e8de62863cf347b7fad0b0a4e590647afd96c6",
+ "analysis_code": {
+  "agentconf/checkpoints.py": "2896d857ffe8913cdd83bb3fbc78ab0385e66f7d073295d76f8b1cf9fb3f7750",
+  "agentconf/io.py": "017d8eb3dd3ae4d2b0de449be51fbb746afcef28b0192d235040d4b7a3d9dff3",
+  "agentconf/metrics.py": "174cfaecf3fb1f928d573d4f43fd1ef1f8d212191cb470b6e526f740eb0aea53",
+  "agentconf/openmethods.py": "d9e16abf940086ff34f84b72ffde4b7a372347b5151d20d4aab5f2845a98d993",
+  "agentconf/openquery.py": "8916f21a2ffc6c4f387e0b638b256e660bb680b244b9e04a1965f5988097f596",
+  "agentconf/openrun.py": "3e3f0e00a28cf730a75738a5fb1101d7edef5d36b7d105c02baba6e2136d6e67",
+  "agentconf/openscore.py": "5ef05f202e094dd056833260dc52095c0a79d7a9b59530de7bd86c4e668baedc",
+  "agentconf/opentext.py": "b4d757fde2fe93803d1e97a283710669983893933643df58b1da43a10d2f84be",
+  "agentconf/probes.py": "eb04f2b46ef165b13b2dc249eda934e099643f1e6f1d6a1f92c767e977704ad8",
+  "agentconf/text.py": "51664e9782ba8bc560937c7f55dc8073ee0b9c506276e60afbeea3d71c48c104",
+  "agentconf/textbase.py": "1bfc8a4b930c6ca4d084a5570a8ecde51d8dbd6ec22a6aa510e3201c67a32b9c",
+  "scripts/33_open_confirm.py": "6014147264cf84a233c2f64a534f89a93bab94e5c69c62765f069238d9f19b75"
+ },
+ "scoring": {
+  "n_boot": 2000,
+  "level": 0.9833333333333333,
+  "margin": 0.01,
+  "datasets": [
+   "hotpot",
+   "musique",
+   "2wiki"
+  ],
+  "p3_datasets": [
+   "hotpot",
+   "musique"
+  ],
+  "text_encoder": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "deberta": "microsoft/deberta-v3-base@8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+  "deberta_settings": {
+   "max_length": 512,
+   "max_question": 120,
+   "max_current": 180,
+   "batch_size": 16,
+   "micro_batch": 4,
+   "lr": 2e-05,
+   "weight_decay": 0.01,
+   "warmup_epochs": 0.5,
+   "max_grad_norm": 1.0,
+   "epochs": 8,
+   "seed": 0
+  }
+ },
+ "test_questions": {
+  "hotpot": 600,
+  "musique": 600,
+  "2wiki": 600
+ },
+ "models": {
+  "qwen2.5-7b": {
+   "model": "Qwen/Qwen2.5-7B-Instruct",
+   "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+   "environment": {
+    "gpu": "NVIDIA A800-SXM4-80GB",
+    "torch": "2.6.0+cu124",
+    "transformers": "4.57.6",
+    "layers": [
+     0,
+     4,
+     8,
+     12,
+     16,
+     20,
+     24,
+     28
+    ]
+   },
+   "train": {
+    "hotpot": "6e44b72eaee9e9e62b92f9b9a4b5bddf68b5ebb0a4bc0d58368172c9c3ffeb7b",
+    "musique": "338d2bc2427ab40601af154e6d1bc8f9d934edccbd76225d931df260cc44ab24",
+    "2wiki": "ae15f1147fb503d0306553bd8dd38853ade380a7d0eb3d297d1b18a028e6e3a5"
+   },
+   "sources": {
+    "source-query-main": "5836a23055dafda4260dca1f3d7bf4faa6a8137fb79c4ee660043544bb808fcc",
+    "source-trivia": "3ebb776d7a01bf22b923e27fd3e60d635d84f9355929fcca3180019f47f1d6c1"
+   },
+   "smaller_class": {
+    "ans": 1077,
+    "query": 397
+   },
+   "choices": {
+    "hotpot": {
+     "text": {
+      "selected": "tfidf",
+      "C": {
+       "Search": 0.1,
+       "Finish": 10.0
+      },
+      "oof_auroc": 0.7676402631759774,
+      "candidates": {
+       "handcrafted": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 0.1
+        },
+        "oof_auroc": 0.7650806534735106
+       },
+       "tfidf": {
+        "C": {
+         "Search": 0.1,
+         "Finish": 10.0
+        },
+        "oof_auroc": 0.7676402631759774
+       },
+       "embedding": {
+        "C": {
+         "Search": 0.1,
+         "Finish": 0.1
+        },
+        "oof_auroc": 0.7638652683295541
+       },
+       "trees": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 0.1
+        },
+        "oof_auroc": 0.75249518999519
+       },
+       "deberta": {
+        "C": {
+         "Search": 6,
+         "Finish": 6
+        },
+        "oof_auroc": 0.7281445406445406
+       }
+      }
+     },
+     "probe": {
+      "selected": "layer20",
+      "C": {
+       "Search": 1.0,
+       "Finish": 5.0
+      },
+      "oof_auroc": 0.8090556929842645,
+      "candidates": {
+       "layer0": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.7062783446712019
+       },
+       "layer4": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.7623063114134543
+       },
+       "layer8": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 20.0
+        },
+        "oof_auroc": 0.7808978389335531
+       },
+       "layer12": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 20.0
+        },
+        "oof_auroc": 0.7931697931697932
+       },
+       "layer16": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 20.0
+        },
+        "oof_auroc": 0.8012609084037654
+       },
+       "layer20": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8090556929842645
+       },
+       "layer24": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.8039536521679378
+       },
+       "layer28": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.7831697072768503
+       }
+      }
+     },
+     "pca_probe": {
+      "selected": "last20",
+      "oof_auroc": 0.7956349206349206
+     }
+    },
+    "musique": {
+     "text": {
+      "selected": "embedding",
+      "C": {
+       "Search": 0.1,
+       "Finish": 0.1
+      },
+      "oof_auroc": 0.8156492921431242,
+      "candidates": {
+       "handcrafted": {
+        "C": {
+         "Search": 0.01,
+         "Finish": 0.01
+        },
+        "oof_auroc": 0.8121100077639009
+       },
+       "tfidf": {
+        "C": {
+         "Search": 0.1,
+         "Finish": 0.1
+        },
+        "oof_auroc": 0.8141683999654938
+       },
+       "embedding": {
+        "C": {
+         "Search": 0.1,
+         "Finish": 0.1
+        },
+        "oof_auroc": 0.8156492921431242
+       },
+       "trees": {
+        "C": {
+         "Search": 0.01,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.8089834801445428
+       },
+       "deberta": {
+        "C": {
+         "Search": 5,
+         "Finish": 4
+        },
+        "oof_auroc": 0.807700279883829
+       }
+      }
+     },
+     "probe": {
+      "selected": "layer20",
+      "C": {
+       "Search": 1.0,
+       "Finish": 5.0
+      },
+      "oof_auroc": 0.8449759894180908,
+      "candidates": {
+       "layer0": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 20.0
+        },
+        "oof_auroc": 0.7799880665970153
+       },
+       "layer4": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8215500963298795
+       },
+       "layer8": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8388715026502699
+       },
+       "layer12": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 20.0
+        },
+        "oof_auroc": 0.8359995782572438
+       },
+       "layer16": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 20.0
+        },
+        "oof_auroc": 0.8425617517660478
+       },
+       "layer20": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8449759894180908
+       },
+       "layer24": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.8427822082067308
+       },
+       "layer28": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.8335637742142645
+       }
+      }
+     },
+     "pca_probe": {
+      "selected": "mean20",
+      "oof_auroc": 0.8429834945221366
+     }
+    },
+    "2wiki": {
+     "text": {
+      "selected": "tfidf",
+      "C": {
+       "Search": 0.1,
+       "Finish": 10.0
+      },
+      "oof_auroc": 0.8569491169543818,
+      "candidates": {
+       "handcrafted": {
+        "C": {
+         "Search": 10.0,
+         "Finish": 10.0
+        },
+        "oof_auroc": 0.8434382291139458
+       },
+       "tfidf": {
+        "C": {
+         "Search": 0.1,
+         "Finish": 10.0
+        },
+        "oof_auroc": 0.8569491169543818
+       },
+       "embedding": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.8554127382327179
+       },
+       "trees": {
+        "C": {
+         "Search": 0.1,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.8508263226097599
+       },
+       "deberta": {
+        "C": {
+         "Search": 4,
+         "Finish": 7
+        },
+        "oof_auroc": 0.8262810860105705
+       }
+      }
+     },
+     "probe": {
+      "selected": "layer24",
+      "C": {
+       "Search": 5.0,
+       "Finish": 20.0
+      },
+      "oof_auroc": 0.8900733168387421,
+      "candidates": {
+       "layer0": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.8155475885670234
+       },
+       "layer4": {
+        "C": {
+         "Search": 5.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8638350081245525
+       },
+       "layer8": {
+        "C": {
+         "Search": 5.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8800026324490081
+       },
+       "layer12": {
+        "C": {
+         "Search": 5.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8842333540690922
+       },
+       "layer16": {
+        "C": {
+         "Search": 5.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8856091220625866
+       },
+       "layer20": {
+        "C": {
+         "Search": 5.0,
+         "Finish": 20.0
+        },
+        "oof_auroc": 0.8888025334187835
+       },
+       "layer24": {
+        "C": {
+         "Search": 5.0,
+         "Finish": 20.0
+        },
+        "oof_auroc": 0.8900733168387421
+       },
+       "layer28": {
+        "C": {
+         "Search": 5.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8803677280554821
+       }
+      }
+     },
+     "pca_probe": {
+      "selected": "mean20",
+      "oof_auroc": 0.8860368950263949
+     }
+    },
+    "hotpot from the other datasets": {
+     "text": {
+      "selected": "tfidf",
+      "C": {
+       "Search": 0.1,
+       "Finish": 1.0
+      },
+      "oof_auroc": 0.8584155005059683,
+      "candidates": {
+       "handcrafted": {
+        "C": {
+         "Search": 10.0,
+         "Finish": 10.0
+        },
+        "oof_auroc": 0.8108501232702613
+       },
+       "tfidf": {
+        "C": {
+         "Search": 0.1,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.8584155005059683
+       },
+       "embedding": {
+        "C": {
+         "Search": 0.1,
+         "Finish": 0.1
+        },
+        "oof_auroc": 0.8499273109546557
+       },
+       "trees": {
+        "C": {
+         "Search": 0.1,
+         "Finish": 0.01
+        },
+        "oof_auroc": 0.8358709751503005
+       },
+       "deberta": {
+        "C": {
+         "Search": 4,
+         "Finish": 6
+        },
+        "oof_auroc": 0.8487470305768288
+       }
+      }
+     },
+     "probe": {
+      "selected": "layer20",
+      "C": {
+       "Search": 1.0,
+       "Finish": 5.0
+      },
+      "oof_auroc": 0.887275657017543,
+      "candidates": {
+       "layer0": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.8230687165008658
+       },
+       "layer4": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8612854618476904
+       },
+       "layer8": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8766726359366278
+       },
+       "layer12": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8778730427082077
+       },
+       "layer16": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8828225753858261
+       },
+       "layer20": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.887275657017543
+       },
+       "layer24": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8857373140531841
+       },
+       "layer28": {
+        "C": {
+         "Search": 5.0,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.8813609935511291
+       }
+      }
+     }
+    },
+    "musique from the other datasets": {
+     "text": {
+      "selected": "tfidf",
+      "C": {
+       "Search": 0.1,
+       "Finish": 10.0
+      },
+      "oof_auroc": 0.8146236004001162,
+      "candidates": {
+       "handcrafted": {
+        "C": {
+         "Search": 10.0,
+         "Finish": 10.0
+        },
+        "oof_auroc": 0.7895495330084471
+       },
+       "tfidf": {
+        "C": {
+         "Search": 0.1,
+         "Finish": 10.0
+        },
+        "oof_auroc": 0.8146236004001162
+       },
+       "embedding": {
+        "C": {
+         "Search": 0.1,
+         "Finish": 0.1
+        },
+        "oof_auroc": 0.8088459121026049
+       },
+       "trees": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 0.01
+        },
+        "oof_auroc": 0.803160708629175
+       },
+       "deberta": {
+        "C": {
+         "Search": 4,
+         "Finish": 7
+        },
+        "oof_auroc": 0.7930360063644102
+       }
+      }
+     },
+     "probe": {
+      "selected": "layer20",
+      "C": {
+       "Search": 5.0,
+       "Finish": 5.0
+      },
+      "oof_auroc": 0.8606451395930033,
+      "candidates": {
+       "layer0": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.773860743759774
+       },
+       "layer4": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.8251459646848857
+       },
+       "layer8": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8394581616380221
+       },
+       "layer12": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8419891099687733
+       },
+       "layer16": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8501359549637537
+       },
+       "layer20": {
+        "C": {
+         "Search": 5.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8606451395930033
+       },
+       "layer24": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8544670624502071
+       },
+       "layer28": {
+        "C": {
+         "Search": 5.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8450731493604913
+       }
+      }
+     }
+    },
+    "2wiki from the other datasets": {
+     "text": {
+      "selected": "tfidf",
+      "C": {
+       "Search": 1.0,
+       "Finish": 0.1
+      },
+      "oof_auroc": 0.8185112301364188,
+      "candidates": {
+       "handcrafted": {
+        "C": {
+         "Search": 10.0,
+         "Finish": 0.1
+        },
+        "oof_auroc": 0.810669184446483
+       },
+       "tfidf": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 0.1
+        },
+        "oof_auroc": 0.8185112301364188
+       },
+       "embedding": {
+        "C": {
+         "Search": 0.1,
+         "Finish": 0.1
+        },
+        "oof_auroc": 0.8164660580593615
+       },
+       "trees": {
+        "C": {
+         "Search": 0.01,
+         "Finish": 0.1
+        },
+        "oof_auroc": 0.8070521261799781
+       },
+       "deberta": {
+        "C": {
+         "Search": 3,
+         "Finish": 2
+        },
+        "oof_auroc": 0.8162570650726482
+       }
+      }
+     },
+     "probe": {
+      "selected": "layer20",
+      "C": {
+       "Search": 1.0,
+       "Finish": 5.0
+      },
+      "oof_auroc": 0.8537910957890686,
+      "candidates": {
+       "layer0": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.7878443760542124
+       },
+       "layer4": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.8270695854170982
+       },
+       "layer8": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8386662918355873
+       },
+       "layer12": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8399831326014263
+       },
+       "layer16": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 20.0
+        },
+        "oof_auroc": 0.843827493859675
+       },
+       "layer20": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8537910957890686
+       },
+       "layer24": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.8530150474950433
+       },
+       "layer28": {
+        "C": {
+         "Search": 5.0,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.8462825141301453
+       }
+      }
+     }
+    }
+   }
+  },
+  "llama3.1-8b": {
+   "model": "meta-llama/Llama-3.1-8B-Instruct",
+   "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+   "environment": {
+    "gpu": "NVIDIA A800-SXM4-80GB",
+    "torch": "2.6.0+cu124",
+    "transformers": "4.57.6",
+    "layers": [
+     0,
+     5,
+     9,
+     14,
+     18,
+     23,
+     27,
+     32
+    ]
+   },
+   "train": {
+    "hotpot": "129b738cc2c94ca49009815e9483b1be78eae0d9d24d895fa06cd22e1a987832",
+    "musique": "0d8b3184560d3630c7b63f6b35918b10e70e03c81f6126741e7dfab32019a3d8",
+    "2wiki": "d55f2c5cfc280055aa7396409c7696ab94ec8e85188591d418f9707deb38a94c"
+   },
+   "sources": {
+    "source-query-main": "3852252978e12a58e4304a8c05bd527e9e104926b4998eaaa95afaa1f12b8f5d",
+    "source-trivia": "c0df734683903bb28623d614192d1caf897310841be173a4fe0c8180a3571624"
+   },
+   "smaller_class": {
+    "ans": 793,
+    "query": 478
+   },
+   "choices": {
+    "hotpot": {
+     "text": {
+      "selected": "trees",
+      "C": {
+       "Search": 0.01,
+       "Finish": 0.1
+      },
+      "oof_auroc": 0.8078135042792869,
+      "candidates": {
+       "handcrafted": {
+        "C": {
+         "Search": 0.01,
+         "Finish": 0.1
+        },
+        "oof_auroc": 0.8047917864754237
+       },
+       "tfidf": {
+        "C": {
+         "Search": 0.1,
+         "Finish": 0.1
+        },
+        "oof_auroc": 0.8046987584993742
+       },
+       "embedding": {
+        "C": {
+         "Search": 0.1,
+         "Finish": 0.1
+        },
+        "oof_auroc": 0.8048949629579514
+       },
+       "trees": {
+        "C": {
+         "Search": 0.01,
+         "Finish": 0.1
+        },
+        "oof_auroc": 0.8078135042792869
+       },
+       "deberta": {
+        "C": {
+         "Search": 2,
+         "Finish": 8
+        },
+        "oof_auroc": 0.773127600554785
+       }
+      }
+     },
+     "probe": {
+      "selected": "layer23",
+      "C": {
+       "Search": 5.0,
+       "Finish": 1.0
+      },
+      "oof_auroc": 0.840008795372281,
+      "candidates": {
+       "layer0": {
+        "C": {
+         "Search": 0.2,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.7488532187679713
+       },
+       "layer5": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 20.0
+        },
+        "oof_auroc": 0.7992456276851257
+       },
+       "layer9": {
+        "C": {
+         "Search": 5.0,
+         "Finish": 20.0
+        },
+        "oof_auroc": 0.8232214742397078
+       },
+       "layer14": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 0.2
+        },
+        "oof_auroc": 0.827039004093231
+       },
+       "layer18": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 0.2
+        },
+        "oof_auroc": 0.837216264673049
+       },
+       "layer23": {
+        "C": {
+         "Search": 5.0,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.840008795372281
+       },
+       "layer27": {
+        "C": {
+         "Search": 5.0,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.8391681607523425
+       },
+       "layer32": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.828968911741822
+       }
+      }
+     },
+     "pca_probe": {
+      "selected": "mean18",
+      "oof_auroc": 0.8324498494638205
+     }
+    },
+    "musique": {
+     "text": {
+      "selected": "embedding",
+      "C": {
+       "Search": 0.1,
+       "Finish": 0.01
+      },
+      "oof_auroc": 0.834797145566146,
+      "candidates": {
+       "handcrafted": {
+        "C": {
+         "Search": 0.01,
+         "Finish": 0.1
+        },
+        "oof_auroc": 0.8293229244639619
+       },
+       "tfidf": {
+        "C": {
+         "Search": 0.1,
+         "Finish": 0.1
+        },
+        "oof_auroc": 0.8326918758421079
+       },
+       "embedding": {
+        "C": {
+         "Search": 0.1,
+         "Finish": 0.01
+        },
+        "oof_auroc": 0.834797145566146
+       },
+       "trees": {
+        "C": {
+         "Search": 0.01,
+         "Finish": 10.0
+        },
+        "oof_auroc": 0.8310185762762613
+       },
+       "deberta": {
+        "C": {
+         "Search": 3,
+         "Finish": 7
+        },
+        "oof_auroc": 0.8166991034150073
+       }
+      }
+     },
+     "probe": {
+      "selected": "layer14",
+      "C": {
+       "Search": 5.0,
+       "Finish": 1.0
+      },
+      "oof_auroc": 0.8654841808473476,
+      "candidates": {
+       "layer0": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 20.0
+        },
+        "oof_auroc": 0.8107793968428232
+       },
+       "layer5": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8460481228271537
+       },
+       "layer9": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 0.2
+        },
+        "oof_auroc": 0.8541469135186386
+       },
+       "layer14": {
+        "C": {
+         "Search": 5.0,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.8654841808473476
+       },
+       "layer18": {
+        "C": {
+         "Search": 5.0,
+         "Finish": 0.2
+        },
+        "oof_auroc": 0.8612975531047791
+       },
+       "layer23": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 0.2
+        },
+        "oof_auroc": 0.8580673935825142
+       },
+       "layer27": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.8562178751434701
+       },
+       "layer32": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 0.2
+        },
+        "oof_auroc": 0.8481170051732454
+       }
+      }
+     },
+     "pca_probe": {
+      "selected": "mean14",
+      "oof_auroc": 0.8570620623118252
+     }
+    },
+    "2wiki": {
+     "text": {
+      "selected": "tfidf",
+      "C": {
+       "Search": 1.0,
+       "Finish": 10.0
+      },
+      "oof_auroc": 0.8744343200457543,
+      "candidates": {
+       "handcrafted": {
+        "C": {
+         "Search": 10.0,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.8477842003853565
+       },
+       "tfidf": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 10.0
+        },
+        "oof_auroc": 0.8744343200457543
+       },
+       "embedding": {
+        "C": {
+         "Search": 0.1,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.8588284941669027
+       },
+       "trees": {
+        "C": {
+         "Search": 0.01,
+         "Finish": 10.0
+        },
+        "oof_auroc": 0.8566046431565912
+       },
+       "deberta": {
+        "C": {
+         "Search": 4,
+         "Finish": 7
+        },
+        "oof_auroc": 0.8562319190640391
+       }
+      }
+     },
+     "probe": {
+      "selected": "layer18",
+      "C": {
+       "Search": 5.0,
+       "Finish": 5.0
+      },
+      "oof_auroc": 0.910289406029107,
+      "candidates": {
+       "layer0": {
+        "C": {
+         "Search": 5.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8458983691759259
+       },
+       "layer5": {
+        "C": {
+         "Search": 5.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8851829332622589
+       },
+       "layer9": {
+        "C": {
+         "Search": 5.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8933342772900668
+       },
+       "layer14": {
+        "C": {
+         "Search": 5.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.90276135107972
+       },
+       "layer18": {
+        "C": {
+         "Search": 5.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.910289406029107
+       },
+       "layer23": {
+        "C": {
+         "Search": 5.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.908933162310584
+       },
+       "layer27": {
+        "C": {
+         "Search": 5.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.9079697711737824
+       },
+       "layer32": {
+        "C": {
+         "Search": 5.0,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.8929636354550149
+       }
+      }
+     },
+     "pca_probe": {
+      "selected": "mean18",
+      "oof_auroc": 0.8965617764155187
+     }
+    },
+    "hotpot from the other datasets": {
+     "text": {
+      "selected": "tfidf",
+      "C": {
+       "Search": 1.0,
+       "Finish": 10.0
+      },
+      "oof_auroc": 0.866722266984668,
+      "candidates": {
+       "handcrafted": {
+        "C": {
+         "Search": 10.0,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.8352762945789136
+       },
+       "tfidf": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 10.0
+        },
+        "oof_auroc": 0.866722266984668
+       },
+       "embedding": {
+        "C": {
+         "Search": 0.1,
+         "Finish": 0.1
+        },
+        "oof_auroc": 0.8594810094784864
+       },
+       "trees": {
+        "C": {
+         "Search": 0.1,
+         "Finish": 0.1
+        },
+        "oof_auroc": 0.8481951892786025
+       },
+       "deberta": {
+        "C": {
+         "Search": 4,
+         "Finish": 7
+        },
+        "oof_auroc": 0.8513069032194026
+       }
+      }
+     },
+     "probe": {
+      "selected": "layer18",
+      "C": {
+       "Search": 5.0,
+       "Finish": 5.0
+      },
+      "oof_auroc": 0.8975377450928744,
+      "candidates": {
+       "layer0": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 20.0
+        },
+        "oof_auroc": 0.8363950476530584
+       },
+       "layer5": {
+        "C": {
+         "Search": 5.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8780251388113325
+       },
+       "layer9": {
+        "C": {
+         "Search": 5.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8898611858948943
+       },
+       "layer14": {
+        "C": {
+         "Search": 5.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8974057682742146
+       },
+       "layer18": {
+        "C": {
+         "Search": 5.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8975377450928744
+       },
+       "layer23": {
+        "C": {
+         "Search": 5.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8966638145625883
+       },
+       "layer27": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8933910112696002
+       },
+       "layer32": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8850850668229686
+       }
+      }
+     }
+    },
+    "musique from the other datasets": {
+     "text": {
+      "selected": "tfidf",
+      "C": {
+       "Search": 1.0,
+       "Finish": 10.0
+      },
+      "oof_auroc": 0.8396583202425193,
+      "candidates": {
+       "handcrafted": {
+        "C": {
+         "Search": 0.1,
+         "Finish": 0.1
+        },
+        "oof_auroc": 0.8135454742551549
+       },
+       "tfidf": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 10.0
+        },
+        "oof_auroc": 0.8396583202425193
+       },
+       "embedding": {
+        "C": {
+         "Search": 0.1,
+         "Finish": 0.1
+        },
+        "oof_auroc": 0.832317131152841
+       },
+       "trees": {
+        "C": {
+         "Search": 0.1,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.8204355532564747
+       },
+       "deberta": {
+        "C": {
+         "Search": 5,
+         "Finish": 8
+        },
+        "oof_auroc": 0.8213012586199684
+       }
+      }
+     },
+     "probe": {
+      "selected": "layer23",
+      "C": {
+       "Search": 5.0,
+       "Finish": 1.0
+      },
+      "oof_auroc": 0.8831442297086044,
+      "candidates": {
+       "layer0": {
+        "C": {
+         "Search": 0.2,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.7902146006002122
+       },
+       "layer5": {
+        "C": {
+         "Search": 5.0,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.8478458162011662
+       },
+       "layer9": {
+        "C": {
+         "Search": 5.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8661945098456869
+       },
+       "layer14": {
+        "C": {
+         "Search": 5.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.874167671457968
+       },
+       "layer18": {
+        "C": {
+         "Search": 5.0,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.8820358529822333
+       },
+       "layer23": {
+        "C": {
+         "Search": 5.0,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.8831442297086044
+       },
+       "layer27": {
+        "C": {
+         "Search": 5.0,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.8817779671138464
+       },
+       "layer32": {
+        "C": {
+         "Search": 5.0,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.8685402062326222
+       }
+      }
+     }
+    },
+    "2wiki from the other datasets": {
+     "text": {
+      "selected": "tfidf",
+      "C": {
+       "Search": 1.0,
+       "Finish": 0.01
+      },
+      "oof_auroc": 0.8358029443647672,
+      "candidates": {
+       "handcrafted": {
+        "C": {
+         "Search": 0.1,
+         "Finish": 0.01
+        },
+        "oof_auroc": 0.8273400019982816
+       },
+       "tfidf": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 0.01
+        },
+        "oof_auroc": 0.8358029443647672
+       },
+       "embedding": {
+        "C": {
+         "Search": 0.1,
+         "Finish": 0.01
+        },
+        "oof_auroc": 0.8341867792052164
+       },
+       "trees": {
+        "C": {
+         "Search": 0.01,
+         "Finish": 0.1
+        },
+        "oof_auroc": 0.8299246134123542
+       },
+       "deberta": {
+        "C": {
+         "Search": 3,
+         "Finish": 5
+        },
+        "oof_auroc": 0.8311849716685622
+       }
+      }
+     },
+     "probe": {
+      "selected": "layer18",
+      "C": {
+       "Search": 1.0,
+       "Finish": 0.2
+      },
+      "oof_auroc": 0.8658598578087872,
+      "candidates": {
+       "layer0": {
+        "C": {
+         "Search": 0.2,
+         "Finish": 0.2
+        },
+        "oof_auroc": 0.8029836726601546
+       },
+       "layer5": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.844845325790394
+       },
+       "layer9": {
+        "C": {
+         "Search": 5.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8570530105304435
+       },
+       "layer14": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.8631045467799946
+       },
+       "layer18": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 0.2
+        },
+        "oof_auroc": 0.8658598578087872
+       },
+       "layer23": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 0.2
+        },
+        "oof_auroc": 0.8651939727062279
+       },
+       "layer27": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 0.2
+        },
+        "oof_auroc": 0.8630600709170767
+       },
+       "layer32": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 0.2
+        },
+        "oof_auroc": 0.8557744860767059
+       }
+      }
+     }
+    }
+   }
+  },
+  "qwen3-8b": {
+   "model": "Qwen/Qwen3-8B",
+   "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+   "environment": {
+    "gpu": "NVIDIA A800-SXM4-80GB",
+    "torch": "2.6.0+cu124",
+    "transformers": "4.57.6",
+    "layers": [
+     0,
+     5,
+     10,
+     15,
+     21,
+     26,
+     31,
+     36
+    ]
+   },
+   "train": {
+    "hotpot": "b117cf88be4b08383a6fbc6f1b650f249910ccab65081782fefe2162d1a949c4",
+    "musique": "1e2bc18da12f84de33d03bb35e3866031d1205730ea28e008cc91db1399854d0",
+    "2wiki": "da6588d9d943b10caec3bc61ce15feb8cacd5464f7406e6d966780b2a0c0b9aa"
+   },
+   "sources": {
+    "source-query-main": "6df811e7299397919ffab43b9b0b39db010dccd0c5030377f9f55a47f7a0301f",
+    "source-trivia": "5c1c17cea05789f41bd7d5703cff4f4e699c10d93f8aa18bc26373aa64f02b49"
+   },
+   "smaller_class": {
+    "ans": 1055,
+    "query": 307
+   },
+   "choices": {
+    "hotpot": {
+     "text": {
+      "selected": "tfidf",
+      "C": {
+       "Search": 0.01,
+       "Finish": 10.0
+      },
+      "oof_auroc": 0.7727025202520251,
+      "candidates": {
+       "handcrafted": {
+        "C": {
+         "Search": 0.01,
+         "Finish": 0.1
+        },
+        "oof_auroc": 0.7664491449144916
+       },
+       "tfidf": {
+        "C": {
+         "Search": 0.01,
+         "Finish": 10.0
+        },
+        "oof_auroc": 0.7727025202520251
+       },
+       "embedding": {
+        "C": {
+         "Search": 0.01,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.7689626462646264
+       },
+       "trees": {
+        "C": {
+         "Search": 0.1,
+         "Finish": 0.1
+        },
+        "oof_auroc": 0.7524819981998199
+       },
+       "deberta": {
+        "C": {
+         "Search": 3,
+         "Finish": 5
+        },
+        "oof_auroc": 0.7525191269126912
+       }
+      }
+     },
+     "probe": {
+      "selected": "layer26",
+      "C": {
+       "Search": 1.0,
+       "Finish": 1.0
+      },
+      "oof_auroc": 0.8159653465346536,
+      "candidates": {
+       "layer0": {
+        "C": {
+         "Search": 0.2,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.7094813231323133
+       },
+       "layer5": {
+        "C": {
+         "Search": 0.2,
+         "Finish": 20.0
+        },
+        "oof_auroc": 0.7668406840684068
+       },
+       "layer10": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 20.0
+        },
+        "oof_auroc": 0.7749437443744375
+       },
+       "layer15": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 20.0
+        },
+        "oof_auroc": 0.7856120612061206
+       },
+       "layer21": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 20.0
+        },
+        "oof_auroc": 0.8054207920792079
+       },
+       "layer26": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.8159653465346536
+       },
+       "layer31": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.8094104410441044
+       },
+       "layer36": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.8059653465346535
+       }
+      }
+     },
+     "pca_probe": {
+      "selected": "mean26",
+      "oof_auroc": 0.794050405040504
+     }
+    },
+    "musique": {
+     "text": {
+      "selected": "embedding",
+      "C": {
+       "Search": 0.1,
+       "Finish": 0.1
+      },
+      "oof_auroc": 0.8194221946287578,
+      "candidates": {
+       "handcrafted": {
+        "C": {
+         "Search": 0.01,
+         "Finish": 0.1
+        },
+        "oof_auroc": 0.8102037913242781
+       },
+       "tfidf": {
+        "C": {
+         "Search": 0.1,
+         "Finish": 0.1
+        },
+        "oof_auroc": 0.8157622199680665
+       },
+       "embedding": {
+        "C": {
+         "Search": 0.1,
+         "Finish": 0.1
+        },
+        "oof_auroc": 0.8194221946287578
+       },
+       "trees": {
+        "C": {
+         "Search": 0.01,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.8022962252938416
+       },
+       "deberta": {
+        "C": {
+         "Search": 6,
+         "Finish": 5
+        },
+        "oof_auroc": 0.8052416208117354
+       }
+      }
+     },
+     "probe": {
+      "selected": "layer26",
+      "C": {
+       "Search": 1.0,
+       "Finish": 20.0
+      },
+      "oof_auroc": 0.8623062493435842,
+      "candidates": {
+       "layer0": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.7991760071577566
+       },
+       "layer5": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8361679413872275
+       },
+       "layer10": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8416333085612564
+       },
+       "layer15": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8476371028103236
+       },
+       "layer21": {
+        "C": {
+         "Search": 5.0,
+         "Finish": 20.0
+        },
+        "oof_auroc": 0.8585811316540614
+       },
+       "layer26": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 20.0
+        },
+        "oof_auroc": 0.8623062493435842
+       },
+       "layer31": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 20.0
+        },
+        "oof_auroc": 0.8577183188844323
+       },
+       "layer36": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8447628328443174
+       }
+      }
+     },
+     "pca_probe": {
+      "selected": "mean21",
+      "oof_auroc": 0.8582886527491023
+     }
+    },
+    "2wiki": {
+     "text": {
+      "selected": "embedding",
+      "C": {
+       "Search": 0.1,
+       "Finish": 1.0
+      },
+      "oof_auroc": 0.8573721452300079,
+      "candidates": {
+       "handcrafted": {
+        "C": {
+         "Search": 0.1,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.8483561466092913
+       },
+       "tfidf": {
+        "C": {
+         "Search": 0.1,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.8566149613143007
+       },
+       "embedding": {
+        "C": {
+         "Search": 0.1,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.8573721452300079
+       },
+       "trees": {
+        "C": {
+         "Search": 0.01,
+         "Finish": 10.0
+        },
+        "oof_auroc": 0.8433455798055851
+       },
+       "deberta": {
+        "C": {
+         "Search": 8,
+         "Finish": 5
+        },
+        "oof_auroc": 0.8242782313179087
+       }
+      }
+     },
+     "probe": {
+      "selected": "layer26",
+      "C": {
+       "Search": 5.0,
+       "Finish": 5.0
+      },
+      "oof_auroc": 0.8872631356301246,
+      "candidates": {
+       "layer0": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8319344982590102
+       },
+       "layer5": {
+        "C": {
+         "Search": 5.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8664085842615947
+       },
+       "layer10": {
+        "C": {
+         "Search": 5.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8752903871413819
+       },
+       "layer15": {
+        "C": {
+         "Search": 5.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8779938536573226
+       },
+       "layer21": {
+        "C": {
+         "Search": 5.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8841846320103945
+       },
+       "layer26": {
+        "C": {
+         "Search": 5.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8872631356301246
+       },
+       "layer31": {
+        "C": {
+         "Search": 5.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8842095159888449
+       },
+       "layer36": {
+        "C": {
+         "Search": 5.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8690818345179885
+       }
+      }
+     },
+     "pca_probe": {
+      "selected": "mean31",
+      "oof_auroc": 0.8742079340787863
+     }
+    },
+    "hotpot from the other datasets": {
+     "text": {
+      "selected": "tfidf",
+      "C": {
+       "Search": 1.0,
+       "Finish": 0.1
+      },
+      "oof_auroc": 0.8611101796407186,
+      "candidates": {
+       "handcrafted": {
+        "C": {
+         "Search": 10.0,
+         "Finish": 0.1
+        },
+        "oof_auroc": 0.8217765611633874
+       },
+       "tfidf": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 0.1
+        },
+        "oof_auroc": 0.8611101796407186
+       },
+       "embedding": {
+        "C": {
+         "Search": 0.1,
+         "Finish": 0.1
+        },
+        "oof_auroc": 0.8601669803250642
+       },
+       "trees": {
+        "C": {
+         "Search": 10.0,
+         "Finish": 0.1
+        },
+        "oof_auroc": 0.843859366980325
+       },
+       "deberta": {
+        "C": {
+         "Search": 3,
+         "Finish": 6
+        },
+        "oof_auroc": 0.8487050470487596
+       }
+      }
+     },
+     "probe": {
+      "selected": "layer26",
+      "C": {
+       "Search": 5.0,
+       "Finish": 5.0
+      },
+      "oof_auroc": 0.8970976903336185,
+      "candidates": {
+       "layer0": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8272744225834046
+       },
+       "layer5": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8728260051325919
+       },
+       "layer10": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8811558597091531
+       },
+       "layer15": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8851445680068435
+       },
+       "layer21": {
+        "C": {
+         "Search": 5.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.893822754491018
+       },
+       "layer26": {
+        "C": {
+         "Search": 5.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8970976903336185
+       },
+       "layer31": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8944598802395208
+       },
+       "layer36": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8789721129170232
+       }
+      }
+     }
+    },
+    "musique from the other datasets": {
+     "text": {
+      "selected": "embedding",
+      "C": {
+       "Search": 0.1,
+       "Finish": 0.1
+      },
+      "oof_auroc": 0.8129614717526829,
+      "candidates": {
+       "handcrafted": {
+        "C": {
+         "Search": 0.01,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.7937457324277233
+       },
+       "tfidf": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 0.1
+        },
+        "oof_auroc": 0.8087786954892471
+       },
+       "embedding": {
+        "C": {
+         "Search": 0.1,
+         "Finish": 0.1
+        },
+        "oof_auroc": 0.8129614717526829
+       },
+       "trees": {
+        "C": {
+         "Search": 0.1,
+         "Finish": 0.1
+        },
+        "oof_auroc": 0.7986774784257713
+       },
+       "deberta": {
+        "C": {
+         "Search": 3,
+         "Finish": 3
+        },
+        "oof_auroc": 0.8017595111009954
+       }
+      }
+     },
+     "probe": {
+      "selected": "layer26",
+      "C": {
+       "Search": 1.0,
+       "Finish": 5.0
+      },
+      "oof_auroc": 0.8523394072129192,
+      "candidates": {
+       "layer0": {
+        "C": {
+         "Search": 0.2,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.7529300910563534
+       },
+       "layer5": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 20.0
+        },
+        "oof_auroc": 0.81513382958544
+       },
+       "layer10": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8355283198935151
+       },
+       "layer15": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8391527014503943
+       },
+       "layer21": {
+        "C": {
+         "Search": 5.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8488088320169996
+       },
+       "layer26": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8523394072129192
+       },
+       "layer31": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.8491855386139073
+       },
+       "layer36": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.8354666051823572
+       }
+      }
+     }
+    },
+    "2wiki from the other datasets": {
+     "text": {
+      "selected": "deberta",
+      "C": {
+       "Search": 4,
+       "Finish": 4
+      },
+      "oof_auroc": 0.8141355085294736,
+      "candidates": {
+       "handcrafted": {
+        "C": {
+         "Search": 0.1,
+         "Finish": 0.1
+        },
+        "oof_auroc": 0.8025118744359968
+       },
+       "tfidf": {
+        "C": {
+         "Search": 0.1,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.8109475733660829
+       },
+       "embedding": {
+        "C": {
+         "Search": 0.1,
+         "Finish": 0.1
+        },
+        "oof_auroc": 0.8112535958647605
+       },
+       "trees": {
+        "C": {
+         "Search": 0.01,
+         "Finish": 0.01
+        },
+        "oof_auroc": 0.8010156975084066
+       },
+       "deberta": {
+        "C": {
+         "Search": 4,
+         "Finish": 4
+        },
+        "oof_auroc": 0.8141355085294736
+       }
+      }
+     },
+     "probe": {
+      "selected": "layer26",
+      "C": {
+       "Search": 1.0,
+       "Finish": 5.0
+      },
+      "oof_auroc": 0.8601204090099128,
+      "candidates": {
+       "layer0": {
+        "C": {
+         "Search": 0.2,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.776814819842306
+       },
+       "layer5": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 20.0
+        },
+        "oof_auroc": 0.8263948822757151
+       },
+       "layer10": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8336406275790528
+       },
+       "layer15": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.839764290387239
+       },
+       "layer21": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 20.0
+        },
+        "oof_auroc": 0.857990701253367
+       },
+       "layer26": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8601204090099128
+       },
+       "layer31": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 5.0
+        },
+        "oof_auroc": 0.8540192360441492
+       },
+       "layer36": {
+        "C": {
+         "Search": 1.0,
+         "Finish": 1.0
+        },
+        "oof_auroc": 0.8449188819496123
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

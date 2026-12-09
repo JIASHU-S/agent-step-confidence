@@ -10,3 +10,5 @@ pymc>=5.10
 arviz
 matplotlib
 pytest
+sentencepiece
+protobuf
