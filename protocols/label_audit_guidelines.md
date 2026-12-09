@@ -59,3 +59,18 @@ there.
 - Spend about one minute per step; do not search the web.
 - Use `notes` freely, especially for `UNCLEAR`, `F-GOLD-ISSUE` and `I-VALID`.
 - Save as CSV (UTF-8). Do not reorder, delete or add rows or columns.
+
+## OR1: open-retrieval study (protocols/open_retrieval_v1.md, section 8)
+
+The same step codes, with these differences.
+
+- `Search[query]` searches the whole paragraph collection of the dataset and returns the best-matching paragraph the
+  agent has not seen yet in this episode. A returned paragraph is therefore always new, and `S-REPEAT` is not used.
+  `No matching document.` is `S-UNHELPFUL`.
+- Judge whether the paragraph helps answer the question, whether or not you think the dataset lists it as
+  supporting. A paragraph that states a needed fact is `S-USEFUL` even when another paragraph would state it too.
+- There is only a step sheet (`audit/or1_v1/annotate_steps.csv`, 243 rows, from `scripts/34_open_audit.py sample`),
+  no episode sheet and no invalid steps. `history` lists the earlier actions and the titles they returned.
+- One annotator (the author). Do not open `key.json` before scoring.
+- Repeat coding: at least five days after finishing the first sheet, code `audit/or1_v1/repeat/annotate_repeat.csv`
+  (50 of the same steps, new IDs, new order) without looking at the first sheet or its notes.
