@@ -7,6 +7,13 @@ Code audit/or1_v1/annotate_steps.csv (codes in protocols/label_audit_guidelines.
 days later, without looking at the first sheet, code audit/or1_v1/repeat/annotate_repeat.csv. Then:
     python scripts/34_open_audit.py score
 
+Second annotator (added after the test split was scored; open_retrieval_v1_results.md, section 8): the same 50 steps
+as the repeat set, with new IDs and a new order, written by
+    python scripts/34_open_audit.py second
+to audit/or1_v1/second/annotate_second.csv (mapping in second/key_second.json, which the annotator does not get).
+`score` adds agreement and Cohen's kappa between the author's first pass and the second annotator, and between the
+author's repeat and the second annotator, once that sheet holds codes.
+
 Strata (disjoint; per model x dataset, steps of other kinds are not sampled):
     distractor   Search, etype search_distractor, not requery      10 per model and dataset
     search_ok    Search, etype search_ok, not requery              5
@@ -42,7 +49,7 @@ MODELS = ["qwen2.5-7b", "llama3.1-8b", "qwen3-8b"]
 DATASETS = ["hotpot", "musique", "2wiki"]
 QUOTA = {"distractor": 10, "search_ok": 5, "requery": 4, "finish_mid": 4, "finish_end": 4}  # per model and dataset
 N_REPEAT = 50
-SALT, REPEAT_SALT = "or1-audit-v1", "or1-audit-v1-repeat"
+SALT, REPEAT_SALT, SECOND_SALT = "or1-audit-v1", "or1-audit-v1-repeat", "or1-audit-v1-second"
 FLAG_SHARE = 0.20  # S-USEFUL + S-PARTIAL among distractors at or above this limits the reading of P3
 CODES = {"Search": {"S-USEFUL": 1, "S-PARTIAL": None, "S-UNHELPFUL": 0, "S-REPEAT": 0, "UNCLEAR": None},
          "Finish": {"F-CORRECT": 1, "F-PARTIAL": None, "F-WRONG": 0, "F-GOLD-ISSUE": None, "UNCLEAR": None}}
@@ -131,6 +138,26 @@ def draw(root):
     return key, sheet, population
 
 
+def second(args):
+    """Blank sheet of the 50 repeat steps for an independent second annotator; drawn from the runs again and checked."""
+    key = json.loads((args.out / "key.json").read_text(encoding="utf-8"))
+    path, kpath = args.out / "second" / "annotate_second.csv", args.out / "second" / "key_second.json"
+    if kpath.exists() and not args.force:
+        raise SystemExit(f"{kpath} exists: the second annotator's sheet is written once")
+    again, sheet, _ = draw(args.runs_root)
+    if [r["item_id"] for r in again] != [r["item_id"] for r in key["steps"]]:
+        raise SystemExit("the runs no longer give the drawn sample")
+    rows, mapping = [], []
+    for r in key["repeat"]:
+        sid = sha(SECOND_SALT + "-item", r["item_id"])[:10]
+        mapping.append({"second_id": sid, "item_id": r["item_id"]})
+        rows.append({**sheet[r["item_id"]], "item_id": sid})
+    rows.sort(key=lambda r: sha(SECOND_SALT + "-order", r["item_id"]))
+    write_csv(path, rows)
+    write_json(kpath, {"written": date.today().isoformat(), "steps": mapping})
+    print(f"{len(rows)} steps -> {path} (give the annotator this file only)")
+
+
 def sample(args):
     if (args.out / "key.json").exists() and not args.force:
         raise SystemExit(f"{args.out / 'key.json'} exists: the audit sample is drawn once")
@@ -172,6 +199,32 @@ def kappa(a, b):
     ca, cb = Counter(a), Counter(b)
     pe = sum(ca[c] * cb[c] for c in set(a) | set(b)) / len(a) ** 2
     return float((po - pe) / (1 - pe)) if pe < 1 else float("nan")
+
+
+def kappa_ci(a, b, n_boot=2000, seed=0):
+    """95% percentile interval of Cohen's kappa, resampling items."""
+    rng, n, reps = np.random.default_rng(seed), len(a), []
+    for _ in range(n_boot if n else 0):
+        i = rng.integers(0, n, n)
+        reps.append(kappa([a[j] for j in i], [b[j] for j in i]))
+    reps = [x for x in reps if np.isfinite(x)]
+    return [float(np.percentile(reps, 2.5)), float(np.percentile(reps, 97.5))] if reps else [float("nan")] * 2
+
+
+HELPFUL = {"S-USEFUL": 1, "S-PARTIAL": 1, "S-UNHELPFUL": 0, "S-REPEAT": 0}
+
+
+def compare(x, y, kinds):
+    """Agreement of two codings {item: code} of the same items: all codes, and useful-or-partial on Search steps."""
+    both = sorted(i for i in x if x[i] and y.get(i))
+    a, b = [x[i] for i in both], [y[i] for i in both]
+    srch = [i for i in both if kinds[i] == "Search" and x[i] in HELPFUL and y[i] in HELPFUL]
+    ha, hb = [HELPFUL[x[i]] for i in srch], [HELPFUL[y[i]] for i in srch]
+    return {"n": len(both), "agreement": share(sum(u == v for u, v in zip(a, b)), len(both)),
+            "kappa": kappa(a, b), "kappa_ci95": kappa_ci(a, b),
+            "search_useful_or_partial": {"n": len(srch), "agreement": share(sum(u == v for u, v in zip(ha, hb)), len(srch)),
+                                         "kappa": kappa(ha, hb), "kappa_ci95": kappa_ci(ha, hb)},
+            "differ": [{"item_id": i, "a": x[i], "b": y[i]} for i in both if x[i] != y[i]]}
 
 
 def read_codes(path, kinds):
@@ -237,13 +290,21 @@ def score(args):
     repeat_path = args.repeat or args.out / "repeat" / "annotate_repeat.csv"
     back = {r["repeat_id"]: r["item_id"] for r in key_all["repeat"]}
     rep = read_codes(repeat_path, {rid: kinds[iid] for rid, iid in back.items()}) if Path(repeat_path).exists() else {}
+    rep = {back[rid]: c for rid, c in rep.items()}
     if any(rep.values()):  # the repeat sheet is written blank at sampling and scored once it holds codes
-        pairs = [(codes[back[rid]], c) for rid, c in rep.items() if c and codes.get(back[rid])]
-        a, b = [p[0] for p in pairs], [p[1] for p in pairs]
-        res["repeat"] = {"n": len(pairs), "missing_codes": sum(1 for c in rep.values() if not c),
-                         "agreement": share(sum(x == y for x, y in pairs), len(pairs)), "kappa": kappa(a, b),
-                         "changed": [{"item_id": back[rid], "first": codes[back[rid]], "repeat": c}
-                                     for rid, c in sorted(rep.items()) if c and codes.get(back[rid]) not in (None, "", c)]}
+        res["repeat"] = {**compare(codes, rep, kinds), "missing_codes": sum(1 for c in rep.values() if not c)}
+    second_path = args.second or args.out / "second" / "annotate_second.csv"
+    kpath = args.out / "second" / "key_second.json"
+    if Path(second_path).exists() and kpath.exists():
+        sback = {r["second_id"]: r["item_id"] for r in json.loads(kpath.read_text(encoding="utf-8"))["steps"]}
+        sec = read_codes(second_path, {sid: kinds[iid] for sid, iid in sback.items()})
+        sec = {sback[sid]: c for sid, c in sec.items()}
+        if any(sec.values()):
+            res["second_annotator"] = {"missing_codes": sum(1 for c in sec.values() if not c),
+                                       "code_counts": dict(Counter(c for c in sec.values() if c)),
+                                       "vs_first": compare(codes, sec, kinds)}
+            if any(rep.values()):
+                res["second_annotator"]["vs_repeat"] = compare(rep, sec, kinds)
     write_json(args.out / "audit_results.json", res)
     if res["missing_codes"]:
         print(f"{len(res['missing_codes'])} of {len(key)} steps have no code yet")
@@ -251,8 +312,10 @@ def score(args):
         u = r["useful_or_partial"]
         print(f"{d}: useful or partial {u['k']}/{u['n']} = {u['share']:.3f} "
               f"[{u['wilson95'][0]:.3f}, {u['wilson95'][1]:.3f}]" + ("  -> limits the reading of P3" if r["limits_P3_reading"] else ""))
-    if "repeat" in res:
-        print(f"repeat: agreement {res['repeat']['agreement']['share']:.3f} on {res['repeat']['n']}, kappa {res['repeat']['kappa']:.3f}")
+    for name, r in [("repeat", res.get("repeat")), ("second annotator", res.get("second_annotator", {}).get("vs_first"))]:
+        if r:
+            print(f"{name}: agreement {r['agreement']['share']:.3f} on {r['n']}, kappa {r['kappa']:.3f} "
+                  f"[{r['kappa_ci95'][0]:.3f}, {r['kappa_ci95'][1]:.3f}]")
     print("->", args.out / "audit_results.json")
 
 
@@ -263,12 +326,17 @@ def main():
     s.add_argument("--runs-root", type=Path, default=ROOT / "runs/open")
     s.add_argument("--out", type=Path, default=ROOT / "audit/or1_v1")
     s.add_argument("--force", action="store_true", help="draw again (only if the first draw was never shown)")
+    t = sub.add_parser("second")
+    t.add_argument("--runs-root", type=Path, default=ROOT / "runs/open")
+    t.add_argument("--out", type=Path, default=ROOT / "audit/or1_v1")
+    t.add_argument("--force", action="store_true", help="write again (only if the first sheet was never handed out)")
     c = sub.add_parser("score")
     c.add_argument("--out", type=Path, default=ROOT / "audit/or1_v1")
     c.add_argument("--first", type=Path, help="filled first sheet (default: annotate_steps.csv in --out)")
     c.add_argument("--repeat", type=Path, help="filled repeat sheet (default: repeat/annotate_repeat.csv in --out)")
+    c.add_argument("--second", type=Path, help="second annotator's filled sheet (default: second/annotate_second.csv)")
     args = ap.parse_args()
-    (sample if args.cmd == "sample" else score)(args)
+    {"sample": sample, "second": second, "score": score}[args.cmd](args)
 
 
 if __name__ == "__main__":

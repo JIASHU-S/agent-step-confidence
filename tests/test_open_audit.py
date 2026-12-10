@@ -146,7 +146,7 @@ def test_score(tmp_path):
         return c
 
     _fill(out / "annotate_steps.csv", code)
-    au.score(Namespace(out=out, first=None, repeat=None))
+    au.score(Namespace(out=out, first=None, repeat=None, second=None))
     res = json.loads((out / "audit_results.json").read_text(encoding="utf-8"))
     dc = res["distractor_check"]
     assert dc["hotpot"]["useful_or_partial"]["k"] == 7 and dc["hotpot"]["n_decisive"] == 30
@@ -164,11 +164,50 @@ def test_score(tmp_path):
     changed = sorted(back)[:5]
     _fill(out / "repeat/annotate_repeat.csv",
           lambda r: "UNCLEAR" if r["item_id"] in changed else first[back[r["item_id"]]])
-    au.score(Namespace(out=out, first=None, repeat=None))
+    au.score(Namespace(out=out, first=None, repeat=None, second=None))
     rep = json.loads((out / "audit_results.json").read_text(encoding="utf-8"))["repeat"]
     n_same = sum(first[back[r]] == "UNCLEAR" for r in changed)
-    assert rep["n"] == 50 and rep["agreement"]["k"] == 45 + n_same and len(rep["changed"]) == 5 - n_same
+    assert rep["n"] == 50 and rep["agreement"]["k"] == 45 + n_same and len(rep["differ"]) == 5 - n_same
     assert 0 < rep["kappa"] < 1
+
+
+def test_second_annotator(tmp_path):
+    out, key = _sample(tmp_path)
+    ns = Namespace(runs_root=tmp_path / "runs", out=out, force=False)
+    au.second(ns)
+    with pytest.raises(SystemExit):
+        au.second(ns)
+    sheet = out / "second/annotate_second.csv"
+    smap = {r["second_id"]: r["item_id"] for r in json.loads((out / "second/key_second.json").read_text(encoding="utf-8"))["steps"]}
+    rows = au.read_csv(sheet)
+    rep_ids = {r["repeat_id"] for r in key["repeat"]}
+    # the same 50 steps as the repeat set, with ids of their own, blank, and blinded like the first sheet
+    assert sorted(smap.values()) == sorted(r["item_id"] for r in key["repeat"])
+    assert {r["item_id"] for r in rows} == set(smap) and not set(smap) & (rep_ids | {r["item_id"] for r in key["steps"]})
+    assert all(not r["code"] and not r["notes"] for r in rows)
+    first_rows = {r["item_id"]: r for r in au.read_csv(out / "annotate_steps.csv")}
+    assert all({k: v for k, v in r.items() if k != "item_id"} == {k: v for k, v in first_rows[smap[r["item_id"]]].items() if k != "item_id"}
+               for r in rows)
+    info = {r["item_id"]: r for r in key["steps"]}
+    auto = lambda iid: ("S-USEFUL" if info[iid]["auto_label"] else "S-UNHELPFUL") if info[iid]["kind"] == "Search" \
+        else ("F-CORRECT" if info[iid]["auto_label"] else "F-WRONG")  # noqa: E731
+    _fill(out / "annotate_steps.csv", lambda r: auto(r["item_id"]))
+    flip = sorted(i for i in smap if info[smap[i]]["kind"] == "Search")[:4]  # 2 to PARTIAL, 2 to UNCLEAR
+    def second_code(r):
+        iid, c = smap[r["item_id"]], auto(smap[r["item_id"]])
+        if r["item_id"] in flip[:2]:
+            return "S-PARTIAL"
+        return "UNCLEAR" if r["item_id"] in flip[2:] else c
+    _fill(sheet, second_code)
+    au.score(Namespace(out=out, first=None, repeat=None, second=None))
+    res = json.loads((out / "audit_results.json").read_text(encoding="utf-8"))["second_annotator"]["vs_first"]
+    assert res["n"] == 50 and res["agreement"]["k"] == 46 and len(res["differ"]) == 4
+    lo, hi = res["kappa_ci95"]
+    assert lo <= res["kappa"] <= hi <= 1
+    helpful = res["search_useful_or_partial"]
+    n_search = sum(info[i]["kind"] == "Search" for i in smap.values())
+    n_partial_on_useful = sum(info[smap[i]]["auto_label"] for i in flip[:2])
+    assert helpful["n"] == n_search - 2 and helpful["agreement"]["k"] == n_search - 2 - (2 - n_partial_on_useful)
 
 
 def test_score_refuses_bad_sheets(tmp_path):
@@ -177,10 +216,10 @@ def test_score_refuses_bad_sheets(tmp_path):
     finish = next(r["item_id"] for r in key["steps"] if r["kind"] == "Finish")
     _fill(sheet, lambda r: "S-USEFUL" if r["item_id"] == finish else "")
     with pytest.raises(SystemExit):
-        au.score(Namespace(out=out, first=None, repeat=None))
+        au.score(Namespace(out=out, first=None, repeat=None, second=None))
     rows = au.read_csv(sheet)[1:]
     for r in rows:
         r["code"] = ""
     au.write_csv(sheet, rows)
     with pytest.raises(SystemExit):
-        au.score(Namespace(out=out, first=None, repeat=None))
+        au.score(Namespace(out=out, first=None, repeat=None, second=None))

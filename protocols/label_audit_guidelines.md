@@ -71,6 +71,9 @@ The same step codes, with these differences.
   supporting. A paragraph that states a needed fact is `S-USEFUL` even when another paragraph would state it too.
 - There is only a step sheet (`audit/or1_v1/annotate_steps.csv`, 243 rows, from `scripts/34_open_audit.py sample`),
   no episode sheet and no invalid steps. `history` lists the earlier actions and the titles they returned.
-- One annotator (the author). Do not open `key.json` before scoring.
+- The author codes all 243 steps. Do not open `key.json` before scoring.
+- A second annotator codes 50 of them independently (`audit/or1_v1/second/annotate_second.csv`, own IDs and
+  order), with the English page `scripts/annotate_audit_en.html`. They see only that sheet and the page, and the two
+  annotators do not discuss items until both have finished.
 - Repeat coding: at least five days after finishing the first sheet, code `audit/or1_v1/repeat/annotate_repeat.csv`
   (50 of the same steps, new IDs, new order) without looking at the first sheet or its notes.

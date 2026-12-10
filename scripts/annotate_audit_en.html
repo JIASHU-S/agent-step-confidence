@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OR1 step label audit</title>
+<style>
+  :root {
+    --bg: #f6f5f2; --panel: #fff; --ink: #1f2328; --muted: #6a6f76; --line: #dedbd4;
+    --accent: #2f5d8a; --accent-soft: #e6eef6; --done: #2e7d4f; --warn: #a1560f; --warn-soft: #fbefe2;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.55 "Segoe UI", system-ui, sans-serif; }
+  header { position: sticky; top: 0; z-index: 2; background: var(--panel); border-bottom: 1px solid var(--line);
+           padding: 10px 20px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  header h1 { font-size: 16px; margin: 0 12px 0 0; font-weight: 600; }
+  button { font: inherit; border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+           border-radius: 6px; padding: 5px 12px; cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  button:disabled { opacity: .45; cursor: default; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  #file-name { color: var(--muted); font-size: 13px; }
+  #status { margin-left: auto; font-size: 13px; color: var(--muted); }
+  #progress { height: 4px; background: var(--line); }
+  #progress > div { height: 100%; background: var(--done); width: 0; transition: width .2s; }
+  .banner { margin: 12px 20px 0; padding: 8px 14px; border-radius: 6px; background: var(--warn-soft);
+            color: var(--warn); font-size: 14px; display: none; }
+  main { padding: 16px 20px 40px; max-width: 1500px; margin: 0 auto; }
+  #empty { text-align: center; color: var(--muted); padding: 80px 0; }
+  #empty p { margin: 6px 0; }
+  #item { display: none; }
+  .nav { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .nav .pos { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .nav .id { color: var(--muted); font-size: 13px; font-family: Consolas, monospace; }
+  .tag { font-size: 12px; padding: 1px 8px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); }
+  .tag.coded { background: #e3f1e8; color: var(--done); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+  @media (max-width: 1000px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+  .card + .card { margin-top: 16px; }
+  .label { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 4px; }
+  .question { font-size: 17px; font-weight: 600; }
+  .gold { margin-top: 10px; }
+  .gold b { background: #fff4c2; padding: 0 4px; border-radius: 3px; }
+  pre { white-space: pre-wrap; word-break: break-word; margin: 0; font: 14px/1.55 Consolas, monospace; }
+  .action { margin-top: 10px; font-family: Consolas, monospace; font-size: 15px; }
+  .action .kind { font-weight: 700; color: var(--accent); }
+  .para-title { font-weight: 600; margin-bottom: 6px; }
+  .para { white-space: pre-wrap; word-break: break-word; }
+  .codes { margin-top: 16px; }
+  .code-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .code-btn { text-align: left; padding: 8px 12px; min-width: 190px; flex: 1 1 190px; }
+  .code-btn .k { font-family: Consolas, monospace; font-size: 12px; color: var(--muted); margin-right: 6px; }
+  .code-btn .name { font-weight: 600; font-family: Consolas, monospace; }
+  .code-btn .desc { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .code-btn.on { border-color: var(--done); background: #e3f1e8; box-shadow: inset 0 0 0 1px var(--done); }
+  textarea { width: 100%; min-height: 56px; margin-top: 10px; font: inherit; padding: 8px 10px;
+             border: 1px solid var(--line); border-radius: 6px; resize: vertical; }
+  .need-note { border-color: var(--warn); }
+  .hint { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+  kbd { font: 12px Consolas, monospace; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px;
+        padding: 0 5px; background: #fafafa; }
+  #help { display: none; margin: 16px auto 0; max-width: 1000px; }
+  #help.show { display: block; }
+  #help h2 { font-size: 16px; margin: 0 0 8px; }
+  #help h3 { font-size: 14.5px; margin: 16px 0 6px; }
+  #help p, #help li { margin: 4px 0; }
+  #help table { border-collapse: collapse; margin: 6px 0; font-size: 14px; }
+  #help td, #help th { border: 1px solid var(--line); padding: 4px 10px; text-align: left; vertical-align: top; }
+  #help code { font-family: Consolas, monospace; }
+  #help td:first-child { white-space: nowrap; }
+</style>
+</head>
+<body>
+<header>
+  <h1>OR1 step label audit</h1>
+  <button id="btn-open" class="primary">Open CSV</button>
+  <input id="file-input" type="file" accept=".csv" hidden>
+  <button id="btn-save" disabled>Save</button>
+  <button id="btn-export" disabled>Save as CSV</button>
+  <button id="btn-next-empty" disabled>Next uncoded <kbd>N</kbd></button>
+  <button id="btn-help">Instructions <kbd>?</kbd></button>
+  <span id="file-name"></span>
+  <span id="status"></span>
+</header>
+<div id="progress"><div></div></div>
+<div class="banner" id="banner"></div>
+
+<main>
+  <div class="card show" id="help">
+    <h2>Instructions</h2>
+    <p>You will judge 50 steps taken by a question-answering agent. The agent answers a multi-hop question by calling
+    <code>Search[query]</code>, which searches a large collection of Wikipedia paragraphs and returns the best-matching
+    paragraph it has not seen yet in this episode, and <code>Finish[answer]</code>, which ends the episode. Each step
+    gets exactly one code. Judge from the question, the reference answer and the text shown. Do not search the web,
+    and do not discuss items with anyone until you have finished. About one minute per step is enough.</p>
+
+    <h3>Search steps: did the returned paragraph help answer the question?</h3>
+    <p>First write down, in your head, the chain of facts that answers the question. For a bridge question:
+    question entity &rarr; bridge entity &rarr; answer. For a comparison question: the attribute of each entity. Then:</p>
+    <table>
+      <tr><th>Code</th><th>Use when</th></tr>
+      <tr><td><code>S-USEFUL</code></td><td>The paragraph states one link of that chain. It need not contain the final answer: the
+        first-hop fact counts. It counts even if another paragraph states the same fact, or the agent already found it.</td></tr>
+      <tr><td><code>S-PARTIAL</code></td><td>The right entity or topic, but none of the needed facts: for example a paragraph
+        about the bridge entity that does not state the attribute asked for.</td></tr>
+      <tr><td><code>S-UNHELPFUL</code></td><td>Unrelated, or a different entity with the same name. Also for
+        <code>No matching document.</code></td></tr>
+      <tr><td><code>UNCLEAR</code></td><td>You cannot decide. Say why in the note.</td></tr>
+    </table>
+    <p>A quick test: if this paragraph were removed from the evidence, would a link of the chain be missing? Then it is
+    <code>S-USEFUL</code>. If it only tells you where to look next, it is <code>S-PARTIAL</code>.</p>
+    <p><b>Example</b> (invented): &ldquo;Which country is the director of film X from?&rdquo;, reference answer &ldquo;France&rdquo;.</p>
+    <ul>
+      <li>&ldquo;X is a 1998 film directed by Jean Dupont.&rdquo; &rarr; <code>S-USEFUL</code> (first hop)</li>
+      <li>&ldquo;Jean Dupont is a French film director &hellip;&rdquo; &rarr; <code>S-USEFUL</code> (second hop)</li>
+      <li>&ldquo;The soundtrack of X was recorded in &hellip;&rdquo; &rarr; <code>S-PARTIAL</code> (right film, no director)</li>
+      <li>&ldquo;A sequel to X was produced by Jean Dupont.&rdquo; &rarr; <code>S-PARTIAL</code> (names the bridge entity, not the needed fact)</li>
+      <li>&ldquo;Jean Dupont (footballer) &hellip;&rdquo; &rarr; <code>S-UNHELPFUL</code> (another person with the same name)</li>
+    </ul>
+    <p>Judge the paragraph against the question, not against what the agent's thought was looking for, and not by
+    whether the agent used it later. The right entity with the wrong attribute (birth year when the birthplace is asked)
+    is <code>S-PARTIAL</code>. If the paragraph states the needed attribute but it disagrees with the reference answer,
+    code <code>S-USEFUL</code> and say so in the note.</p>
+
+    <h3>Finish steps: is the agent's answer correct?</h3>
+    <table>
+      <tr><th>Code</th><th>Use when</th></tr>
+      <tr><td><code>F-CORRECT</code></td><td>Means the same as the reference answer (aliases, spelling, extra harmless words are fine).</td></tr>
+      <tr><td><code>F-PARTIAL</code></td><td>Partly right: too broad, too narrow, or part of a list missing.</td></tr>
+      <tr><td><code>F-WRONG</code></td><td>A different answer, or no answer.</td></tr>
+      <tr><td><code>F-GOLD-ISSUE</code></td><td>The reference answer looks wrong or the question is ambiguous. Say why in the note.</td></tr>
+      <tr><td><code>UNCLEAR</code></td><td>You cannot decide. Say why in the note.</td></tr>
+    </table>
+
+    <h3>Using this page</h3>
+    <p>Open <code>annotate_second.csv</code> (or drag it onto this page). Keys: <kbd>1</kbd>&ndash;<kbd>5</kbd> choose a code
+    (press again to clear), <kbd>&larr;</kbd>/<kbd>&rarr;</kbd> or <kbd>K</kbd>/<kbd>J</kbd> move, <kbd>N</kbd> next uncoded,
+    <kbd>?</kbd> show or hide these instructions, <kbd>Ctrl</kbd>+<kbd>S</kbd> save. Progress is kept in this browser as you
+    go; when you finish, click Save and send the CSV back unchanged apart from the <code>code</code> and
+    <code>notes</code> columns.</p>
+  </div>
+
+  <div id="empty">
+    <p>Open <code>annotate_second.csv</code>, or drag it onto this page.</p>
+    <p>This page reads and writes only that sheet; nothing is uploaded.</p>
+  </div>
+
+  <div id="item">
+    <div class="nav">
+      <button id="btn-prev">&larr; Previous</button>
+      <span class="pos" id="pos"></span>
+      <button id="btn-next">Next &rarr;</button>
+      <span class="tag" id="coded-tag"></span>
+      <span class="id" id="item-id"></span>
+    </div>
+
+    <div class="grid">
+      <div>
+        <div class="card">
+          <div class="label">Question</div>
+          <div class="question" id="question"></div>
+          <div class="gold">Reference answer: <b id="gold"></b></div>
+        </div>
+        <div class="card">
+          <div class="label">Earlier steps (action &rarr; title returned)</div>
+          <pre id="history"></pre>
+        </div>
+        <div class="card">
+          <div class="label">This step</div>
+          <pre id="step-text"></pre>
+          <div class="action"><span class="kind" id="kind"></span>[<span id="argument"></span>]</div>
+        </div>
+      </div>
+      <div>
+        <div class="card" id="para-card">
+          <div class="label">Paragraph returned by this step</div>
+          <div class="para-title" id="para-title"></div>
+          <div class="para" id="para-text"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card codes">
+      <div class="label">Code (one per step)</div>
+      <div class="code-row" id="code-row"></div>
+      <textarea id="notes" placeholder="Notes (required for UNCLEAR and F-GOLD-ISSUE)"></textarea>
+      <div class="hint">
+        <kbd>1</kbd>&ndash;<kbd>5</kbd> code, again to clear · <kbd>&larr;</kbd>/<kbd>&rarr;</kbd> or <kbd>K</kbd>/<kbd>J</kbd> move ·
+        <kbd>N</kbd> next uncoded · <kbd>?</kbd> instructions · <kbd>Ctrl</kbd>+<kbd>S</kbd> save · <kbd>Esc</kbd> leaves the notes box.
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+"use strict";
+// Codes as in protocols/label_audit_guidelines.md, section "OR1" (S-REPEAT is not used in OR1).
+const CODES = {
+  Search: [
+    ["S-USEFUL", "states a fact needed to answer the question (even if another paragraph does too)"],
+    ["S-PARTIAL", "right entity or topic (e.g. the bridge entity), but not a needed fact"],
+    ["S-UNHELPFUL", "does not help; also for No matching document."],
+    ["UNCLEAR", "cannot decide; explain in the note"],
+  ],
+  Finish: [
+    ["F-CORRECT", "same meaning as the reference answer (aliases, spelling, harmless extra words are fine)"],
+    ["F-PARTIAL", "partly right: too broad, too narrow or part of a list missing"],
+    ["F-WRONG", "a different answer, or no answer"],
+    ["F-GOLD-ISSUE", "reference answer looks wrong or question is ambiguous; explain in the note"],
+    ["UNCLEAR", "cannot decide; explain in the note"],
+  ],
+};
+const NOTE_REQUIRED = new Set(["UNCLEAR", "F-GOLD-ISSUE"]);
+const FIELDS = ["item_id", "question", "gold_answer", "history", "step_text", "action", "argument",
+                "returned_title", "returned_text", "code", "notes"];
+
+// ---------- CSV, matching Python's csv module (QUOTE_MINIMAL, \r\n, UTF-8 with BOM) ----------
+function parseCSV(text) {
+  if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+  const rows = []; let row = [], field = "", i = 0, quoted = false;
+  while (i < text.length) {
+    const c = text[i];
+    if (quoted) {
+      if (c === '"') {
+        if (text[i + 1] === '"') { field += '"'; i += 2; continue; }
+        quoted = false; i++; continue;
+      }
+      field += c; i++; continue;
+    }
+    if (c === '"') { quoted = true; i++; continue; }
+    if (c === ",") { row.push(field); field = ""; i++; continue; }
+    if (c === "\r" || c === "\n") {
+      row.push(field); rows.push(row); row = []; field = "";
+      i += (c === "\r" && text[i + 1] === "\n") ? 2 : 1; continue;
+    }
+    field += c; i++;
+  }
+  if (field !== "" || row.length) { row.push(field); rows.push(row); }
+  return rows;
+}
+function quoteField(s) {
+  return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+function toCSV(header, records) {
+  const lines = [header.map(quoteField).join(",")];
+  for (const r of records) lines.push(header.map(h => quoteField(r[h] ?? "")).join(","));
+  return "﻿" + lines.join("\r\n") + "\r\n";
+}
+function readSheet(text) {
+  const rows = parseCSV(text);
+  if (!rows.length) throw new Error("The file is empty.");
+  const header = rows[0];
+  const missing = FIELDS.filter(f => !header.includes(f));
+  if (missing.length) throw new Error("Missing columns: " + missing.join(", ") + ". This is not an audit sheet.");
+  const records = rows.slice(1).filter(r => !(r.length === 1 && r[0] === "")).map(r => {
+    if (r.length !== header.length) throw new Error("A row has the wrong number of columns; the file may be damaged.");
+    return Object.fromEntries(header.map((h, j) => [h, r[j]]));
+  });
+  return { header, records };
+}
+
+// ---------- state ----------
+let store_ok = true;
+let sheet = null, fileName = "", fileHandle = null, idx = 0, storeKey = "", dirtySinceSave = false;
+const $ = id => document.getElementById(id);
+// localStorage is missing in some embedded viewers; fall back to memory and say so.
+const store = (() => {
+  try { localStorage.setItem("or1-audit-en:probe", "1"); localStorage.removeItem("or1-audit-en:probe"); return localStorage; }
+  catch (e) {
+    const m = new Map(); store_ok = false;
+    return { getItem: k => m.has(k) ? m.get(k) : null, setItem: (k, v) => m.set(k, String(v)) };
+  }
+})();
+
+function hashIds(records) {
+  let h = 5381;
+  for (const ch of records.map(r => r.item_id).join("|")) h = ((h * 33) ^ ch.charCodeAt(0)) >>> 0;
+  return h.toString(16);
+}
+function persist() {
+  if (!sheet) return;
+  const state = Object.fromEntries(sheet.records.map(r => [r.item_id, [r.code, r.notes]]));
+  store.setItem(storeKey, JSON.stringify({ saved: Date.now(), idx, state }));
+}
+function nCoded() { return sheet.records.filter(r => r.code.trim()).length; }
+
+function loadText(name, text, handle) {
+  let s;
+  try { s = readSheet(text); } catch (e) { alert(e.message); return; }
+  sheet = s; fileName = name; fileHandle = handle || null; idx = 0; dirtySinceSave = false;
+  storeKey = "or1-audit-en:" + hashIds(sheet.records);
+  const stored = JSON.parse(store.getItem(storeKey) || "null");
+  if (stored) {
+    const differs = sheet.records.some(r => {
+      const v = stored.state[r.item_id];
+      return v && (v[0] !== r.code || v[1] !== r.notes);
+    });
+    if (differs && confirm("This browser holds newer progress for this sheet (" + new Date(stored.saved).toLocaleString() +
+                           "). Restore it?\nChoose Cancel to use the contents of the file.")) {
+      for (const r of sheet.records) {
+        const v = stored.state[r.item_id];
+        if (v) { r.code = v[0]; r.notes = v[1]; }
+      }
+      dirtySinceSave = true;
+    }
+    idx = Math.min(stored.idx || 0, sheet.records.length - 1);
+  }
+  $("empty").style.display = "none";
+  $("help").classList.remove("show");
+  $("item").style.display = "block";
+  ["btn-save", "btn-export", "btn-next-empty"].forEach(id => $(id).disabled = false);
+  $("btn-save").textContent = fileHandle ? "Save" : "Save (download)";
+  $("file-name").textContent = name + " · " + sheet.records.length + " steps";
+  showBanner();
+  render();
+}
+
+function showBanner() {
+  const b = $("banner");
+  b.style.display = "none";
+  if (!store_ok) {
+    b.textContent = "This browser window cannot keep your progress; closing it loses unsaved work. Open this file " +
+                    "directly in Chrome or Edge, or click Save often.";
+    b.style.display = "block";
+  }
+}
+
+function render() {
+  const r = sheet.records[idx], n = sheet.records.length, k = nCoded();
+  $("pos").textContent = (idx + 1) + " / " + n;
+  $("item-id").textContent = r.item_id;
+  $("coded-tag").textContent = r.code ? "coded " + r.code : "not coded";
+  $("coded-tag").className = "tag" + (r.code ? " coded" : "");
+  $("question").textContent = r.question;
+  $("gold").textContent = r.gold_answer;
+  $("history").textContent = r.history;
+  $("step-text").textContent = r.step_text;
+  $("kind").textContent = r.action;
+  $("argument").textContent = r.argument;
+  const isSearch = r.action === "Search";
+  $("para-card").style.display = isSearch ? "" : "none";
+  $("para-title").textContent = r.returned_title ? "[" + r.returned_title + "]" : "";
+  $("para-text").textContent = r.returned_text;
+  const row = $("code-row"); row.innerHTML = "";
+  (CODES[r.action] || []).forEach(([code, desc], j) => {
+    const b = document.createElement("button");
+    b.className = "code-btn" + (r.code === code ? " on" : "");
+    b.innerHTML = '<span class="k">' + (j + 1) + '</span><span class="name"></span><span class="desc"></span>';
+    b.querySelector(".name").textContent = code;
+    b.querySelector(".desc").textContent = desc;
+    b.onclick = () => setCode(code);
+    row.appendChild(b);
+  });
+  $("notes").value = r.notes;
+  $("notes").classList.toggle("need-note", NOTE_REQUIRED.has(r.code) && !r.notes.trim());
+  $("btn-prev").disabled = idx === 0;
+  $("btn-next").disabled = idx === n - 1;
+  $("progress").firstElementChild.style.width = (100 * k / n) + "%";
+  $("status").textContent = "coded " + k + " / " + n + (dirtySinceSave ? " · unsaved changes" : " · saved");
+}
+
+function setCode(code) {
+  const r = sheet.records[idx];
+  r.code = r.code === code ? "" : code;
+  dirtySinceSave = true; persist();
+  render();
+  if (NOTE_REQUIRED.has(r.code) && !r.notes.trim()) $("notes").focus();
+}
+function go(d) { idx = Math.max(0, Math.min(sheet.records.length - 1, idx + d)); persist(); render(); window.scrollTo(0, 0); }
+function nextEmpty() {
+  const n = sheet.records.length;
+  for (let j = 1; j <= n; j++) {
+    const t = (idx + j) % n;
+    if (!sheet.records[t].code.trim()) { idx = t; persist(); render(); window.scrollTo(0, 0); return; }
+  }
+  alert("All " + n + " steps are coded. Remember to click Save.");
+}
+
+function missingNotes() {
+  return sheet.records.filter(r => NOTE_REQUIRED.has(r.code) && !r.notes.trim()).map(r => r.item_id);
+}
+async function save(asNew) {
+  const miss = missingNotes();
+  if (miss.length && !confirm(miss.length + " steps are UNCLEAR or F-GOLD-ISSUE without a note (e.g. " + miss[0] +
+                              "). Save anyway?")) return;
+  const csv = toCSV(sheet.header, sheet.records);
+  try {
+    if (!asNew && fileHandle) {
+      const w = await fileHandle.createWritable(); await w.write(csv); await w.close();
+    } else if (window.showSaveFilePicker) {
+      const h = await window.showSaveFilePicker({ suggestedName: fileName,
+        types: [{ description: "CSV", accept: { "text/csv": [".csv"] } }] });
+      const w = await h.createWritable(); await w.write(csv); await w.close();
+      fileHandle = h; fileName = h.name; $("btn-save").textContent = "Save";
+    } else {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+      a.download = fileName; a.click(); URL.revokeObjectURL(a.href);
+      alert("Downloaded. Send this file back as it is (same name, rows and columns).");
+    }
+    dirtySinceSave = false; render();
+  } catch (e) { if (e.name !== "AbortError") alert("Saving failed: " + e.message); }
+}
+
+async function openFile() {
+  if (window.showOpenFilePicker) {
+    try {
+      const [h] = await window.showOpenFilePicker({ types: [{ description: "CSV", accept: { "text/csv": [".csv"] } }] });
+      const f = await h.getFile(); loadText(f.name, await f.text(), h);
+    } catch (e) { if (e.name !== "AbortError") alert(e.message); }
+  } else $("file-input").click();
+}
+
+$("btn-open").onclick = openFile;
+$("file-input").onchange = async e => { const f = e.target.files[0]; if (f) loadText(f.name, await f.text()); };
+$("btn-save").onclick = () => save(false);
+$("btn-export").onclick = () => save(true);
+$("btn-next-empty").onclick = nextEmpty;
+$("btn-help").onclick = () => $("help").classList.toggle("show");
+$("btn-prev").onclick = () => go(-1);
+$("btn-next").onclick = () => go(1);
+$("notes").oninput = e => {
+  sheet.records[idx].notes = e.target.value; dirtySinceSave = true; persist();
+  $("notes").classList.toggle("need-note", NOTE_REQUIRED.has(sheet.records[idx].code) && !e.target.value.trim());
+  $("status").textContent = "coded " + nCoded() + " / " + sheet.records.length + " · unsaved changes";
+};
+document.addEventListener("dragover", e => e.preventDefault());
+document.addEventListener("drop", async e => {
+  e.preventDefault();
+  const item = [...e.dataTransfer.items].find(i => i.kind === "file");
+  if (!item) return;
+  const h = item.getAsFileSystemHandle ? await item.getAsFileSystemHandle() : null;
+  const f = item.getAsFile(); loadText(f.name, await f.text(), h && h.kind === "file" ? h : null);
+});
+document.addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") { e.preventDefault(); if (sheet) save(false); return; }
+  if (!sheet) return;
+  if (e.target.tagName === "TEXTAREA") { if (e.key === "Escape") e.target.blur(); return; }
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const codes = CODES[sheet.records[idx].action] || [];
+  if (/^[1-5]$/.test(e.key) && codes[+e.key - 1]) setCode(codes[+e.key - 1][0]);
+  else if (e.key === "ArrowLeft" || e.key === "k") go(-1);
+  else if (e.key === "ArrowRight" || e.key === "j") go(1);
+  else if (e.key === "n") nextEmpty();
+  else if (e.key === "?") $("help").classList.toggle("show");
+});
+window.addEventListener("beforeunload", e => { if (sheet && dirtySinceSave) { e.preventDefault(); e.returnValue = ""; } });
+</script>
+</body>
+</html>
