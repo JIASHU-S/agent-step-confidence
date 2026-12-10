@@ -146,7 +146,7 @@ def test_score(tmp_path):
         return c
 
     _fill(out / "annotate_steps.csv", code)
-    au.score(Namespace(out=out, first=None, repeat=None, second=None))
+    au.score(Namespace(out=out, first=None, repeat=None, second=None, llm=None))
     res = json.loads((out / "audit_results.json").read_text(encoding="utf-8"))
     dc = res["distractor_check"]
     assert dc["hotpot"]["useful_or_partial"]["k"] == 7 and dc["hotpot"]["n_decisive"] == 30
@@ -164,7 +164,7 @@ def test_score(tmp_path):
     changed = sorted(back)[:5]
     _fill(out / "repeat/annotate_repeat.csv",
           lambda r: "UNCLEAR" if r["item_id"] in changed else first[back[r["item_id"]]])
-    au.score(Namespace(out=out, first=None, repeat=None, second=None))
+    au.score(Namespace(out=out, first=None, repeat=None, second=None, llm=None))
     rep = json.loads((out / "audit_results.json").read_text(encoding="utf-8"))["repeat"]
     n_same = sum(first[back[r]] == "UNCLEAR" for r in changed)
     assert rep["n"] == 50 and rep["agreement"]["k"] == 45 + n_same and len(rep["differ"]) == 5 - n_same
@@ -199,7 +199,7 @@ def test_second_annotator(tmp_path):
             return "S-PARTIAL"
         return "UNCLEAR" if r["item_id"] in flip[2:] else c
     _fill(sheet, second_code)
-    au.score(Namespace(out=out, first=None, repeat=None, second=None))
+    au.score(Namespace(out=out, first=None, repeat=None, second=None, llm=None))
     res = json.loads((out / "audit_results.json").read_text(encoding="utf-8"))["second_annotator"]["vs_first"]
     assert res["n"] == 50 and res["agreement"]["k"] == 46 and len(res["differ"]) == 4
     lo, hi = res["kappa_ci95"]
@@ -210,16 +210,47 @@ def test_second_annotator(tmp_path):
     assert helpful["n"] == n_search - 2 and helpful["agreement"]["k"] == n_search - 2 - (2 - n_partial_on_useful)
 
 
+def test_llm_annotator(tmp_path):
+    out, key = _sample(tmp_path)
+    au.llm(Namespace(runs_root=tmp_path / "runs", out=out, force=False))
+    with pytest.raises(SystemExit):
+        au.llm(Namespace(runs_root=tmp_path / "runs", out=out, force=False))
+    lmap = json.loads((out / "llm/key_llm.json").read_text(encoding="utf-8"))["steps"]
+    rows = au.read_csv(out / "llm/annotate_llm.csv")
+    # all 243 drawn steps plus every other non-requery train distractor, once each, under ids of their own
+    pop = sum(1 for m in au.MODELS for d in au.DATASETS for s in au.load_train(tmp_path / "runs", m, d)[1] if s["stratum"] == "distractor")
+    drawn_dis = sum(r["stratum"] == "distractor" for r in key["steps"])
+    assert len(rows) == len(lmap) == 243 + pop - drawn_dis
+    assert {m["item_id"] for m in lmap if m["item_id"]} == {r["item_id"] for r in key["steps"]}
+    assert not {r["item_id"] for r in rows} & {r["item_id"] for r in key["steps"]}
+    assert all(not r["code"] for r in rows) and "search_distractor" not in (out / "llm/annotate_llm.csv").read_text(encoding="utf-8-sig")
+    info = {m["llm_id"]: m for m in lmap}
+    auto = lambda m: ("S-USEFUL" if m["auto_label"] else "S-UNHELPFUL") if m["kind"] == "Search" else ("F-CORRECT" if m["auto_label"] else "F-WRONG")  # noqa: E731
+    first_code = {m["item_id"]: auto(m) for m in lmap if m["item_id"]}
+    _fill(out / "annotate_steps.csv", lambda r: first_code[r["item_id"]])
+    hot = sorted(m["llm_id"] for m in lmap if m["stratum"] == "distractor" and m["dataset"] == "hotpot")
+    _fill(out / "llm/annotate_llm.csv", lambda r: "S-PARTIAL" if r["item_id"] in hot[:10] else auto(info[r["item_id"]]))
+    au.score(Namespace(out=out, first=None, repeat=None, second=None, llm=None))
+    res = json.loads((out / "audit_results.json").read_text(encoding="utf-8"))["llm_annotator"]
+    n_drawn_flip = sum(1 for i in hot[:10] if info[i]["item_id"])
+    assert res["vs_first"]["n"] == 243 and res["vs_first"]["agreement"]["k"] == 243 - n_drawn_flip
+    tdh = res["train_distractors"]["hotpot"]
+    assert tdh["n_decisive"] == sum(m["stratum"] == "distractor" and m["dataset"] == "hotpot" for m in lmap)
+    assert tdh["useful_or_partial"]["k"] == 10 and res["train_distractors"]["2wiki"]["useful_or_partial"]["k"] == 0
+    assert sum(v["n_decisive"] for k, v in res["train_distractors"].items() if ":" in k) == pop
+    assert res["distractor_check"]["hotpot"]["useful_or_partial"]["k"] == n_drawn_flip
+
+
 def test_score_refuses_bad_sheets(tmp_path):
     out, key = _sample(tmp_path)
     sheet = out / "annotate_steps.csv"
     finish = next(r["item_id"] for r in key["steps"] if r["kind"] == "Finish")
     _fill(sheet, lambda r: "S-USEFUL" if r["item_id"] == finish else "")
     with pytest.raises(SystemExit):
-        au.score(Namespace(out=out, first=None, repeat=None, second=None))
+        au.score(Namespace(out=out, first=None, repeat=None, second=None, llm=None))
     rows = au.read_csv(sheet)[1:]
     for r in rows:
         r["code"] = ""
     au.write_csv(sheet, rows)
     with pytest.raises(SystemExit):
-        au.score(Namespace(out=out, first=None, repeat=None, second=None))
+        au.score(Namespace(out=out, first=None, repeat=None, second=None, llm=None))
