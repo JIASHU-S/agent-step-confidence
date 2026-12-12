@@ -8,16 +8,16 @@ positive-negative pairs whose two steps belong to the same question. A change in
 alone can therefore move the pooled AUROC by at most pi_w. Each (question, step) has one reference action,
 so no pair shares a state.
 
-Run from the project root: agent-conf/.venv/Scripts/python.exe -B report/or2_auroc_pair_share_2026-12-12.py
-Writes only the adjacent JSON.
+Run from the repository root with .venv/Scripts/python.exe -B scripts/or2_auroc_pair_share_2026-12-12.py
+Writes only to results/reproduced/.
 """
 from collections import defaultdict
 from pathlib import Path
 import hashlib
 import json
 
-HERE = Path(__file__).resolve().parent
-RUNS = HERE.parent / "agent-conf" / "runs" / "open"
+ROOT = Path(__file__).resolve().parents[1]
+RUNS = ROOT / "runs" / "open"
 MODELS = ("qwen2.5-7b", "llama3.1-8b", "qwen3-8b")
 DATASETS = ("hotpot", "musique", "2wiki")
 
@@ -60,9 +60,11 @@ def main():
     for scope in ("all_steps", "search_steps"):
         values = [c[scope]["within_question_share"] for c in out["cells"].values()]
         out[f"range_{scope}"] = [min(values), max(values)]
-    path = HERE / "or2_auroc_pair_share_2026-12-12.json"
+    path = ROOT / "results" / "reproduced" / Path(__file__).with_suffix(".json").name
+    path.parent.mkdir(exist_ok=True)
     path.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
     print({k: v for k, v in out.items() if k.startswith("range")})
+    print("Saved pair shares", path)
 
 
 if __name__ == "__main__":

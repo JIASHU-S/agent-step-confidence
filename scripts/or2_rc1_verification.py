@@ -1,6 +1,6 @@
 """Independent checks for the OR2 RC1 review, 12 December 2026.
 
-From llm-uq-project, run agent-conf/.venv/Scripts/python.exe -B <path to this script>
+From the repository root, run .venv/Scripts/python.exe -B scripts/or2_rc1_verification.py
 with no options to print JSON. Pass --output <new file> to save the same output.
 Pass --tokens-only for the 13-string synthetic check alone.
 
@@ -18,9 +18,7 @@ from pathlib import Path
 import sys
 
 sys.dont_write_bytecode = True
-ROOT = Path.cwd() / "agent-conf"
-if not ROOT.is_dir() and (Path.cwd() / "agentconf").is_dir():
-    ROOT = Path.cwd()
+ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import numpy as np
 import tokenizers
@@ -257,7 +255,7 @@ def main():
         raise RuntimeError("Run without -O so the consistency checks are active.")
     output = {"script_sha256":file_sha256(Path(__file__)), "boundary_check":boundary_check()}
     if not opts.tokens_only:
-        ref = ROOT.parent/"report"/"or1_paired_feasibility_2026-12-12.json"
+        ref = ROOT / "results" / "or1_paired_feasibility_2026-12-12.json"
         saved = json.loads(ref.read_bytes())
         mf = load_manifest()
         output["notes"] = [

@@ -1,7 +1,8 @@
 """Post-hoc feasibility calculations for a research review. Only OR1 train is read.
 No test episodes, audit sheets, generation, new model selection or final-answer scores.
-Run with agent-conf/.venv/Scripts/python.exe -B report/or1_paired_feasibility_2026-12-12.py.
-Writes only the adjacent aggregate JSON. Run without python -O (assertions check split/provenance).
+Run with .venv/Scripts/python.exe -B scripts/or1_paired_feasibility_2026-12-12.py.
+Checks against the archived training diagnostic and writes to results/reproduced/.
+Run without python -O (assertions check split/provenance).
 """
 from pathlib import Path
 import copy
@@ -22,7 +23,7 @@ from sklearn.metrics import roc_auc_score
 from threadpoolctl import threadpool_limits
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent / "agent-conf"
+ROOT = HERE.parent
 sys.path.insert(0, str(ROOT))
 from agentconf.io import read_jsonl
 from agentconf.openrun import DATASETS, MODELS, load_manifest, load_targets, shard_dirs
@@ -30,6 +31,7 @@ from agentconf.sources import fold
 from agentconf.text import normalize
 
 BASE = HERE / "or1_train_diagnostic_2026-12-12.py"
+BASE_RESULT = ROOT / "results" / BASE.with_suffix(".json").name
 AGENT = "qwen2.5-7b"
 METHODS = ("T", "TH", "TI", "TIH")
 MANIFEST = load_manifest()
@@ -56,7 +58,7 @@ def diagnostic_scores(ds):
 
     space.update(load=keep_rows, stratified_auc=keep_predictions)
     result = fn(AGENT, ds)
-    old = json.loads(BASE.with_suffix(".json").read_text(encoding="utf-8"))
+    old = json.loads(BASE_RESULT.read_text(encoding="utf-8"))
     table = old["models"][AGENT]["by_data"][ds]["metrics"]["first_search_t1"]
     labels, pred = capture["all"]
     mask = np.array([t == 1 for _, t in capture["ids"]])
@@ -162,7 +164,7 @@ def main():
             "pairs": "Separate diagnostics. Pick two uniform valid Search draws from the same pre-thought t=1 prefix. Ties kept, no hit is a miss. Sum per-prefix probabilities, not independent rows.",
             "policy": "Within-dataset t=1 OOF risk order, rounded fraction. Qwen2.5 only. T and H are the earlier fixed diagnostic, not OR1-selected.",
             "hashes": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (
-                Path(__file__), BASE, BASE.with_suffix(".json"), ROOT / "manifests/open_retrieval/questions_v1.json",
+                Path(__file__), BASE, BASE_RESULT, ROOT / "manifests/open_retrieval/questions_v1.json",
                 ROOT / "agentconf/openpool.py")}}
     counts, group = defaultdict(Counter), defaultdict(set)
     report = {"meta": meta, "backend": {}, "first_step_resample": {}, "risk_policy": {}, "pairs": {}}
@@ -246,9 +248,10 @@ def main():
     report["backend"] = {k:dict(summary(c), groups_with_flip=len(group[k])) for k,c in counts.items()}
     assert counts["body/all/pooled"]["n"] == 12084
     assert counts["body/t1/pooled"]["n"] == 3596
-    path = Path(__file__).with_suffix(".json")
+    path = ROOT / "results" / "reproduced" / Path(__file__).with_suffix(".json").name
+    path.parent.mkdir(exist_ok=True)
     path.write_text(json.dumps(report, indent=2, ensure_ascii=True, allow_nan=False)+"\n", encoding="utf-8")
-    print("Saved aggregate diagnostics", path.name)
+    print("Saved aggregate diagnostics", path)
 
 
 if __name__ == "__main__":

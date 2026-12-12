@@ -1,7 +1,8 @@
 """Exploratory reviewer diagnostic, 12 Dec 2026. Uses OR1 train runs and pool titles.
 
-Run with agent-conf/.venv/Scripts/python.exe. No audit, test runs, model downloads,
-model generation or writes inside agent-conf. The fixed specifications below were
+Run with .venv/Scripts/python.exe -B scripts/or1_train_diagnostic_2026-12-12.py.
+Writes only to results/reproduced/. No audit, test runs, model downloads or
+model generation. The fixed specifications below were
 chosen after the paper's results were available. They are NOT registered P1/P2.
 The title dictionary and the within-title-match strata were added after seeing the
 five-feature index control. All are diagnostics, not independent replications.
@@ -15,8 +16,7 @@ import sys
 for key in ("MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS"):
     os.environ[key] = "3"
 sys.dont_write_bytecode = True
-HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent / "agent-conf"
+ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 import numpy as np
@@ -205,4 +205,7 @@ if __name__ == "__main__":
             avg[k] = {name: float(np.mean([row[name] for row in rows])) for name in rows[0]}
             print(m, k, {name: round(x, 4) for name, x in avg[k].items()}, flush=True)
         results["models"][m] = {"by_data": by_data, "macro": avg}
-    Path(__file__).with_suffix(".json").write_text(json.dumps(results, indent=2, allow_nan=False), encoding="utf-8")
+    path = ROOT / "results" / "reproduced" / Path(__file__).with_suffix(".json").name
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(json.dumps(results, indent=2, allow_nan=False), encoding="utf-8")
+    print("Saved aggregate diagnostics", path)
