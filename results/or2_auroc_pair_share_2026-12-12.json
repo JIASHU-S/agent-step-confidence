@@ -1,0 +1,197 @@
+{
+  "meta": {
+    "status": "Descriptive. OR1 train reference steps only. Label is the stored OR1 step label (Search: support hit; Finish: token F1 >= 0.5).",
+    "identity": "pooled AUROC = pi_w * within + (1 - pi_w) * across, pairs counted unweighted within each dataset as in OR1 P1",
+    "script_sha256": "6ce09e050301c0133f93b1f8c83494f80899618cb9c1eaa66f41795e3ef50671"
+  },
+  "cells": {
+    "hotpot/qwen2.5-7b": {
+      "questions": 400,
+      "all_steps": {
+        "steps": 1380,
+        "positives": 792,
+        "negatives": 588,
+        "pairs": 465696,
+        "within_question_pairs": 672,
+        "within_question_share": 0.001443001443001443
+      },
+      "search_steps": {
+        "steps": 1012,
+        "positives": 546,
+        "negatives": 466,
+        "pairs": 254436,
+        "within_question_pairs": 422,
+        "within_question_share": 0.001658570328098225
+      },
+      "same_state_pairs": 0
+    },
+    "musique/qwen2.5-7b": {
+      "questions": 400,
+      "all_steps": {
+        "steps": 1938,
+        "positives": 646,
+        "negatives": 1292,
+        "pairs": 834632,
+        "within_question_pairs": 1362,
+        "within_question_share": 0.0016318569141849342
+      },
+      "search_steps": {
+        "steps": 1631,
+        "positives": 500,
+        "negatives": 1131,
+        "pairs": 565500,
+        "within_question_pairs": 1037,
+        "within_question_share": 0.0018337754199823164
+      },
+      "same_state_pairs": 0
+    },
+    "2wiki/qwen2.5-7b": {
+      "questions": 400,
+      "all_steps": {
+        "steps": 1650,
+        "positives": 1031,
+        "negatives": 619,
+        "pairs": 638189,
+        "within_question_pairs": 1120,
+        "within_question_share": 0.0017549660053683155
+      },
+      "search_steps": {
+        "steps": 1296,
+        "positives": 828,
+        "negatives": 468,
+        "pairs": 387504,
+        "within_question_pairs": 737,
+        "within_question_share": 0.0019019158511912135
+      },
+      "same_state_pairs": 0
+    },
+    "hotpot/llama3.1-8b": {
+      "questions": 400,
+      "all_steps": {
+        "steps": 1541,
+        "positives": 820,
+        "negatives": 721,
+        "pairs": 591220,
+        "within_question_pairs": 810,
+        "within_question_share": 0.0013700483745475458
+      },
+      "search_steps": {
+        "steps": 1196,
+        "positives": 571,
+        "negatives": 625,
+        "pairs": 356875,
+        "within_question_pairs": 561,
+        "within_question_share": 0.0015719789842381787
+      },
+      "same_state_pairs": 0
+    },
+    "musique/llama3.1-8b": {
+      "questions": 400,
+      "all_steps": {
+        "steps": 2083,
+        "positives": 691,
+        "negatives": 1392,
+        "pairs": 961872,
+        "within_question_pairs": 1630,
+        "within_question_share": 0.0016946121729294542
+      },
+      "search_steps": {
+        "steps": 1808,
+        "positives": 537,
+        "negatives": 1271,
+        "pairs": 682527,
+        "within_question_pairs": 1316,
+        "within_question_share": 0.0019281288505802702
+      },
+      "same_state_pairs": 0
+    },
+    "2wiki/llama3.1-8b": {
+      "questions": 400,
+      "all_steps": {
+        "steps": 1732,
+        "positives": 1038,
+        "negatives": 694,
+        "pairs": 720372,
+        "within_question_pairs": 1209,
+        "within_question_share": 0.0016782995452349618
+      },
+      "search_steps": {
+        "steps": 1398,
+        "positives": 819,
+        "negatives": 579,
+        "pairs": 474201,
+        "within_question_pairs": 904,
+        "within_question_share": 0.0019063646006651188
+      },
+      "same_state_pairs": 0
+    },
+    "hotpot/qwen3-8b": {
+      "questions": 400,
+      "all_steps": {
+        "steps": 1358,
+        "positives": 808,
+        "negatives": 550,
+        "pairs": 444400,
+        "within_question_pairs": 562,
+        "within_question_share": 0.0012646264626462646
+      },
+      "search_steps": {
+        "steps": 990,
+        "positives": 539,
+        "negatives": 451,
+        "pairs": 243089,
+        "within_question_pairs": 345,
+        "within_question_share": 0.0014192332849285653
+      },
+      "same_state_pairs": 0
+    },
+    "musique/qwen3-8b": {
+      "questions": 400,
+      "all_steps": {
+        "steps": 1808,
+        "positives": 649,
+        "negatives": 1159,
+        "pairs": 752191,
+        "within_question_pairs": 1173,
+        "within_question_share": 0.0015594443432585606
+      },
+      "search_steps": {
+        "steps": 1501,
+        "positives": 501,
+        "negatives": 1000,
+        "pairs": 501000,
+        "within_question_pairs": 891,
+        "within_question_share": 0.001778443113772455
+      },
+      "same_state_pairs": 0
+    },
+    "2wiki/qwen3-8b": {
+      "questions": 400,
+      "all_steps": {
+        "steps": 1612,
+        "positives": 1101,
+        "negatives": 511,
+        "pairs": 562611,
+        "within_question_pairs": 883,
+        "within_question_share": 0.0015694680694120805
+      },
+      "search_steps": {
+        "steps": 1252,
+        "positives": 845,
+        "negatives": 407,
+        "pairs": 343915,
+        "within_question_pairs": 606,
+        "within_question_share": 0.001762063300524839
+      },
+      "same_state_pairs": 0
+    }
+  },
+  "range_all_steps": [
+    0.0012646264626462646,
+    0.0017549660053683155
+  ],
+  "range_search_steps": [
+    0.0014192332849285653,
+    0.0019281288505802702
+  ]
+}

@@ -1,0 +1,9 @@
+# Preserve the byte hashes of the archived OR1 training checks cited by OR2.
+results/or1_paired_feasibility_2026-12-12.json -text
+results/or1_train_diagnostic_2026-12-12.json -text
+results/or2_auroc_pair_share_2026-12-12.json -text
+results/or2_rc1_verification.json -text
+scripts/or1_paired_feasibility_2026-12-12.py text eol=lf
+scripts/or1_train_diagnostic_2026-12-12.py text eol=lf
+scripts/or2_auroc_pair_share_2026-12-12.py text eol=lf
+scripts/or2_rc1_verification.py text eol=lf
