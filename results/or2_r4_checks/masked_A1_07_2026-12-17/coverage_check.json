@@ -1,0 +1,76 @@
+{
+  "masked": true,
+  "decision_digest": "18f908d6c8b29c4ae6f7438c14edbac8a423410f4958114cd67621b1cc973899",
+  "method": "Independent recount from 3600 checksummed development checkpoints. Verified all A1 screening counts and informative groups. B1 replication rows grouped by step number.",
+  "b1": {
+    "qwen2.5-7b": {
+      "hotpot": {
+        "rows": 687,
+        "requery": 0,
+        "empty_title": 0,
+        "contributing_questions": 399,
+        "pairs": 40882
+      },
+      "musique": {
+        "rows": 906,
+        "requery": 0,
+        "empty_title": 0,
+        "contributing_questions": 400,
+        "pairs": 59151
+      },
+      "2wiki": {
+        "rows": 924,
+        "requery": 0,
+        "empty_title": 0,
+        "contributing_questions": 400,
+        "pairs": 33011
+      }
+    },
+    "llama3.1-8b": {
+      "hotpot": {
+        "rows": 721,
+        "requery": 0,
+        "empty_title": 0,
+        "contributing_questions": 400,
+        "pairs": 42992
+      },
+      "musique": {
+        "rows": 980,
+        "requery": 0,
+        "empty_title": 0,
+        "contributing_questions": 400,
+        "pairs": 62719
+      },
+      "2wiki": {
+        "rows": 978,
+        "requery": 0,
+        "empty_title": 0,
+        "contributing_questions": 400,
+        "pairs": 39166
+      }
+    },
+    "qwen3-8b": {
+      "hotpot": {
+        "rows": 674,
+        "requery": 0,
+        "empty_title": 0,
+        "contributing_questions": 400,
+        "pairs": 40567
+      },
+      "musique": {
+        "rows": 860,
+        "requery": 0,
+        "empty_title": 0,
+        "contributing_questions": 399,
+        "pairs": 60236
+      },
+      "2wiki": {
+        "rows": 923,
+        "requery": 0,
+        "empty_title": 0,
+        "contributing_questions": 400,
+        "pairs": 32224
+      }
+    }
+  }
+}

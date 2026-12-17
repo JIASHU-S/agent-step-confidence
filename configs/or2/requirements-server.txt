@@ -1,0 +1,11 @@
+# Use a CUDA-enabled torch 2.6.0 environment on the target server.
+accelerate==1.15.0
+transformers==4.57.6
+tokenizers==0.22.2
+numpy==1.26.4
+scipy==1.15.3
+scikit-learn==1.7.2
+pandas==2.3.3
+pyarrow==25.0.1
+threadpoolctl==3.7.0
+pytest==9.1.1

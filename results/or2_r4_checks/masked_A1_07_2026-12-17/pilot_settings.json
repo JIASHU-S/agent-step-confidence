@@ -1,0 +1,336 @@
+{
+  "stage": "RC4 sections 5 and 8, masked development review only",
+  "masked": true,
+  "decision_checked_brisbane": "2026-12-17T21:56:34+10:00",
+  "decision_digest": "18f908d6c8b29c4ae6f7438c14edbac8a423410f4958114cd67621b1cc973899",
+  "pilot_record_digest": "166fcfe5ae49f838d511549575fe7be6c0a4c13da33f7c81f66086194b23a7b7",
+  "design": "A1",
+  "scope": "all",
+  "temperature": 0.7,
+  "planned_questions": {
+    "hotpot": 400,
+    "musique": 400,
+    "2wiki": 400
+  },
+  "primary": "Q1_logprob",
+  "contrast": "pairwise T+L+H vs T+L on the dataset support-hit label",
+  "b1": "secondary",
+  "rejected": [],
+  "reason_for_stopping": "First configuration and first size passed for all three models.",
+  "trained_on": "OR1 training questions only",
+  "dataset_order": [
+    "hotpot",
+    "musique",
+    "2wiki"
+  ],
+  "capacity_only": {
+    "source": "results/or2_inventory.json",
+    "sha256_lf": "09b52bc46e41e0bd73a8bfa00aeaae72a60800b02caae834ffe564927dace44c",
+    "available": {
+      "hotpot": 4605,
+      "musique": 445,
+      "2wiki": 1014
+    },
+    "musique_components": 263,
+    "historical_overlap_status": "No ID lists located for the three 500-question OR1 gold-title checks."
+  },
+  "collection_configs": {
+    "qwen2.5-7b": {
+      "record": "94aa645e479893befcbfd6e6b37cc693698e9e42ef49802b20858d5d2a36b555",
+      "source": "c3e3d6566d628034ce0c8bc84f7733f01b281f858a7d45bb68628b987c07166f",
+      "questions": "f60f545d425a8a8cf7a254e273e67a8448378c9bbfc293624e6268373cfc303b",
+      "split": "train",
+      "model": "qwen2.5-7b",
+      "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "design": "A1",
+      "temperature": 0.7,
+      "seed": 0,
+      "reference_batch": 1,
+      "candidate_batch": 1,
+      "replay": "independent-v1",
+      "attempts": 6,
+      "max_new_tokens": 128,
+      "max_steps": 8,
+      "device": "NVIDIA A800-SXM4-80GB",
+      "torch": "2.6.0+cu124",
+      "transformers": "4.57.6",
+      "python": "3.10.22",
+      "tokenizer": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "layers": [
+        0,
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28
+      ]
+    },
+    "llama3.1-8b": {
+      "record": "94aa645e479893befcbfd6e6b37cc693698e9e42ef49802b20858d5d2a36b555",
+      "source": "c3e3d6566d628034ce0c8bc84f7733f01b281f858a7d45bb68628b987c07166f",
+      "questions": "f60f545d425a8a8cf7a254e273e67a8448378c9bbfc293624e6268373cfc303b",
+      "split": "train",
+      "model": "llama3.1-8b",
+      "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+      "design": "A1",
+      "temperature": 0.7,
+      "seed": 0,
+      "reference_batch": 1,
+      "candidate_batch": 1,
+      "replay": "independent-v1",
+      "attempts": 6,
+      "max_new_tokens": 128,
+      "max_steps": 8,
+      "device": "NVIDIA A800-SXM4-80GB",
+      "torch": "2.6.0+cu124",
+      "transformers": "4.57.6",
+      "python": "3.10.22",
+      "tokenizer": "79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4",
+      "layers": [
+        0,
+        5,
+        9,
+        14,
+        18,
+        23,
+        27,
+        32
+      ]
+    },
+    "qwen3-8b": {
+      "record": "94aa645e479893befcbfd6e6b37cc693698e9e42ef49802b20858d5d2a36b555",
+      "source": "c3e3d6566d628034ce0c8bc84f7733f01b281f858a7d45bb68628b987c07166f",
+      "questions": "f60f545d425a8a8cf7a254e273e67a8448378c9bbfc293624e6268373cfc303b",
+      "split": "train",
+      "model": "qwen3-8b",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "design": "A1",
+      "temperature": 0.7,
+      "seed": 0,
+      "reference_batch": 1,
+      "candidate_batch": 1,
+      "replay": "independent-v1",
+      "attempts": 6,
+      "max_new_tokens": 128,
+      "max_steps": 8,
+      "device": "NVIDIA A800-SXM4-80GB",
+      "torch": "2.6.0+cu124",
+      "transformers": "4.57.6",
+      "python": "3.10.22",
+      "tokenizer": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "layers": [
+        0,
+        5,
+        10,
+        15,
+        21,
+        26,
+        31,
+        36
+      ]
+    }
+  },
+  "encoder": [
+    "sentence-transformers/all-MiniLM-L6-v2",
+    "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+  ],
+  "candidate_rules": {
+    "boundary": "Through Search[ inclusive, retaining the current thought. Re-encode the shared prefix only if a token straddles the boundary.",
+    "stop": [
+      "first closing bracket",
+      "line break",
+      "EOS",
+      "128 new tokens"
+    ],
+    "validity": "Closed before line break or truncation, nonempty after trimming. Retain repeats and valid no-match searches.",
+    "crossing": "Include a token intersecting the span once even if it continues beyond the closing bracket. Exclude all later tokens.",
+    "fallback": "greedy if fewer than two valid draws",
+    "top_p": 1,
+    "top_k": 0,
+    "repetition_penalty": 1,
+    "seed": "First 8 bytes of SHA-256 over json.dumps([base, model, dataset, qid, step, design, draw]).encode(), big endian. Base 0, draws 0 through 5."
+  },
+  "selector": {
+    "outer_folds": 5,
+    "split": "Within each dataset by question or MuSiQue shared-subquestion component. Reuse the remaining buckets for inner cross-fitting.",
+    "fold_key": "Digest of sorted (dataset, question, bucket) triples. Use agentconf.or2.training.assignments with the pinned training manifest.",
+    "folds_sha256": "66a3381eb8309d7790d58be476ee9653077fa3a1dd918c4332402fd7fdee7436",
+    "weights": "Equal datasets, equal contributing questions within dataset, equal eligible steps within question.",
+    "text_families_in_order": [
+      "handcrafted",
+      "tfidf",
+      "embedding",
+      "trees"
+    ],
+    "text_grid": [
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "hidden_layer_grid": {
+      "qwen2.5-7b": [
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28
+      ],
+      "llama3.1-8b": [
+        5,
+        9,
+        14,
+        18,
+        23,
+        27,
+        32
+      ],
+      "qwen3-8b": [
+        5,
+        10,
+        15,
+        21,
+        26,
+        31,
+        36
+      ]
+    },
+    "hidden_C": [
+      0.05,
+      0.2,
+      1.0,
+      5.0,
+      20.0
+    ],
+    "hidden_transform": "L2-normalize each of mean and last, concatenate, subtract fitting mean, L2-normalize.",
+    "L": "Mean, minimum and length over the query argument at unscaled logits (token log probabilities).",
+    "stage_C": [
+      0.1,
+      1.0,
+      10.0
+    ],
+    "stage_scaling": "Weighted mean and standard deviation on the fitting partition before pairing. Constants set to zero.",
+    "reference_tuning": "Text and hidden base models, then reference monitor, by grouped reference-step AUROC.",
+    "pair_tuning": "Weighted within-state support value on grouped inner validation. Tune C independently within each arm.",
+    "pairs": "Logistic regression without intercept on differences for unequal labels. Divide prefix weight by all valid pairs. Half weight per orientation.",
+    "ties": "First maximum in grid order during tuning. Half to each candidate on a tied choice.",
+    "fit_artifacts": "Masked aggregate diagnostics from nested development fits. A full-development refit belongs to the later prediction stage."
+  },
+  "b1_controls": {
+    "title": [
+      "requery",
+      "empty_title",
+      "exact_title",
+      "title_jaccard",
+      "question_overlap"
+    ],
+    "full": [
+      "requery",
+      "empty_title",
+      "exact_title",
+      "title_jaccard",
+      "question_overlap",
+      "top",
+      "gap",
+      "returned_score",
+      "returned_rank",
+      "missing_return",
+      "missing_second"
+    ],
+    "outer_folds": 5,
+    "inner_folds": 3,
+    "stored_layer_number": 6,
+    "layers": {
+      "qwen2.5-7b": 20,
+      "llama3.1-8b": 23,
+      "qwen3-8b": 26
+    },
+    "base_C": 1.0,
+    "stack_C": 10.0,
+    "extra_scaling": "StandardScaler fitted on training rows only for the six extra columns.",
+    "rank": "Original BM25 order before overrides and read filtering, breaking score ties by pool position. Zero placeholders with missing indicators."
+  },
+  "c1": {
+    "epsilon_u": 0.01,
+    "coverage_rule": "Run per model if upper 95% endpoint of test-candidate selection shift is at least epsilon_u. Deferred.",
+    "projected_terms_all_models": 23650
+  },
+  "reproducibility": {
+    "pre_pilot_commit": "59d84d2b8c30300298e06384309efd9c40e85bff",
+    "protocol_sha256_lf": "25f5d36b8183f1401d5ea8076b158511659e26fdc05df49667e4a4431c886c83",
+    "r4_archive": "or2-pilot-2026-12-14-r4.tar.gz",
+    "r4_archive_sha256": "f134d13e61817c060f072c93454d118bd23afe956cf71d02bd765adfb87d1f6a",
+    "analysis_source": "0b5207316180c89c08532e93291fae9c41c6263f348f08c5f48db7e42d417ad7",
+    "source_sha256_lf": {
+      "agentconf/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "agentconf/data.py": "21d9cd0ede1c7b8ebc65e1e75b19fe1d25eb7853729a030ada7047b411d7dd3c",
+      "agentconf/env.py": "e10b295d2ee95f37151f843a20d5ea934880c443a4499fa77c03ee9c97a737de",
+      "agentconf/io.py": "017d8eb3dd3ae4d2b0de449be51fbb746afcef28b0192d235040d4b7a3d9dff3",
+      "agentconf/model.py": "bf5cd14b6a3e8e35355dd5edfaaedc662b8ae8a73d7f9304f2e4a56114c88aa8",
+      "agentconf/opendata.py": "de464ab5ee92af1a7eee719c36a7c19128f37fe251ef01630d276efec7fa826c",
+      "agentconf/openmethods.py": "d9e16abf940086ff34f84b72ffde4b7a372347b5151d20d4aab5f2845a98d993",
+      "agentconf/openpool.py": "ec2a13a32f0eb2a96a6dff3218b03bfb47ebf609afcdb3c1c4f2fb8b0c83cf99",
+      "agentconf/openprompts.py": "c3a68a46b376b8e3bb9bb612e2634590314aa2883e944a6b82097d0a3e4e6a18",
+      "agentconf/openrun.py": "3e3f0e00a28cf730a75738a5fb1101d7edef5d36b7d105c02baba6e2136d6e67",
+      "agentconf/sources.py": "4fc40855d5752396a85422e9b416ae3ed2094152a7c208a042df64f1c2c5db24",
+      "agentconf/text.py": "51664e9782ba8bc560937c7f55dc8073ee0b9c506276e60afbeea3d71c48c104",
+      "agentconf/textbase.py": "1bfc8a4b930c6ca4d084a5570a8ecde51d8dbd6ec22a6aa510e3201c67a32b9c",
+      "agentconf/or2/__init__.py": "321fbd1865b53c9f1d574ea43f59a3e543990cdf53e320635d7fda1aed9e6fbf",
+      "agentconf/or2/candidates.py": "e2c29c4e3453bfc86bfd8b82590fef39356716a24d65fbeb022d77f6f8bc3b0b",
+      "agentconf/or2/collection.py": "ac007d10c1c30c4f1c32de8ed0a03b8e4b397ec89612d1b6d971bb472005a93b",
+      "agentconf/or2/collector.py": "76064bba6024c9ece9ed9b4544ce5f5f5a83ff1509f499654c9b4092acf32c7d",
+      "agentconf/or2/replay.py": "da624b9598ce950db69beb5fa50fc7a1e94959fa40fb5101bc54ade75e349ed3",
+      "agentconf/heldout.py": "ccce77ff5a953659307f98811db32f59e866e4aa6c0fd87a8482222c8ce15f01",
+      "agentconf/metrics.py": "174cfaecf3fb1f928d573d4f43fd1ef1f8d212191cb470b6e526f740eb0aea53",
+      "agentconf/or2/b1.py": "dde6dc40b6f17936f21c45904385a3cfcfc597a964960ac39075f982de089810",
+      "agentconf/or2/branches.py": "95fdf973517caebe2a8f7200f3b987a2bafd104137e5908bcaf9b70f2c4c3cb6",
+      "agentconf/or2/c1.py": "5435a163ba07f016ac1fe7497e60ff92f94389342f1e55ab4e46fc2063c9c37e",
+      "agentconf/or2/fixture.py": "f961c896eacc6074a90325350ef26080e3d244e16f90beed742dc840bc0a05e2",
+      "agentconf/or2/frames.py": "505943d0140fa54c557552277febe9d625f36bbbcf00c7740eb560e698727d53",
+      "agentconf/or2/inference.py": "3cdc73f17cc01ca19765ab60d8bd605998e07a5601a1c327424741314fdab8cb",
+      "agentconf/or2/metrics.py": "ba0a6eb3f0459c8a79b650d853ba86aacb802588003abe3c22bdad8a308508fe",
+      "agentconf/or2/plan.py": "ccbcac5cf89f7f5e7689566728b30790eaeaca7d6f0e13cfa7a3421e4dec9ac3",
+      "agentconf/or2/registration.py": "7affacf9ddc3c67566f61f4e069b4e19834d44d3453f09a01612fb6200cc2daa",
+      "agentconf/or2/review.py": "8bd124a68311494a0d392ba97a4bf1dd4be7979f24a74e7d9df92f687ac06275",
+      "agentconf/or2/scoring.py": "3c74236cb79c339b1615a7cf44d57b362c6dfd38ddae82ae010059507b836842",
+      "agentconf/or2/selection.py": "3b305a9735ba870cf1b64cfc0c2cbd474d1447e88d4722dce1e799a8cffe020f",
+      "agentconf/or2/selector.py": "50bbb66645e40872cdbb535399d272d6a37cdc59ec9a983ccb86463360e75836",
+      "agentconf/or2/training.py": "c32b57080a42e7f7a8c7368e2d79ae85e2844fca2694886e3a7dcc8f55dfbd19",
+      "scripts/26_open_questions.py": "f97dc3c0ebcb951e3ab24e21da09d769db5dfd7535ec872b8969df2685ee7897",
+      "scripts/35_or2_replay.py": "4573b0f64107a4f03e9d4a6a8a19222f45a7642c59d0afdf762a2b4869d2d550",
+      "scripts/38_or2_inventory.py": "1fa08d9c49df9ee43ebe03fef8c292eed17c03333473e77af99b62f32a9f93ea",
+      "scripts/39_or2_pilot.py": "387d33e9a737ec4c9730eab4b1da8df2a4c604b2f0a9170b62d13c8566a0ca89",
+      "scripts/41_or2_confirm.py": "73b9623833e9ef06bcb006f260de13d96887ab864d23445989484ba78d566221",
+      "scripts/42_or2_freeze.py": "d89a80ca5d2bc725d75c213744ec1655b1a97090f169982a32da155de55eea90",
+      "scripts/43_or2_collect_test.py": "62e2c4526d4c7064b3811ef5e3623f1cb64a972306f1aedadc0825aa34823bc2"
+    },
+    "fit_runtime": "Offline local CPU, single BLAS thread per process",
+    "work_root": "runs/or2_r4",
+    "hub": ".cache/huggingface/hub",
+    "primary_fit_seconds": {
+      "qwen2.5-7b": 3767.8,
+      "llama3.1-8b": 4261.0,
+      "qwen3-8b": 3474.6
+    },
+    "passed_unit_tests": 58,
+    "skipped_unit_tests": 1,
+    "skip_reason": "test_single_writer uses a Linux server lock. Skipped on Windows.",
+    "tests_sha256_lf": {
+      "tests/test_or2_before_repeat.py": "f66158b0a852e08ab5b6c3e133af6394938e535f4fb32d139f2c9746c36fd334",
+      "tests/test_or2_branches.py": "eb887fd490b2c527937b22740ab8e68ea9260d1e4ec13f2dfbf25a6c9cfc512e",
+      "tests/test_or2_bridge.py": "fb104f3a223cfbe2ea2fc3949f3c8d88cc4eb51fe10af4c9a6145416bef943ae",
+      "tests/test_or2_candidates.py": "cf38506e0a4733b30a42e4f9d08471da9d123b1ffdc6021c9fc4d4569444e8be",
+      "tests/test_or2_confirm.py": "d196eda2f10d8c005300dd2a86d2f7f65f676597efbc9a602dfd48bdf9eb28a8",
+      "tests/test_or2_inventory.py": "c3263e4ccf91da7aa60bd03ec84484513ea76ca550e5434102a9185144bbf809",
+      "tests/test_or2_metrics.py": "4a45e4352c08650910dac6b8ffd261edd7a19cbb2c960970d59edcd57a9f896e",
+      "tests/test_or2_pilot.py": "cd2f4eef17eb34468b525a6ce2524c0a1a1845b45c5b481b312e6527e528895a",
+      "tests/test_or2_replay.py": "e691f945bd4097442a7fddfe0be5ea42712e019b68ea4199ec7c532adb0df24e",
+      "tests/test_or2_revisions.py": "a41663f61047a533e165da5fb1f0089a48b4e7e0522d3db9735547fd22bb099f",
+      "tests/test_or2_verify_return.py": "d2f1a7ca444fa9effaa687dbd322ebfd194f7a32b5fc25e250630fbe41ab5544"
+    }
+  }
+}

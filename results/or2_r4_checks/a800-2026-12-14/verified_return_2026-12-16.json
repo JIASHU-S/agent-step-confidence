@@ -1,0 +1,158 @@
+{
+  "scope": "OR2 RC4 Amendment 1, train A1 0.7, integrity and runtime only",
+  "analysis_source": "0b5207316180c89c08532e93291fae9c41c6263f348f08c5f48db7e42d417ad7",
+  "declaration": "94aa645e479893befcbfd6e6b37cc693698e9e42ef49802b20858d5d2a36b555",
+  "totals": {
+    "verified_files": 7210,
+    "verified_bytes": 12484554443,
+    "checkpoints": 3600,
+    "training_questions": 1200
+  },
+  "metadata": {
+    "files": 7,
+    "verified_bytes": 20272,
+    "manifest_sha256": "99b638d9df6e2f363714ca2633a996febdcefeda8f75eb7aa82a9996ea4e3aeb"
+  },
+  "models": {
+    "qwen2.5-7b": {
+      "files": 2401,
+      "verified_bytes": 3761364241,
+      "manifest_sha256": "053d7f7a552608735620bb6d80d25d74dc9aa6e9bd00f3b5e1fce31eb985d403",
+      "checkpoints": {
+        "hotpot": 400,
+        "musique": 400,
+        "2wiki": 400
+      },
+      "collection_key": "d6842670c8e471e0f4143647bfd79634fb889d708b84eb5dcb4d8b8064f2e1d0",
+      "bundle_sha256": "673486e19e68b96f33c44af90b11f86f45ca627fb4d1f64266cc0c27c229beeb",
+      "synthetic_peak_bytes": 15299555328
+    },
+    "llama3.1-8b": {
+      "files": 2401,
+      "verified_bytes": 4735166778,
+      "manifest_sha256": "fa2e243f184915856c769b75ad866402c64131c66991a131de35246f96220f2b",
+      "checkpoints": {
+        "hotpot": 400,
+        "musique": 400,
+        "2wiki": 400
+      },
+      "collection_key": "c93c1a4c8a6a8c913158cdec3355f07fffae8e68e52849390b8c0bfbf05924a7",
+      "bundle_sha256": "52c7621544af7678499e6bb182a52c759f7a08e074fd7f200c1f35714ebce4e9",
+      "synthetic_peak_bytes": 16126908416
+    },
+    "qwen3-8b": {
+      "files": 2401,
+      "verified_bytes": 3988003152,
+      "manifest_sha256": "845850de6db10169cf8384c89352cb823166a226de5e8ef6b3813fe659ce260d",
+      "checkpoints": {
+        "hotpot": 400,
+        "musique": 400,
+        "2wiki": 400
+      },
+      "collection_key": "fbc4423f7d3117e73e1b0e0cc480a39aad2f8f2d7d9ee930709917d6b57d88f1",
+      "bundle_sha256": "ef2118a4f5a499c2368369cafaabafe57148805ed8ae9a22742d4e61b5cfbe3e",
+      "synthetic_peak_bytes": 16458365440
+    }
+  },
+  "runtime": {
+    "declaration_saved": "2026-12-14T20:14:33+10:00",
+    "final_log": "2026-12-15T13:04:14+10:00",
+    "wall_seconds": 60581,
+    "overall_checkpoints_per_hour": 213.928,
+    "matched": {
+      "first": 51,
+      "last": 400,
+      "checkpoints": 3150,
+      "seconds_each_by_model": {
+        "qwen2.5-7b": 15.7676,
+        "llama3.1-8b": 16.5771,
+        "qwen3-8b": 17.8981
+      },
+      "seconds_each_by_dataset": {
+        "hotpot": 14.04,
+        "musique": 19.7838,
+        "2wiki": 16.419
+      }
+    },
+    "phases": {
+      "qwen2.5-7b": {
+        "finished_phase_seconds": 18852.8,
+        "datasets": {
+          "hotpot": {
+            "reused": 0,
+            "new": 400,
+            "phase_seconds": 5192,
+            "matched_seconds": 4583,
+            "matched_seconds_each": 13.0943
+          },
+          "musique": {
+            "reused": 0,
+            "new": 400,
+            "phase_seconds": 7540,
+            "matched_seconds": 6557,
+            "matched_seconds_each": 18.7343
+          },
+          "2wiki": {
+            "reused": 0,
+            "new": 400,
+            "phase_seconds": 6120,
+            "matched_seconds": 5416,
+            "matched_seconds_each": 15.4743
+          }
+        }
+      },
+      "llama3.1-8b": {
+        "finished_phase_seconds": 19175.8,
+        "datasets": {
+          "hotpot": {
+            "reused": 48,
+            "new": 352,
+            "phase_seconds": 4971,
+            "matched_seconds": 4876,
+            "matched_seconds_each": 13.9314
+          },
+          "musique": {
+            "reused": 0,
+            "new": 400,
+            "phase_seconds": 7852,
+            "matched_seconds": 6966,
+            "matched_seconds_each": 19.9029
+          },
+          "2wiki": {
+            "reused": 0,
+            "new": 400,
+            "phase_seconds": 6352,
+            "matched_seconds": 5564,
+            "matched_seconds_each": 15.8971
+          }
+        }
+      },
+      "qwen3-8b": {
+        "finished_phase_seconds": 21577.9,
+        "datasets": {
+          "hotpot": {
+            "reused": 0,
+            "new": 400,
+            "phase_seconds": 6075,
+            "matched_seconds": 5283,
+            "matched_seconds_each": 15.0943
+          },
+          "musique": {
+            "reused": 0,
+            "new": 400,
+            "phase_seconds": 8311,
+            "matched_seconds": 7250,
+            "matched_seconds_each": 20.7143
+          },
+          "2wiki": {
+            "reused": 0,
+            "new": 400,
+            "phase_seconds": 7191,
+            "matched_seconds": 6260,
+            "matched_seconds_each": 17.8857
+          }
+        }
+      }
+    }
+  }
+}

@@ -7,3 +7,11 @@ scripts/or1_paired_feasibility_2026-12-12.py text eol=lf
 scripts/or1_train_diagnostic_2026-12-12.py text eol=lf
 scripts/or2_auroc_pair_share_2026-12-12.py text eol=lf
 scripts/or2_rc1_verification.py text eol=lf
+
+# The archived RC4 review has byte hashes of both CRLF and LF originals.
+results/or2_r4_checks/masked_A1_07_2026-12-17/** -text
+results/or2_r4_checks/registration_2026-12-18/** text eol=lf
+manifests/open_retrieval/or2_freeze.2026-12-18.json text eol=lf
+configs/or2/registration.2026-12-18.json text eol=lf
+protocols/open_retrieval_v2_registration_2026-12-18.md text eol=lf
+scripts/or2_registration_audit_2026-12-18.py text eol=lf

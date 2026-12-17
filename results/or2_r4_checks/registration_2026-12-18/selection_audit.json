@@ -1,0 +1,496 @@
+{
+  "comparisons": {
+    "2wiki": {
+      "or1/2wiki/pilot": {
+        "compared_pool_n": 50,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.37174957773948203,
+        "near_pairs": 0,
+        "shared_ids": 0
+      },
+      "or1/2wiki/test": {
+        "compared_pool_n": 600,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.5912744055753274,
+        "near_pairs": 0,
+        "shared_ids": 0
+      },
+      "or1/2wiki/train": {
+        "compared_pool_n": 400,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.5262728454153713,
+        "near_pairs": 0,
+        "shared_ids": 0
+      },
+      "or1/2wiki_source/main": {
+        "compared_pool_n": 4000,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.639163026466749,
+        "near_pairs": 0,
+        "shared_ids": 0
+      },
+      "or1/2wiki_source/pilot": {
+        "compared_pool_n": 100,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.2526931632065158,
+        "near_pairs": 0,
+        "shared_ids": 0
+      },
+      "or1/2wiki_source/reserve": {
+        "compared_pool_n": 2000,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.48831288626877567,
+        "near_pairs": 0,
+        "shared_ids": 0
+      },
+      "or1/hotpot/pilot": {
+        "compared_pool_n": 100,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.22395308266100988,
+        "near_pairs": 0,
+        "shared_ids": null
+      },
+      "or1/hotpot/test": {
+        "compared_pool_n": 600,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.3265430689643148,
+        "near_pairs": 0,
+        "shared_ids": null
+      },
+      "or1/hotpot/train": {
+        "compared_pool_n": 400,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.2313675898230842,
+        "near_pairs": 0,
+        "shared_ids": null
+      },
+      "or1/musique/pilot": {
+        "compared_pool_n": 100,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.10521635815561894,
+        "near_pairs": 0,
+        "shared_ids": null
+      },
+      "or1/musique/test": {
+        "compared_pool_n": 600,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.17853761010298402,
+        "near_pairs": 0,
+        "shared_ids": null
+      },
+      "or1/musique/train": {
+        "compared_pool_n": 400,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.25568821048218227,
+        "near_pairs": 0,
+        "shared_ids": null
+      },
+      "or2/2wiki": {
+        "compared_pool_n": 400,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.5591934808397203,
+        "near_pairs": 0,
+        "shared_ids": 0
+      },
+      "or2/hotpot": {
+        "compared_pool_n": 400,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.23403738485833747,
+        "near_pairs": 0,
+        "shared_ids": null
+      },
+      "or2/musique": {
+        "compared_pool_n": 400,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.31991072636888795,
+        "near_pairs": 0,
+        "shared_ids": null
+      },
+      "ref/2wiki_old_source": {
+        "compared_pool_n": 4200,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.6141190755634756,
+        "near_pairs": 0,
+        "shared_ids": 0
+      },
+      "ref/hotpot_heldout_v1": {
+        "compared_pool_n": 800,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.3038260402317433,
+        "near_pairs": 0,
+        "shared_ids": null
+      },
+      "ref/hotpot_legacy": {
+        "compared_pool_n": 900,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.2937070178859182,
+        "near_pairs": 0,
+        "shared_ids": null
+      },
+      "ref/triviaqa_validation": {
+        "compared_pool_n": 9960,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.3644654815305377,
+        "near_pairs": 0,
+        "shared_ids": null
+      }
+    },
+    "hotpot": {
+      "or1/2wiki/pilot": {
+        "compared_pool_n": 50,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.18464430378879942,
+        "near_pairs": 0,
+        "shared_ids": null
+      },
+      "or1/2wiki/test": {
+        "compared_pool_n": 600,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.2625238491629574,
+        "near_pairs": 0,
+        "shared_ids": null
+      },
+      "or1/2wiki/train": {
+        "compared_pool_n": 400,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.2674650964782228,
+        "near_pairs": 0,
+        "shared_ids": null
+      },
+      "or1/2wiki_source/main": {
+        "compared_pool_n": 4000,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.3397123872508079,
+        "near_pairs": 0,
+        "shared_ids": null
+      },
+      "or1/2wiki_source/pilot": {
+        "compared_pool_n": 100,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.20498733321672036,
+        "near_pairs": 0,
+        "shared_ids": null
+      },
+      "or1/2wiki_source/reserve": {
+        "compared_pool_n": 2000,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.30988364637163157,
+        "near_pairs": 0,
+        "shared_ids": null
+      },
+      "or1/hotpot/pilot": {
+        "compared_pool_n": 100,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.3022079055775186,
+        "near_pairs": 0,
+        "shared_ids": 0
+      },
+      "or1/hotpot/test": {
+        "compared_pool_n": 600,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.33704050923343504,
+        "near_pairs": 0,
+        "shared_ids": 0
+      },
+      "or1/hotpot/train": {
+        "compared_pool_n": 400,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.4120903682430265,
+        "near_pairs": 0,
+        "shared_ids": 0
+      },
+      "or1/musique/pilot": {
+        "compared_pool_n": 100,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.21746642249893616,
+        "near_pairs": 0,
+        "shared_ids": null
+      },
+      "or1/musique/test": {
+        "compared_pool_n": 600,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.33359579850428367,
+        "near_pairs": 0,
+        "shared_ids": null
+      },
+      "or1/musique/train": {
+        "compared_pool_n": 400,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.24758720423229447,
+        "near_pairs": 0,
+        "shared_ids": null
+      },
+      "or2/hotpot": {
+        "compared_pool_n": 400,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.28059721355665745,
+        "near_pairs": 0,
+        "shared_ids": 0
+      },
+      "ref/2wiki_old_source": {
+        "compared_pool_n": 4200,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.31732296978945695,
+        "near_pairs": 0,
+        "shared_ids": null
+      },
+      "ref/hotpot_heldout_v1": {
+        "compared_pool_n": 800,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.6740998441281111,
+        "near_pairs": 0,
+        "shared_ids": 0
+      },
+      "ref/hotpot_legacy": {
+        "compared_pool_n": 900,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.4872484537408069,
+        "near_pairs": 0,
+        "shared_ids": 0
+      },
+      "ref/triviaqa_validation": {
+        "compared_pool_n": 9960,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.43334292517485096,
+        "near_pairs": 0,
+        "shared_ids": null
+      }
+    },
+    "musique": {
+      "or1/2wiki/pilot": {
+        "compared_pool_n": 50,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.2497323039551209,
+        "near_pairs": 0,
+        "shared_ids": null
+      },
+      "or1/2wiki/test": {
+        "compared_pool_n": 600,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.3218152981917799,
+        "near_pairs": 0,
+        "shared_ids": null
+      },
+      "or1/2wiki/train": {
+        "compared_pool_n": 400,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.33390381487211096,
+        "near_pairs": 0,
+        "shared_ids": null
+      },
+      "or1/2wiki_source/main": {
+        "compared_pool_n": 4000,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.34951521819293613,
+        "near_pairs": 0,
+        "shared_ids": null
+      },
+      "or1/2wiki_source/pilot": {
+        "compared_pool_n": 100,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.3460114813740768,
+        "near_pairs": 0,
+        "shared_ids": null
+      },
+      "or1/2wiki_source/reserve": {
+        "compared_pool_n": 2000,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.3775262276876857,
+        "near_pairs": 0,
+        "shared_ids": null
+      },
+      "or1/hotpot/pilot": {
+        "compared_pool_n": 100,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.31825725811233935,
+        "near_pairs": 0,
+        "shared_ids": null
+      },
+      "or1/hotpot/test": {
+        "compared_pool_n": 600,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.4715791069655335,
+        "near_pairs": 0,
+        "shared_ids": null
+      },
+      "or1/hotpot/train": {
+        "compared_pool_n": 400,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.28429604658561547,
+        "near_pairs": 0,
+        "shared_ids": null
+      },
+      "or1/musique/pilot": {
+        "compared_pool_n": 100,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.32403368842788915,
+        "near_pairs": 0,
+        "shared_ids": 0
+      },
+      "or1/musique/test": {
+        "compared_pool_n": 600,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.5375926679014793,
+        "near_pairs": 0,
+        "shared_ids": 0
+      },
+      "or1/musique/train": {
+        "compared_pool_n": 400,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.3887319063718406,
+        "near_pairs": 0,
+        "shared_ids": 0
+      },
+      "or2/hotpot": {
+        "compared_pool_n": 400,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.34156467701265497,
+        "near_pairs": 0,
+        "shared_ids": null
+      },
+      "or2/musique": {
+        "compared_pool_n": 400,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.798426038644954,
+        "near_pairs": 0,
+        "shared_ids": 0
+      },
+      "ref/2wiki_old_source": {
+        "compared_pool_n": 4200,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.42725853594481206,
+        "near_pairs": 0,
+        "shared_ids": null
+      },
+      "ref/hotpot_heldout_v1": {
+        "compared_pool_n": 800,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.29525588112311024,
+        "near_pairs": 0,
+        "shared_ids": null
+      },
+      "ref/hotpot_legacy": {
+        "compared_pool_n": 900,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.2672119001277379,
+        "near_pairs": 0,
+        "shared_ids": null
+      },
+      "ref/triviaqa_validation": {
+        "compared_pool_n": 9960,
+        "identical_normalized_texts": 0,
+        "maximum_cosine": 0.5634631432187052,
+        "near_pairs": 0,
+        "shared_ids": null
+      }
+    }
+  },
+  "historical_gold_title_checks": {
+    "2wiki": {
+      "or1_overlap": {
+        "pilot": 1,
+        "test": 27,
+        "train": 12
+      },
+      "provisional_overlap": 47,
+      "provisional_pool_n": 1014,
+      "sample_n": 500,
+      "sample_order_sha256": "950d42c9492cf92cea828bd967014178d0db6670502a0907335fa653da6cd235",
+      "sampling": "default_rng(0).choice(12576, 500, replace=False) over 2Wiki dev in file order",
+      "selected_n": 400,
+      "selected_not_in_check": 387,
+      "selected_overlap": 13,
+      "selected_overlap_digest": "d0ed3fa3454173282206f1bbc9599678bd186296fe9a11731232f7934e83af08",
+      "source": "pool_check.py"
+    },
+    "hotpot": {
+      "or1_overlap": {
+        "pilot": 9,
+        "test": 39,
+        "train": 25
+      },
+      "provisional_overlap": 315,
+      "provisional_pool_n": 4605,
+      "sample_n": 500,
+      "sample_order_sha256": "0c85a2f21845573f5fba5c3c4a5037256ff1c7ff727bce1b6593285cb5d5a25e",
+      "sampling": "default_rng(0).choice(7405, 500, replace=False) over HotpotQA dev in file order",
+      "selected_n": 400,
+      "selected_not_in_check": 374,
+      "selected_overlap": 26,
+      "selected_overlap_digest": "299cdfac5389b0ab92173785b7d4af8e1d494f62621326163fb8d08319fe5026",
+      "source": "pool_check.py"
+    },
+    "musique": {
+      "or1_overlap": {
+        "pilot": 0,
+        "test": 119,
+        "train": 0
+      },
+      "provisional_overlap": 87,
+      "provisional_pool_n": 445,
+      "sample_n": 500,
+      "sample_order_sha256": "c6ae22e8ec84cd7a4cb0b12b07221295a19068217940e7603fe5a58cd93b879a",
+      "sampling": "default_rng(0), third call: permutation(2417)[:500] over MuSiQue-Ans dev in file order, after two earlier permutation(2417) calls",
+      "selected_n": 400,
+      "selected_not_in_check": 321,
+      "selected_overlap": 79,
+      "selected_overlap_components": 68,
+      "selected_overlap_digest": "dce493ac5dc9d2f794bc1c15287e09b78ded7f34ab242a2e25ee3ff981ee115a",
+      "selected_questions_in_shared_components": 160,
+      "shared_full_dev_components": 71,
+      "source": "musique_check.py"
+    }
+  },
+  "historical_sources_sha256_lf": {
+    "ids.json": "34ac1934b16d57e28b1e08eb3c752f7f5a3b630c5589a203f4fa864e54e84722",
+    "musique_check.py": "f530803aefc2fc35e7557bba1ed533f3a287be6d0c0b3b1fdc844b82221bf6cd",
+    "pool_check.py": "02b545e92d1bec6e35722dac223c64f8ec5fbf8a3d3204fc1274c30629c347ab"
+  },
+  "id_scope": "Null shared_ids indicates different ID namespaces. Test text in all comparisons.",
+  "largest_cosine": 0.798426038644954,
+  "musique": {
+    "all_dev_components": 544,
+    "all_dev_questions": 2417,
+    "largest_selected_component": 8,
+    "or1_test_components": 280,
+    "or1_test_groups_within_old_split": 298,
+    "or1_test_shared_components": 0,
+    "selected_components": 245,
+    "selected_groups_sha256": "01e0dcb63e68fe5177f62acbeb703f7722c82deae020bda64166f38a208e0de2",
+    "selected_size_frequency": {
+      "1": 170,
+      "2": 27,
+      "3": 26,
+      "4": 17,
+      "5": 2,
+      "6": 2,
+      "8": 1
+    },
+    "shared_direct_hops_with_or1_test": 0,
+    "shared_hop_ids_with_other_splits": {
+      "pilot": 0,
+      "train": 0
+    },
+    "train_components": 321,
+    "train_size_frequency": {
+      "1": 261,
+      "2": 43,
+      "3": 15,
+      "4": 2
+    }
+  },
+  "near_cutoff": 0.8,
+  "near_tolerance": 1e-12,
+  "ordered_ids_digest": {
+    "2wiki": "4b62612733d7383ce382995ae93c89d0a1227a668e357c4e235424975ebd281c",
+    "hotpot": "2a699a449d3e49500cd6db0ef723078f3de64f1db8ac1bb2a6caa436423ff2ea",
+    "musique": "72ad783e057d4bc321fed294276272bab2654d622fb499fb02872fa578b7b3f6"
+  },
+  "questions_v1_sha256_lf": "f60f545d425a8a8cf7a254e273e67a8448378c9bbfc293624e6268373cfc303b",
+  "selected_counts": {
+    "2wiki": 400,
+    "hotpot": 400,
+    "musique": 400
+  },
+  "selection_digest": "a5737f54dc13eec9c1ce29c5b730b1d139e38a065d1b65ab0d20450933dfae9f"
+}

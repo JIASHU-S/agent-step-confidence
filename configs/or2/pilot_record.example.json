@@ -1,0 +1,12 @@
+{
+  "protocol_sha256_lf": "25f5d36b8183f1401d5ea8076b158511659e26fdc05df49667e4a4431c886c83",
+  "margins_declared_brisbane": null,
+  "repeat_completed_brisbane": null,
+  "registered_brisbane": null,
+  "epsilon_q": null,
+  "epsilon_u": null,
+  "q1_half_width_target": null,
+  "reporting": "RC4 section 5 masked",
+  "order": "A1 then A2, all then first, 0.7 then 1.0, increasing question counts",
+  "seed": 0
+}

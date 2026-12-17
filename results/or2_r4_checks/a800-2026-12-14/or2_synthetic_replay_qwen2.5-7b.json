@@ -1,0 +1,74 @@
+{
+  "synthetic": true,
+  "model": "qwen2.5-7b",
+  "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "collection_source": "c3e3d6566d628034ce0c8bc84f7733f01b281f858a7d45bb68628b987c07166f",
+  "torch": "2.6.0+cu124",
+  "transformers": "4.57.6",
+  "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+  "tokens": {
+    "joined_prefix_changes": [
+      "\"Atlas\"",
+      "-20",
+      "(test)",
+      "pine",
+      "/alpha"
+    ],
+    "converted_greedy_boundaries": [
+      "\"Atlas\"",
+      "-20",
+      "(test)",
+      "pine",
+      "/alpha"
+    ],
+    "aligned_cases": 26,
+    "siblings": 6
+  },
+  "replay": {
+    "device": "NVIDIA A800-SXM4-80GB",
+    "cpu_offload": false,
+    "dtype": "torch.bfloat16",
+    "layers": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28
+    ],
+    "batch_size": 1,
+    "replay": "independent-v1",
+    "input_tokens": 100,
+    "diagnostic_padded_batch": {
+      "size": 6,
+      "single_vs_batch": {
+        "hidden_relative_l2": 0.03675609827041626,
+        "lp_absolute": 0.26159095764160156
+      }
+    },
+    "seconds": 0.1341676190495491,
+    "input_tokens_per_second": 745.3363241324962,
+    "peak_allocated_bytes": 15299555328,
+    "differences": {
+      "full_logits": {
+        "hidden_relative_l2": 0.0,
+        "lp_absolute": 1.201988197863102e-08
+      },
+      "single_repeat": {
+        "hidden_relative_l2": 0.0,
+        "lp_absolute": 0.0
+      },
+      "reorder": {
+        "hidden_relative_l2": 0.0,
+        "lp_absolute": 0.0
+      }
+    },
+    "tolerances": {
+      "hidden_relative_l2": 1e-05,
+      "lp_absolute": 1e-05
+    },
+    "passed": true
+  }
+}

@@ -1,0 +1,2589 @@
+{
+ "synthetic": false,
+ "reduced_grid": false,
+ "masked": true,
+ "numpy": "1.26.4",
+ "sklearn": "1.7.2",
+ "collection": "d6842670c8e471e0f4143647bfd79634fb889d708b84eb5dcb4d8b8064f2e1d0",
+ "scopes": {
+  "all": {
+   "scope": "all",
+   "counts": {
+    "hotpot": {
+     "prefixes": 1012,
+     "informative": 129,
+     "groups": 399,
+     "informative_groups": 94
+    },
+    "musique": {
+     "prefixes": 1631,
+     "informative": 184,
+     "groups": 321,
+     "informative_groups": 116
+    },
+    "2wiki": {
+     "prefixes": 1296,
+     "informative": 92,
+     "groups": 400,
+     "informative_groups": 76
+    }
+   },
+   "folds": [
+    {
+     "outer": 0,
+     "fit": {
+      "hotpot": {
+       "prefixes": 820,
+       "informative": 112,
+       "groups": 319,
+       "informative_groups": 81
+      },
+      "musique": {
+       "prefixes": 1341,
+       "informative": 150,
+       "groups": 257,
+       "informative_groups": 93
+      },
+      "2wiki": {
+       "prefixes": 1051,
+       "informative": 77,
+       "groups": 320,
+       "informative_groups": 63
+      }
+     },
+     "validation": {
+      "hotpot": {
+       "prefixes": 192,
+       "informative": 17,
+       "groups": 80,
+       "informative_groups": 13
+      },
+      "musique": {
+       "prefixes": 290,
+       "informative": 34,
+       "groups": 64,
+       "informative_groups": 23
+      },
+      "2wiki": {
+       "prefixes": 245,
+       "informative": 15,
+       "groups": 80,
+       "informative_groups": 13
+      }
+     },
+     "inner": [
+      {
+       "fold": 1,
+       "fit": {
+        "hotpot": {
+         "prefixes": 581,
+         "informative": 72,
+         "groups": 239,
+         "informative_groups": 53
+        },
+        "musique": {
+         "prefixes": 987,
+         "informative": 109,
+         "groups": 193,
+         "informative_groups": 70
+        },
+        "2wiki": {
+         "prefixes": 788,
+         "informative": 56,
+         "groups": 240,
+         "informative_groups": 48
+        }
+       },
+       "validation": {
+        "hotpot": {
+         "prefixes": 239,
+         "informative": 40,
+         "groups": 80,
+         "informative_groups": 28
+        },
+        "musique": {
+         "prefixes": 354,
+         "informative": 41,
+         "groups": 64,
+         "informative_groups": 23
+        },
+        "2wiki": {
+         "prefixes": 263,
+         "informative": 21,
+         "groups": 80,
+         "informative_groups": 15
+        }
+       }
+      },
+      {
+       "fold": 2,
+       "fit": {
+        "hotpot": {
+         "prefixes": 626,
+         "informative": 89,
+         "groups": 240,
+         "informative_groups": 64
+        },
+        "musique": {
+         "prefixes": 1011,
+         "informative": 113,
+         "groups": 193,
+         "informative_groups": 69
+        },
+        "2wiki": {
+         "prefixes": 780,
+         "informative": 56,
+         "groups": 240,
+         "informative_groups": 47
+        }
+       },
+       "validation": {
+        "hotpot": {
+         "prefixes": 194,
+         "informative": 23,
+         "groups": 79,
+         "informative_groups": 17
+        },
+        "musique": {
+         "prefixes": 330,
+         "informative": 37,
+         "groups": 64,
+         "informative_groups": 24
+        },
+        "2wiki": {
+         "prefixes": 271,
+         "informative": 21,
+         "groups": 80,
+         "informative_groups": 16
+        }
+       }
+      },
+      {
+       "fold": 3,
+       "fit": {
+        "hotpot": {
+         "prefixes": 636,
+         "informative": 87,
+         "groups": 239,
+         "informative_groups": 63
+        },
+        "musique": {
+         "prefixes": 1014,
+         "informative": 120,
+         "groups": 193,
+         "informative_groups": 73
+        },
+        "2wiki": {
+         "prefixes": 788,
+         "informative": 57,
+         "groups": 240,
+         "informative_groups": 45
+        }
+       },
+       "validation": {
+        "hotpot": {
+         "prefixes": 184,
+         "informative": 25,
+         "groups": 80,
+         "informative_groups": 18
+        },
+        "musique": {
+         "prefixes": 327,
+         "informative": 30,
+         "groups": 64,
+         "informative_groups": 20
+        },
+        "2wiki": {
+         "prefixes": 263,
+         "informative": 20,
+         "groups": 80,
+         "informative_groups": 18
+        }
+       }
+      },
+      {
+       "fold": 4,
+       "fit": {
+        "hotpot": {
+         "prefixes": 617,
+         "informative": 88,
+         "groups": 239,
+         "informative_groups": 63
+        },
+        "musique": {
+         "prefixes": 1011,
+         "informative": 108,
+         "groups": 192,
+         "informative_groups": 67
+        },
+        "2wiki": {
+         "prefixes": 797,
+         "informative": 62,
+         "groups": 240,
+         "informative_groups": 49
+        }
+       },
+       "validation": {
+        "hotpot": {
+         "prefixes": 203,
+         "informative": 24,
+         "groups": 80,
+         "informative_groups": 18
+        },
+        "musique": {
+         "prefixes": 330,
+         "informative": 42,
+         "groups": 65,
+         "informative_groups": 26
+        },
+        "2wiki": {
+         "prefixes": 254,
+         "informative": 15,
+         "groups": 80,
+         "informative_groups": 14
+        }
+       }
+      }
+     ]
+    },
+    {
+     "outer": 1,
+     "fit": {
+      "hotpot": {
+       "prefixes": 773,
+       "informative": 89,
+       "groups": 319,
+       "informative_groups": 66
+      },
+      "musique": {
+       "prefixes": 1277,
+       "informative": 143,
+       "groups": 257,
+       "informative_groups": 93
+      },
+      "2wiki": {
+       "prefixes": 1033,
+       "informative": 71,
+       "groups": 320,
+       "informative_groups": 61
+      }
+     },
+     "validation": {
+      "hotpot": {
+       "prefixes": 239,
+       "informative": 40,
+       "groups": 80,
+       "informative_groups": 28
+      },
+      "musique": {
+       "prefixes": 354,
+       "informative": 41,
+       "groups": 64,
+       "informative_groups": 23
+      },
+      "2wiki": {
+       "prefixes": 263,
+       "informative": 21,
+       "groups": 80,
+       "informative_groups": 15
+      }
+     },
+     "inner": [
+      {
+       "fold": 0,
+       "fit": {
+        "hotpot": {
+         "prefixes": 581,
+         "informative": 72,
+         "groups": 239,
+         "informative_groups": 53
+        },
+        "musique": {
+         "prefixes": 987,
+         "informative": 109,
+         "groups": 193,
+         "informative_groups": 70
+        },
+        "2wiki": {
+         "prefixes": 788,
+         "informative": 56,
+         "groups": 240,
+         "informative_groups": 48
+        }
+       },
+       "validation": {
+        "hotpot": {
+         "prefixes": 192,
+         "informative": 17,
+         "groups": 80,
+         "informative_groups": 13
+        },
+        "musique": {
+         "prefixes": 290,
+         "informative": 34,
+         "groups": 64,
+         "informative_groups": 23
+        },
+        "2wiki": {
+         "prefixes": 245,
+         "informative": 15,
+         "groups": 80,
+         "informative_groups": 13
+        }
+       }
+      },
+      {
+       "fold": 2,
+       "fit": {
+        "hotpot": {
+         "prefixes": 579,
+         "informative": 66,
+         "groups": 240,
+         "informative_groups": 49
+        },
+        "musique": {
+         "prefixes": 947,
+         "informative": 106,
+         "groups": 193,
+         "informative_groups": 69
+        },
+        "2wiki": {
+         "prefixes": 762,
+         "informative": 50,
+         "groups": 240,
+         "informative_groups": 45
+        }
+       },
+       "validation": {
+        "hotpot": {
+         "prefixes": 194,
+         "informative": 23,
+         "groups": 79,
+         "informative_groups": 17
+        },
+        "musique": {
+         "prefixes": 330,
+         "informative": 37,
+         "groups": 64,
+         "informative_groups": 24
+        },
+        "2wiki": {
+         "prefixes": 271,
+         "informative": 21,
+         "groups": 80,
+         "informative_groups": 16
+        }
+       }
+      },
+      {
+       "fold": 3,
+       "fit": {
+        "hotpot": {
+         "prefixes": 589,
+         "informative": 64,
+         "groups": 239,
+         "informative_groups": 48
+        },
+        "musique": {
+         "prefixes": 950,
+         "informative": 113,
+         "groups": 193,
+         "informative_groups": 73
+        },
+        "2wiki": {
+         "prefixes": 770,
+         "informative": 51,
+         "groups": 240,
+         "informative_groups": 43
+        }
+       },
+       "validation": {
+        "hotpot": {
+         "prefixes": 184,
+         "informative": 25,
+         "groups": 80,
+         "informative_groups": 18
+        },
+        "musique": {
+         "prefixes": 327,
+         "informative": 30,
+         "groups": 64,
+         "informative_groups": 20
+        },
+        "2wiki": {
+         "prefixes": 263,
+         "informative": 20,
+         "groups": 80,
+         "informative_groups": 18
+        }
+       }
+      },
+      {
+       "fold": 4,
+       "fit": {
+        "hotpot": {
+         "prefixes": 570,
+         "informative": 65,
+         "groups": 239,
+         "informative_groups": 48
+        },
+        "musique": {
+         "prefixes": 947,
+         "informative": 101,
+         "groups": 192,
+         "informative_groups": 67
+        },
+        "2wiki": {
+         "prefixes": 779,
+         "informative": 56,
+         "groups": 240,
+         "informative_groups": 47
+        }
+       },
+       "validation": {
+        "hotpot": {
+         "prefixes": 203,
+         "informative": 24,
+         "groups": 80,
+         "informative_groups": 18
+        },
+        "musique": {
+         "prefixes": 330,
+         "informative": 42,
+         "groups": 65,
+         "informative_groups": 26
+        },
+        "2wiki": {
+         "prefixes": 254,
+         "informative": 15,
+         "groups": 80,
+         "informative_groups": 14
+        }
+       }
+      }
+     ]
+    },
+    {
+     "outer": 2,
+     "fit": {
+      "hotpot": {
+       "prefixes": 818,
+       "informative": 106,
+       "groups": 320,
+       "informative_groups": 77
+      },
+      "musique": {
+       "prefixes": 1301,
+       "informative": 147,
+       "groups": 257,
+       "informative_groups": 92
+      },
+      "2wiki": {
+       "prefixes": 1025,
+       "informative": 71,
+       "groups": 320,
+       "informative_groups": 60
+      }
+     },
+     "validation": {
+      "hotpot": {
+       "prefixes": 194,
+       "informative": 23,
+       "groups": 79,
+       "informative_groups": 17
+      },
+      "musique": {
+       "prefixes": 330,
+       "informative": 37,
+       "groups": 64,
+       "informative_groups": 24
+      },
+      "2wiki": {
+       "prefixes": 271,
+       "informative": 21,
+       "groups": 80,
+       "informative_groups": 16
+      }
+     },
+     "inner": [
+      {
+       "fold": 0,
+       "fit": {
+        "hotpot": {
+         "prefixes": 626,
+         "informative": 89,
+         "groups": 240,
+         "informative_groups": 64
+        },
+        "musique": {
+         "prefixes": 1011,
+         "informative": 113,
+         "groups": 193,
+         "informative_groups": 69
+        },
+        "2wiki": {
+         "prefixes": 780,
+         "informative": 56,
+         "groups": 240,
+         "informative_groups": 47
+        }
+       },
+       "validation": {
+        "hotpot": {
+         "prefixes": 192,
+         "informative": 17,
+         "groups": 80,
+         "informative_groups": 13
+        },
+        "musique": {
+         "prefixes": 290,
+         "informative": 34,
+         "groups": 64,
+         "informative_groups": 23
+        },
+        "2wiki": {
+         "prefixes": 245,
+         "informative": 15,
+         "groups": 80,
+         "informative_groups": 13
+        }
+       }
+      },
+      {
+       "fold": 1,
+       "fit": {
+        "hotpot": {
+         "prefixes": 579,
+         "informative": 66,
+         "groups": 240,
+         "informative_groups": 49
+        },
+        "musique": {
+         "prefixes": 947,
+         "informative": 106,
+         "groups": 193,
+         "informative_groups": 69
+        },
+        "2wiki": {
+         "prefixes": 762,
+         "informative": 50,
+         "groups": 240,
+         "informative_groups": 45
+        }
+       },
+       "validation": {
+        "hotpot": {
+         "prefixes": 239,
+         "informative": 40,
+         "groups": 80,
+         "informative_groups": 28
+        },
+        "musique": {
+         "prefixes": 354,
+         "informative": 41,
+         "groups": 64,
+         "informative_groups": 23
+        },
+        "2wiki": {
+         "prefixes": 263,
+         "informative": 21,
+         "groups": 80,
+         "informative_groups": 15
+        }
+       }
+      },
+      {
+       "fold": 3,
+       "fit": {
+        "hotpot": {
+         "prefixes": 634,
+         "informative": 81,
+         "groups": 240,
+         "informative_groups": 59
+        },
+        "musique": {
+         "prefixes": 974,
+         "informative": 117,
+         "groups": 193,
+         "informative_groups": 72
+        },
+        "2wiki": {
+         "prefixes": 762,
+         "informative": 51,
+         "groups": 240,
+         "informative_groups": 42
+        }
+       },
+       "validation": {
+        "hotpot": {
+         "prefixes": 184,
+         "informative": 25,
+         "groups": 80,
+         "informative_groups": 18
+        },
+        "musique": {
+         "prefixes": 327,
+         "informative": 30,
+         "groups": 64,
+         "informative_groups": 20
+        },
+        "2wiki": {
+         "prefixes": 263,
+         "informative": 20,
+         "groups": 80,
+         "informative_groups": 18
+        }
+       }
+      },
+      {
+       "fold": 4,
+       "fit": {
+        "hotpot": {
+         "prefixes": 615,
+         "informative": 82,
+         "groups": 240,
+         "informative_groups": 59
+        },
+        "musique": {
+         "prefixes": 971,
+         "informative": 105,
+         "groups": 192,
+         "informative_groups": 66
+        },
+        "2wiki": {
+         "prefixes": 771,
+         "informative": 56,
+         "groups": 240,
+         "informative_groups": 46
+        }
+       },
+       "validation": {
+        "hotpot": {
+         "prefixes": 203,
+         "informative": 24,
+         "groups": 80,
+         "informative_groups": 18
+        },
+        "musique": {
+         "prefixes": 330,
+         "informative": 42,
+         "groups": 65,
+         "informative_groups": 26
+        },
+        "2wiki": {
+         "prefixes": 254,
+         "informative": 15,
+         "groups": 80,
+         "informative_groups": 14
+        }
+       }
+      }
+     ]
+    },
+    {
+     "outer": 3,
+     "fit": {
+      "hotpot": {
+       "prefixes": 828,
+       "informative": 104,
+       "groups": 319,
+       "informative_groups": 76
+      },
+      "musique": {
+       "prefixes": 1304,
+       "informative": 154,
+       "groups": 257,
+       "informative_groups": 96
+      },
+      "2wiki": {
+       "prefixes": 1033,
+       "informative": 72,
+       "groups": 320,
+       "informative_groups": 58
+      }
+     },
+     "validation": {
+      "hotpot": {
+       "prefixes": 184,
+       "informative": 25,
+       "groups": 80,
+       "informative_groups": 18
+      },
+      "musique": {
+       "prefixes": 327,
+       "informative": 30,
+       "groups": 64,
+       "informative_groups": 20
+      },
+      "2wiki": {
+       "prefixes": 263,
+       "informative": 20,
+       "groups": 80,
+       "informative_groups": 18
+      }
+     },
+     "inner": [
+      {
+       "fold": 0,
+       "fit": {
+        "hotpot": {
+         "prefixes": 636,
+         "informative": 87,
+         "groups": 239,
+         "informative_groups": 63
+        },
+        "musique": {
+         "prefixes": 1014,
+         "informative": 120,
+         "groups": 193,
+         "informative_groups": 73
+        },
+        "2wiki": {
+         "prefixes": 788,
+         "informative": 57,
+         "groups": 240,
+         "informative_groups": 45
+        }
+       },
+       "validation": {
+        "hotpot": {
+         "prefixes": 192,
+         "informative": 17,
+         "groups": 80,
+         "informative_groups": 13
+        },
+        "musique": {
+         "prefixes": 290,
+         "informative": 34,
+         "groups": 64,
+         "informative_groups": 23
+        },
+        "2wiki": {
+         "prefixes": 245,
+         "informative": 15,
+         "groups": 80,
+         "informative_groups": 13
+        }
+       }
+      },
+      {
+       "fold": 1,
+       "fit": {
+        "hotpot": {
+         "prefixes": 589,
+         "informative": 64,
+         "groups": 239,
+         "informative_groups": 48
+        },
+        "musique": {
+         "prefixes": 950,
+         "informative": 113,
+         "groups": 193,
+         "informative_groups": 73
+        },
+        "2wiki": {
+         "prefixes": 770,
+         "informative": 51,
+         "groups": 240,
+         "informative_groups": 43
+        }
+       },
+       "validation": {
+        "hotpot": {
+         "prefixes": 239,
+         "informative": 40,
+         "groups": 80,
+         "informative_groups": 28
+        },
+        "musique": {
+         "prefixes": 354,
+         "informative": 41,
+         "groups": 64,
+         "informative_groups": 23
+        },
+        "2wiki": {
+         "prefixes": 263,
+         "informative": 21,
+         "groups": 80,
+         "informative_groups": 15
+        }
+       }
+      },
+      {
+       "fold": 2,
+       "fit": {
+        "hotpot": {
+         "prefixes": 634,
+         "informative": 81,
+         "groups": 240,
+         "informative_groups": 59
+        },
+        "musique": {
+         "prefixes": 974,
+         "informative": 117,
+         "groups": 193,
+         "informative_groups": 72
+        },
+        "2wiki": {
+         "prefixes": 762,
+         "informative": 51,
+         "groups": 240,
+         "informative_groups": 42
+        }
+       },
+       "validation": {
+        "hotpot": {
+         "prefixes": 194,
+         "informative": 23,
+         "groups": 79,
+         "informative_groups": 17
+        },
+        "musique": {
+         "prefixes": 330,
+         "informative": 37,
+         "groups": 64,
+         "informative_groups": 24
+        },
+        "2wiki": {
+         "prefixes": 271,
+         "informative": 21,
+         "groups": 80,
+         "informative_groups": 16
+        }
+       }
+      },
+      {
+       "fold": 4,
+       "fit": {
+        "hotpot": {
+         "prefixes": 625,
+         "informative": 80,
+         "groups": 239,
+         "informative_groups": 58
+        },
+        "musique": {
+         "prefixes": 974,
+         "informative": 112,
+         "groups": 192,
+         "informative_groups": 70
+        },
+        "2wiki": {
+         "prefixes": 779,
+         "informative": 57,
+         "groups": 240,
+         "informative_groups": 44
+        }
+       },
+       "validation": {
+        "hotpot": {
+         "prefixes": 203,
+         "informative": 24,
+         "groups": 80,
+         "informative_groups": 18
+        },
+        "musique": {
+         "prefixes": 330,
+         "informative": 42,
+         "groups": 65,
+         "informative_groups": 26
+        },
+        "2wiki": {
+         "prefixes": 254,
+         "informative": 15,
+         "groups": 80,
+         "informative_groups": 14
+        }
+       }
+      }
+     ]
+    },
+    {
+     "outer": 4,
+     "fit": {
+      "hotpot": {
+       "prefixes": 809,
+       "informative": 105,
+       "groups": 319,
+       "informative_groups": 76
+      },
+      "musique": {
+       "prefixes": 1301,
+       "informative": 142,
+       "groups": 256,
+       "informative_groups": 90
+      },
+      "2wiki": {
+       "prefixes": 1042,
+       "informative": 77,
+       "groups": 320,
+       "informative_groups": 62
+      }
+     },
+     "validation": {
+      "hotpot": {
+       "prefixes": 203,
+       "informative": 24,
+       "groups": 80,
+       "informative_groups": 18
+      },
+      "musique": {
+       "prefixes": 330,
+       "informative": 42,
+       "groups": 65,
+       "informative_groups": 26
+      },
+      "2wiki": {
+       "prefixes": 254,
+       "informative": 15,
+       "groups": 80,
+       "informative_groups": 14
+      }
+     },
+     "inner": [
+      {
+       "fold": 0,
+       "fit": {
+        "hotpot": {
+         "prefixes": 617,
+         "informative": 88,
+         "groups": 239,
+         "informative_groups": 63
+        },
+        "musique": {
+         "prefixes": 1011,
+         "informative": 108,
+         "groups": 192,
+         "informative_groups": 67
+        },
+        "2wiki": {
+         "prefixes": 797,
+         "informative": 62,
+         "groups": 240,
+         "informative_groups": 49
+        }
+       },
+       "validation": {
+        "hotpot": {
+         "prefixes": 192,
+         "informative": 17,
+         "groups": 80,
+         "informative_groups": 13
+        },
+        "musique": {
+         "prefixes": 290,
+         "informative": 34,
+         "groups": 64,
+         "informative_groups": 23
+        },
+        "2wiki": {
+         "prefixes": 245,
+         "informative": 15,
+         "groups": 80,
+         "informative_groups": 13
+        }
+       }
+      },
+      {
+       "fold": 1,
+       "fit": {
+        "hotpot": {
+         "prefixes": 570,
+         "informative": 65,
+         "groups": 239,
+         "informative_groups": 48
+        },
+        "musique": {
+         "prefixes": 947,
+         "informative": 101,
+         "groups": 192,
+         "informative_groups": 67
+        },
+        "2wiki": {
+         "prefixes": 779,
+         "informative": 56,
+         "groups": 240,
+         "informative_groups": 47
+        }
+       },
+       "validation": {
+        "hotpot": {
+         "prefixes": 239,
+         "informative": 40,
+         "groups": 80,
+         "informative_groups": 28
+        },
+        "musique": {
+         "prefixes": 354,
+         "informative": 41,
+         "groups": 64,
+         "informative_groups": 23
+        },
+        "2wiki": {
+         "prefixes": 263,
+         "informative": 21,
+         "groups": 80,
+         "informative_groups": 15
+        }
+       }
+      },
+      {
+       "fold": 2,
+       "fit": {
+        "hotpot": {
+         "prefixes": 615,
+         "informative": 82,
+         "groups": 240,
+         "informative_groups": 59
+        },
+        "musique": {
+         "prefixes": 971,
+         "informative": 105,
+         "groups": 192,
+         "informative_groups": 66
+        },
+        "2wiki": {
+         "prefixes": 771,
+         "informative": 56,
+         "groups": 240,
+         "informative_groups": 46
+        }
+       },
+       "validation": {
+        "hotpot": {
+         "prefixes": 194,
+         "informative": 23,
+         "groups": 79,
+         "informative_groups": 17
+        },
+        "musique": {
+         "prefixes": 330,
+         "informative": 37,
+         "groups": 64,
+         "informative_groups": 24
+        },
+        "2wiki": {
+         "prefixes": 271,
+         "informative": 21,
+         "groups": 80,
+         "informative_groups": 16
+        }
+       }
+      },
+      {
+       "fold": 3,
+       "fit": {
+        "hotpot": {
+         "prefixes": 625,
+         "informative": 80,
+         "groups": 239,
+         "informative_groups": 58
+        },
+        "musique": {
+         "prefixes": 974,
+         "informative": 112,
+         "groups": 192,
+         "informative_groups": 70
+        },
+        "2wiki": {
+         "prefixes": 779,
+         "informative": 57,
+         "groups": 240,
+         "informative_groups": 44
+        }
+       },
+       "validation": {
+        "hotpot": {
+         "prefixes": 184,
+         "informative": 25,
+         "groups": 80,
+         "informative_groups": 18
+        },
+        "musique": {
+         "prefixes": 327,
+         "informative": 30,
+         "groups": 64,
+         "informative_groups": 20
+        },
+        "2wiki": {
+         "prefixes": 263,
+         "informative": 20,
+         "groups": 80,
+         "informative_groups": 18
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "pair": {
+    "valid_prefix_fraction": 1.0,
+    "groups": 1120,
+    "discordant_groups": 286,
+    "change_mass": 0.007338001418891144,
+    "largest_group_fraction": 0.03794956511831386,
+    "zero_changes": false,
+    "q1_precision": {
+     "half_width": 0.001762771673,
+     "invalid": 0
+    },
+    "conditional_precision": {
+     "half_width": 0.03858440427,
+     "invalid": 0
+    },
+    "selection_shift": 0.09140235932092161,
+    "sigma_delta": 0.004158045908910464,
+    "rollout_terms": 6165,
+    "projections": [
+     {
+      "questions": [
+       400,
+       400,
+       400
+      ],
+      "projected_discordant_groups": 286.0,
+      "projected_rollout_terms": 6165.0,
+      "sigma_delta": 0.004158045908910464,
+      "q1": {
+       "invalid": 0,
+       "half_width": 0.001782396082
+      },
+      "conditional": {
+       "invalid": 0,
+       "half_width": 0.038142090376
+      }
+     },
+     {
+      "questions": [
+       600,
+       400,
+       600
+      ],
+      "projected_discordant_groups": 371.0,
+      "projected_rollout_terms": 7851.5,
+      "sigma_delta": 0.003669882477218772,
+      "q1": {
+       "invalid": 0,
+       "half_width": 0.001540130556
+      },
+      "conditional": {
+       "invalid": 0,
+       "half_width": 0.033469123363
+      }
+     },
+     {
+      "questions": [
+       800,
+       400,
+       800
+      ],
+      "projected_discordant_groups": 456.0,
+      "projected_rollout_terms": 9538.0,
+      "sigma_delta": 0.0033996151553657605,
+      "q1": {
+       "invalid": 0,
+       "half_width": 0.001387001796
+      },
+      "conditional": {
+       "invalid": 0,
+       "half_width": 0.030037453957
+      }
+     }
+    ]
+   },
+   "monitor": {
+    "valid_prefix_fraction": 1.0,
+    "groups": 1120,
+    "discordant_groups": 286,
+    "change_mass": 0.009864755970614366,
+    "largest_group_fraction": 0.033875014872828645,
+    "zero_changes": false,
+    "q1_precision": {
+     "half_width": 0.002045473439,
+     "invalid": 0
+    },
+    "conditional_precision": {
+     "half_width": 0.043839359279,
+     "invalid": 0
+    },
+    "selection_shift": 0.10704876079086616,
+    "sigma_delta": 0.004743017748708962,
+    "rollout_terms": 7439,
+    "projections": [
+     {
+      "questions": [
+       400,
+       400,
+       400
+      ],
+      "projected_discordant_groups": 286.0,
+      "projected_rollout_terms": 7439.0,
+      "sigma_delta": 0.004743017748708963,
+      "q1": {
+       "invalid": 0,
+       "half_width": 0.001986617566
+      },
+      "conditional": {
+       "invalid": 0,
+       "half_width": 0.043110696132
+      }
+     },
+     {
+      "questions": [
+       600,
+       400,
+       600
+      ],
+      "projected_discordant_groups": 371.0,
+      "projected_rollout_terms": 9415.5,
+      "sigma_delta": 0.004248621494096198,
+      "q1": {
+       "invalid": 0,
+       "half_width": 0.001721016121
+      },
+      "conditional": {
+       "invalid": 0,
+       "half_width": 0.037543640604
+      }
+     },
+     {
+      "questions": [
+       800,
+       400,
+       800
+      ],
+      "projected_discordant_groups": 456.0,
+      "projected_rollout_terms": 11392.0,
+      "sigma_delta": 0.003978450479503319,
+      "q1": {
+       "invalid": 0,
+       "half_width": 0.001594896914
+      },
+      "conditional": {
+       "invalid": 0,
+       "half_width": 0.034086129847
+      }
+     }
+    ]
+   }
+  },
+  "first": {
+   "scope": "first",
+   "counts": {
+    "hotpot": {
+     "prefixes": 399,
+     "informative": 46,
+     "groups": 399,
+     "informative_groups": 46
+    },
+    "musique": {
+     "prefixes": 398,
+     "informative": 39,
+     "groups": 320,
+     "informative_groups": 39
+    },
+    "2wiki": {
+     "prefixes": 400,
+     "informative": 25,
+     "groups": 400,
+     "informative_groups": 25
+    }
+   },
+   "folds": [
+    {
+     "outer": 0,
+     "fit": {
+      "hotpot": {
+       "prefixes": 319,
+       "informative": 39,
+       "groups": 319,
+       "informative_groups": 39
+      },
+      "musique": {
+       "prefixes": 318,
+       "informative": 31,
+       "groups": 256,
+       "informative_groups": 31
+      },
+      "2wiki": {
+       "prefixes": 320,
+       "informative": 22,
+       "groups": 320,
+       "informative_groups": 22
+      }
+     },
+     "validation": {
+      "hotpot": {
+       "prefixes": 80,
+       "informative": 7,
+       "groups": 80,
+       "informative_groups": 7
+      },
+      "musique": {
+       "prefixes": 80,
+       "informative": 8,
+       "groups": 64,
+       "informative_groups": 8
+      },
+      "2wiki": {
+       "prefixes": 80,
+       "informative": 3,
+       "groups": 80,
+       "informative_groups": 3
+      }
+     },
+     "inner": [
+      {
+       "fold": 1,
+       "fit": {
+        "hotpot": {
+         "prefixes": 239,
+         "informative": 30,
+         "groups": 239,
+         "informative_groups": 30
+        },
+        "musique": {
+         "prefixes": 238,
+         "informative": 20,
+         "groups": 192,
+         "informative_groups": 20
+        },
+        "2wiki": {
+         "prefixes": 240,
+         "informative": 15,
+         "groups": 240,
+         "informative_groups": 15
+        }
+       },
+       "validation": {
+        "hotpot": {
+         "prefixes": 80,
+         "informative": 9,
+         "groups": 80,
+         "informative_groups": 9
+        },
+        "musique": {
+         "prefixes": 80,
+         "informative": 11,
+         "groups": 64,
+         "informative_groups": 11
+        },
+        "2wiki": {
+         "prefixes": 80,
+         "informative": 7,
+         "groups": 80,
+         "informative_groups": 7
+        }
+       }
+      },
+      {
+       "fold": 2,
+       "fit": {
+        "hotpot": {
+         "prefixes": 240,
+         "informative": 32,
+         "groups": 240,
+         "informative_groups": 32
+        },
+        "musique": {
+         "prefixes": 238,
+         "informative": 24,
+         "groups": 192,
+         "informative_groups": 24
+        },
+        "2wiki": {
+         "prefixes": 240,
+         "informative": 17,
+         "groups": 240,
+         "informative_groups": 17
+        }
+       },
+       "validation": {
+        "hotpot": {
+         "prefixes": 79,
+         "informative": 7,
+         "groups": 79,
+         "informative_groups": 7
+        },
+        "musique": {
+         "prefixes": 80,
+         "informative": 7,
+         "groups": 64,
+         "informative_groups": 7
+        },
+        "2wiki": {
+         "prefixes": 80,
+         "informative": 5,
+         "groups": 80,
+         "informative_groups": 5
+        }
+       }
+      },
+      {
+       "fold": 3,
+       "fit": {
+        "hotpot": {
+         "prefixes": 239,
+         "informative": 26,
+         "groups": 239,
+         "informative_groups": 26
+        },
+        "musique": {
+         "prefixes": 239,
+         "informative": 26,
+         "groups": 192,
+         "informative_groups": 26
+        },
+        "2wiki": {
+         "prefixes": 240,
+         "informative": 17,
+         "groups": 240,
+         "informative_groups": 17
+        }
+       },
+       "validation": {
+        "hotpot": {
+         "prefixes": 80,
+         "informative": 13,
+         "groups": 80,
+         "informative_groups": 13
+        },
+        "musique": {
+         "prefixes": 79,
+         "informative": 5,
+         "groups": 64,
+         "informative_groups": 5
+        },
+        "2wiki": {
+         "prefixes": 80,
+         "informative": 5,
+         "groups": 80,
+         "informative_groups": 5
+        }
+       }
+      },
+      {
+       "fold": 4,
+       "fit": {
+        "hotpot": {
+         "prefixes": 239,
+         "informative": 29,
+         "groups": 239,
+         "informative_groups": 29
+        },
+        "musique": {
+         "prefixes": 239,
+         "informative": 23,
+         "groups": 192,
+         "informative_groups": 23
+        },
+        "2wiki": {
+         "prefixes": 240,
+         "informative": 17,
+         "groups": 240,
+         "informative_groups": 17
+        }
+       },
+       "validation": {
+        "hotpot": {
+         "prefixes": 80,
+         "informative": 10,
+         "groups": 80,
+         "informative_groups": 10
+        },
+        "musique": {
+         "prefixes": 79,
+         "informative": 8,
+         "groups": 64,
+         "informative_groups": 8
+        },
+        "2wiki": {
+         "prefixes": 80,
+         "informative": 5,
+         "groups": 80,
+         "informative_groups": 5
+        }
+       }
+      }
+     ]
+    },
+    {
+     "outer": 1,
+     "fit": {
+      "hotpot": {
+       "prefixes": 319,
+       "informative": 37,
+       "groups": 319,
+       "informative_groups": 37
+      },
+      "musique": {
+       "prefixes": 318,
+       "informative": 28,
+       "groups": 256,
+       "informative_groups": 28
+      },
+      "2wiki": {
+       "prefixes": 320,
+       "informative": 18,
+       "groups": 320,
+       "informative_groups": 18
+      }
+     },
+     "validation": {
+      "hotpot": {
+       "prefixes": 80,
+       "informative": 9,
+       "groups": 80,
+       "informative_groups": 9
+      },
+      "musique": {
+       "prefixes": 80,
+       "informative": 11,
+       "groups": 64,
+       "informative_groups": 11
+      },
+      "2wiki": {
+       "prefixes": 80,
+       "informative": 7,
+       "groups": 80,
+       "informative_groups": 7
+      }
+     },
+     "inner": [
+      {
+       "fold": 0,
+       "fit": {
+        "hotpot": {
+         "prefixes": 239,
+         "informative": 30,
+         "groups": 239,
+         "informative_groups": 30
+        },
+        "musique": {
+         "prefixes": 238,
+         "informative": 20,
+         "groups": 192,
+         "informative_groups": 20
+        },
+        "2wiki": {
+         "prefixes": 240,
+         "informative": 15,
+         "groups": 240,
+         "informative_groups": 15
+        }
+       },
+       "validation": {
+        "hotpot": {
+         "prefixes": 80,
+         "informative": 7,
+         "groups": 80,
+         "informative_groups": 7
+        },
+        "musique": {
+         "prefixes": 80,
+         "informative": 8,
+         "groups": 64,
+         "informative_groups": 8
+        },
+        "2wiki": {
+         "prefixes": 80,
+         "informative": 3,
+         "groups": 80,
+         "informative_groups": 3
+        }
+       }
+      },
+      {
+       "fold": 2,
+       "fit": {
+        "hotpot": {
+         "prefixes": 240,
+         "informative": 30,
+         "groups": 240,
+         "informative_groups": 30
+        },
+        "musique": {
+         "prefixes": 238,
+         "informative": 21,
+         "groups": 192,
+         "informative_groups": 21
+        },
+        "2wiki": {
+         "prefixes": 240,
+         "informative": 13,
+         "groups": 240,
+         "informative_groups": 13
+        }
+       },
+       "validation": {
+        "hotpot": {
+         "prefixes": 79,
+         "informative": 7,
+         "groups": 79,
+         "informative_groups": 7
+        },
+        "musique": {
+         "prefixes": 80,
+         "informative": 7,
+         "groups": 64,
+         "informative_groups": 7
+        },
+        "2wiki": {
+         "prefixes": 80,
+         "informative": 5,
+         "groups": 80,
+         "informative_groups": 5
+        }
+       }
+      },
+      {
+       "fold": 3,
+       "fit": {
+        "hotpot": {
+         "prefixes": 239,
+         "informative": 24,
+         "groups": 239,
+         "informative_groups": 24
+        },
+        "musique": {
+         "prefixes": 239,
+         "informative": 23,
+         "groups": 192,
+         "informative_groups": 23
+        },
+        "2wiki": {
+         "prefixes": 240,
+         "informative": 13,
+         "groups": 240,
+         "informative_groups": 13
+        }
+       },
+       "validation": {
+        "hotpot": {
+         "prefixes": 80,
+         "informative": 13,
+         "groups": 80,
+         "informative_groups": 13
+        },
+        "musique": {
+         "prefixes": 79,
+         "informative": 5,
+         "groups": 64,
+         "informative_groups": 5
+        },
+        "2wiki": {
+         "prefixes": 80,
+         "informative": 5,
+         "groups": 80,
+         "informative_groups": 5
+        }
+       }
+      },
+      {
+       "fold": 4,
+       "fit": {
+        "hotpot": {
+         "prefixes": 239,
+         "informative": 27,
+         "groups": 239,
+         "informative_groups": 27
+        },
+        "musique": {
+         "prefixes": 239,
+         "informative": 20,
+         "groups": 192,
+         "informative_groups": 20
+        },
+        "2wiki": {
+         "prefixes": 240,
+         "informative": 13,
+         "groups": 240,
+         "informative_groups": 13
+        }
+       },
+       "validation": {
+        "hotpot": {
+         "prefixes": 80,
+         "informative": 10,
+         "groups": 80,
+         "informative_groups": 10
+        },
+        "musique": {
+         "prefixes": 79,
+         "informative": 8,
+         "groups": 64,
+         "informative_groups": 8
+        },
+        "2wiki": {
+         "prefixes": 80,
+         "informative": 5,
+         "groups": 80,
+         "informative_groups": 5
+        }
+       }
+      }
+     ]
+    },
+    {
+     "outer": 2,
+     "fit": {
+      "hotpot": {
+       "prefixes": 320,
+       "informative": 39,
+       "groups": 320,
+       "informative_groups": 39
+      },
+      "musique": {
+       "prefixes": 318,
+       "informative": 32,
+       "groups": 256,
+       "informative_groups": 32
+      },
+      "2wiki": {
+       "prefixes": 320,
+       "informative": 20,
+       "groups": 320,
+       "informative_groups": 20
+      }
+     },
+     "validation": {
+      "hotpot": {
+       "prefixes": 79,
+       "informative": 7,
+       "groups": 79,
+       "informative_groups": 7
+      },
+      "musique": {
+       "prefixes": 80,
+       "informative": 7,
+       "groups": 64,
+       "informative_groups": 7
+      },
+      "2wiki": {
+       "prefixes": 80,
+       "informative": 5,
+       "groups": 80,
+       "informative_groups": 5
+      }
+     },
+     "inner": [
+      {
+       "fold": 0,
+       "fit": {
+        "hotpot": {
+         "prefixes": 240,
+         "informative": 32,
+         "groups": 240,
+         "informative_groups": 32
+        },
+        "musique": {
+         "prefixes": 238,
+         "informative": 24,
+         "groups": 192,
+         "informative_groups": 24
+        },
+        "2wiki": {
+         "prefixes": 240,
+         "informative": 17,
+         "groups": 240,
+         "informative_groups": 17
+        }
+       },
+       "validation": {
+        "hotpot": {
+         "prefixes": 80,
+         "informative": 7,
+         "groups": 80,
+         "informative_groups": 7
+        },
+        "musique": {
+         "prefixes": 80,
+         "informative": 8,
+         "groups": 64,
+         "informative_groups": 8
+        },
+        "2wiki": {
+         "prefixes": 80,
+         "informative": 3,
+         "groups": 80,
+         "informative_groups": 3
+        }
+       }
+      },
+      {
+       "fold": 1,
+       "fit": {
+        "hotpot": {
+         "prefixes": 240,
+         "informative": 30,
+         "groups": 240,
+         "informative_groups": 30
+        },
+        "musique": {
+         "prefixes": 238,
+         "informative": 21,
+         "groups": 192,
+         "informative_groups": 21
+        },
+        "2wiki": {
+         "prefixes": 240,
+         "informative": 13,
+         "groups": 240,
+         "informative_groups": 13
+        }
+       },
+       "validation": {
+        "hotpot": {
+         "prefixes": 80,
+         "informative": 9,
+         "groups": 80,
+         "informative_groups": 9
+        },
+        "musique": {
+         "prefixes": 80,
+         "informative": 11,
+         "groups": 64,
+         "informative_groups": 11
+        },
+        "2wiki": {
+         "prefixes": 80,
+         "informative": 7,
+         "groups": 80,
+         "informative_groups": 7
+        }
+       }
+      },
+      {
+       "fold": 3,
+       "fit": {
+        "hotpot": {
+         "prefixes": 240,
+         "informative": 26,
+         "groups": 240,
+         "informative_groups": 26
+        },
+        "musique": {
+         "prefixes": 239,
+         "informative": 27,
+         "groups": 192,
+         "informative_groups": 27
+        },
+        "2wiki": {
+         "prefixes": 240,
+         "informative": 15,
+         "groups": 240,
+         "informative_groups": 15
+        }
+       },
+       "validation": {
+        "hotpot": {
+         "prefixes": 80,
+         "informative": 13,
+         "groups": 80,
+         "informative_groups": 13
+        },
+        "musique": {
+         "prefixes": 79,
+         "informative": 5,
+         "groups": 64,
+         "informative_groups": 5
+        },
+        "2wiki": {
+         "prefixes": 80,
+         "informative": 5,
+         "groups": 80,
+         "informative_groups": 5
+        }
+       }
+      },
+      {
+       "fold": 4,
+       "fit": {
+        "hotpot": {
+         "prefixes": 240,
+         "informative": 29,
+         "groups": 240,
+         "informative_groups": 29
+        },
+        "musique": {
+         "prefixes": 239,
+         "informative": 24,
+         "groups": 192,
+         "informative_groups": 24
+        },
+        "2wiki": {
+         "prefixes": 240,
+         "informative": 15,
+         "groups": 240,
+         "informative_groups": 15
+        }
+       },
+       "validation": {
+        "hotpot": {
+         "prefixes": 80,
+         "informative": 10,
+         "groups": 80,
+         "informative_groups": 10
+        },
+        "musique": {
+         "prefixes": 79,
+         "informative": 8,
+         "groups": 64,
+         "informative_groups": 8
+        },
+        "2wiki": {
+         "prefixes": 80,
+         "informative": 5,
+         "groups": 80,
+         "informative_groups": 5
+        }
+       }
+      }
+     ]
+    },
+    {
+     "outer": 3,
+     "fit": {
+      "hotpot": {
+       "prefixes": 319,
+       "informative": 33,
+       "groups": 319,
+       "informative_groups": 33
+      },
+      "musique": {
+       "prefixes": 319,
+       "informative": 34,
+       "groups": 256,
+       "informative_groups": 34
+      },
+      "2wiki": {
+       "prefixes": 320,
+       "informative": 20,
+       "groups": 320,
+       "informative_groups": 20
+      }
+     },
+     "validation": {
+      "hotpot": {
+       "prefixes": 80,
+       "informative": 13,
+       "groups": 80,
+       "informative_groups": 13
+      },
+      "musique": {
+       "prefixes": 79,
+       "informative": 5,
+       "groups": 64,
+       "informative_groups": 5
+      },
+      "2wiki": {
+       "prefixes": 80,
+       "informative": 5,
+       "groups": 80,
+       "informative_groups": 5
+      }
+     },
+     "inner": [
+      {
+       "fold": 0,
+       "fit": {
+        "hotpot": {
+         "prefixes": 239,
+         "informative": 26,
+         "groups": 239,
+         "informative_groups": 26
+        },
+        "musique": {
+         "prefixes": 239,
+         "informative": 26,
+         "groups": 192,
+         "informative_groups": 26
+        },
+        "2wiki": {
+         "prefixes": 240,
+         "informative": 17,
+         "groups": 240,
+         "informative_groups": 17
+        }
+       },
+       "validation": {
+        "hotpot": {
+         "prefixes": 80,
+         "informative": 7,
+         "groups": 80,
+         "informative_groups": 7
+        },
+        "musique": {
+         "prefixes": 80,
+         "informative": 8,
+         "groups": 64,
+         "informative_groups": 8
+        },
+        "2wiki": {
+         "prefixes": 80,
+         "informative": 3,
+         "groups": 80,
+         "informative_groups": 3
+        }
+       }
+      },
+      {
+       "fold": 1,
+       "fit": {
+        "hotpot": {
+         "prefixes": 239,
+         "informative": 24,
+         "groups": 239,
+         "informative_groups": 24
+        },
+        "musique": {
+         "prefixes": 239,
+         "informative": 23,
+         "groups": 192,
+         "informative_groups": 23
+        },
+        "2wiki": {
+         "prefixes": 240,
+         "informative": 13,
+         "groups": 240,
+         "informative_groups": 13
+        }
+       },
+       "validation": {
+        "hotpot": {
+         "prefixes": 80,
+         "informative": 9,
+         "groups": 80,
+         "informative_groups": 9
+        },
+        "musique": {
+         "prefixes": 80,
+         "informative": 11,
+         "groups": 64,
+         "informative_groups": 11
+        },
+        "2wiki": {
+         "prefixes": 80,
+         "informative": 7,
+         "groups": 80,
+         "informative_groups": 7
+        }
+       }
+      },
+      {
+       "fold": 2,
+       "fit": {
+        "hotpot": {
+         "prefixes": 240,
+         "informative": 26,
+         "groups": 240,
+         "informative_groups": 26
+        },
+        "musique": {
+         "prefixes": 239,
+         "informative": 27,
+         "groups": 192,
+         "informative_groups": 27
+        },
+        "2wiki": {
+         "prefixes": 240,
+         "informative": 15,
+         "groups": 240,
+         "informative_groups": 15
+        }
+       },
+       "validation": {
+        "hotpot": {
+         "prefixes": 79,
+         "informative": 7,
+         "groups": 79,
+         "informative_groups": 7
+        },
+        "musique": {
+         "prefixes": 80,
+         "informative": 7,
+         "groups": 64,
+         "informative_groups": 7
+        },
+        "2wiki": {
+         "prefixes": 80,
+         "informative": 5,
+         "groups": 80,
+         "informative_groups": 5
+        }
+       }
+      },
+      {
+       "fold": 4,
+       "fit": {
+        "hotpot": {
+         "prefixes": 239,
+         "informative": 23,
+         "groups": 239,
+         "informative_groups": 23
+        },
+        "musique": {
+         "prefixes": 240,
+         "informative": 26,
+         "groups": 192,
+         "informative_groups": 26
+        },
+        "2wiki": {
+         "prefixes": 240,
+         "informative": 15,
+         "groups": 240,
+         "informative_groups": 15
+        }
+       },
+       "validation": {
+        "hotpot": {
+         "prefixes": 80,
+         "informative": 10,
+         "groups": 80,
+         "informative_groups": 10
+        },
+        "musique": {
+         "prefixes": 79,
+         "informative": 8,
+         "groups": 64,
+         "informative_groups": 8
+        },
+        "2wiki": {
+         "prefixes": 80,
+         "informative": 5,
+         "groups": 80,
+         "informative_groups": 5
+        }
+       }
+      }
+     ]
+    },
+    {
+     "outer": 4,
+     "fit": {
+      "hotpot": {
+       "prefixes": 319,
+       "informative": 36,
+       "groups": 319,
+       "informative_groups": 36
+      },
+      "musique": {
+       "prefixes": 319,
+       "informative": 31,
+       "groups": 256,
+       "informative_groups": 31
+      },
+      "2wiki": {
+       "prefixes": 320,
+       "informative": 20,
+       "groups": 320,
+       "informative_groups": 20
+      }
+     },
+     "validation": {
+      "hotpot": {
+       "prefixes": 80,
+       "informative": 10,
+       "groups": 80,
+       "informative_groups": 10
+      },
+      "musique": {
+       "prefixes": 79,
+       "informative": 8,
+       "groups": 64,
+       "informative_groups": 8
+      },
+      "2wiki": {
+       "prefixes": 80,
+       "informative": 5,
+       "groups": 80,
+       "informative_groups": 5
+      }
+     },
+     "inner": [
+      {
+       "fold": 0,
+       "fit": {
+        "hotpot": {
+         "prefixes": 239,
+         "informative": 29,
+         "groups": 239,
+         "informative_groups": 29
+        },
+        "musique": {
+         "prefixes": 239,
+         "informative": 23,
+         "groups": 192,
+         "informative_groups": 23
+        },
+        "2wiki": {
+         "prefixes": 240,
+         "informative": 17,
+         "groups": 240,
+         "informative_groups": 17
+        }
+       },
+       "validation": {
+        "hotpot": {
+         "prefixes": 80,
+         "informative": 7,
+         "groups": 80,
+         "informative_groups": 7
+        },
+        "musique": {
+         "prefixes": 80,
+         "informative": 8,
+         "groups": 64,
+         "informative_groups": 8
+        },
+        "2wiki": {
+         "prefixes": 80,
+         "informative": 3,
+         "groups": 80,
+         "informative_groups": 3
+        }
+       }
+      },
+      {
+       "fold": 1,
+       "fit": {
+        "hotpot": {
+         "prefixes": 239,
+         "informative": 27,
+         "groups": 239,
+         "informative_groups": 27
+        },
+        "musique": {
+         "prefixes": 239,
+         "informative": 20,
+         "groups": 192,
+         "informative_groups": 20
+        },
+        "2wiki": {
+         "prefixes": 240,
+         "informative": 13,
+         "groups": 240,
+         "informative_groups": 13
+        }
+       },
+       "validation": {
+        "hotpot": {
+         "prefixes": 80,
+         "informative": 9,
+         "groups": 80,
+         "informative_groups": 9
+        },
+        "musique": {
+         "prefixes": 80,
+         "informative": 11,
+         "groups": 64,
+         "informative_groups": 11
+        },
+        "2wiki": {
+         "prefixes": 80,
+         "informative": 7,
+         "groups": 80,
+         "informative_groups": 7
+        }
+       }
+      },
+      {
+       "fold": 2,
+       "fit": {
+        "hotpot": {
+         "prefixes": 240,
+         "informative": 29,
+         "groups": 240,
+         "informative_groups": 29
+        },
+        "musique": {
+         "prefixes": 239,
+         "informative": 24,
+         "groups": 192,
+         "informative_groups": 24
+        },
+        "2wiki": {
+         "prefixes": 240,
+         "informative": 15,
+         "groups": 240,
+         "informative_groups": 15
+        }
+       },
+       "validation": {
+        "hotpot": {
+         "prefixes": 79,
+         "informative": 7,
+         "groups": 79,
+         "informative_groups": 7
+        },
+        "musique": {
+         "prefixes": 80,
+         "informative": 7,
+         "groups": 64,
+         "informative_groups": 7
+        },
+        "2wiki": {
+         "prefixes": 80,
+         "informative": 5,
+         "groups": 80,
+         "informative_groups": 5
+        }
+       }
+      },
+      {
+       "fold": 3,
+       "fit": {
+        "hotpot": {
+         "prefixes": 239,
+         "informative": 23,
+         "groups": 239,
+         "informative_groups": 23
+        },
+        "musique": {
+         "prefixes": 240,
+         "informative": 26,
+         "groups": 192,
+         "informative_groups": 26
+        },
+        "2wiki": {
+         "prefixes": 240,
+         "informative": 15,
+         "groups": 240,
+         "informative_groups": 15
+        }
+       },
+       "validation": {
+        "hotpot": {
+         "prefixes": 80,
+         "informative": 13,
+         "groups": 80,
+         "informative_groups": 13
+        },
+        "musique": {
+         "prefixes": 79,
+         "informative": 5,
+         "groups": 64,
+         "informative_groups": 5
+        },
+        "2wiki": {
+         "prefixes": 80,
+         "informative": 5,
+         "groups": 80,
+         "informative_groups": 5
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "pair": {
+    "valid_prefix_fraction": 1.0,
+    "groups": 1119,
+    "discordant_groups": 110,
+    "change_mass": 0.010584418192326153,
+    "largest_group_fraction": 0.04723925216432839,
+    "zero_changes": false,
+    "q1_precision": {
+     "half_width": 0.003541340419,
+     "invalid": 0
+    },
+    "conditional_precision": {
+     "half_width": 0.087927465204,
+     "invalid": 0
+    },
+    "selection_shift": 0.13020268286573505,
+    "sigma_delta": 0.006584603853229235,
+    "rollout_terms": 2666,
+    "projections": [
+     {
+      "questions": [
+       400,
+       400,
+       400
+      ],
+      "projected_discordant_groups": 110.0,
+      "projected_rollout_terms": 2666.0,
+      "sigma_delta": 0.006584603853229236,
+      "q1": {
+       "invalid": 0,
+       "half_width": 0.003495794482
+      },
+      "conditional": {
+       "invalid": 0,
+       "half_width": 0.087159200398
+      }
+     },
+     {
+      "questions": [
+       600,
+       400,
+       600
+      ],
+      "projected_discordant_groups": 145.5,
+      "projected_rollout_terms": 3539.5,
+      "sigma_delta": 0.005897756318335,
+      "q1": {
+       "invalid": 0,
+       "half_width": 0.003074544443
+      },
+      "conditional": {
+       "invalid": 0,
+       "half_width": 0.076729069636
+      }
+     },
+     {
+      "questions": [
+       800,
+       400,
+       800
+      ],
+      "projected_discordant_groups": 181.0,
+      "projected_rollout_terms": 4413.0,
+      "sigma_delta": 0.005522389920470119,
+      "q1": {
+       "invalid": 0,
+       "half_width": 0.002651521377
+      },
+      "conditional": {
+       "invalid": 0,
+       "half_width": 0.064598799196
+      }
+     }
+    ]
+   },
+   "monitor": {
+    "valid_prefix_fraction": 1.0,
+    "groups": 1119,
+    "discordant_groups": 110,
+    "change_mass": 0.008188835433082986,
+    "largest_group_fraction": 0.06136557107789881,
+    "zero_changes": false,
+    "q1_precision": {
+     "half_width": 0.002903626468,
+     "invalid": 0
+    },
+    "conditional_precision": {
+     "half_width": 0.071496056085,
+     "invalid": 0
+    },
+    "selection_shift": 0.10898842828735718,
+    "sigma_delta": 0.005895092185426149,
+    "rollout_terms": 2315,
+    "projections": [
+     {
+      "questions": [
+       400,
+       400,
+       400
+      ],
+      "projected_discordant_groups": 110.0,
+      "projected_rollout_terms": 2315.0,
+      "sigma_delta": 0.005895092185426151,
+      "q1": {
+       "invalid": 0,
+       "half_width": 0.002880893987
+      },
+      "conditional": {
+       "invalid": 0,
+       "half_width": 0.071932787233
+      }
+     },
+     {
+      "questions": [
+       600,
+       400,
+       600
+      ],
+      "projected_discordant_groups": 145.5,
+      "projected_rollout_terms": 3082.0,
+      "sigma_delta": 0.00526968022302991,
+      "q1": {
+       "invalid": 0,
+       "half_width": 0.002482441079
+      },
+      "conditional": {
+       "invalid": 0,
+       "half_width": 0.06188570977
+      }
+     },
+     {
+      "questions": [
+       800,
+       400,
+       800
+      ],
+      "projected_discordant_groups": 181.0,
+      "projected_rollout_terms": 3849.0,
+      "sigma_delta": 0.004927295256238722,
+      "q1": {
+       "invalid": 0,
+       "half_width": 0.002326858801
+      },
+      "conditional": {
+       "invalid": 0,
+       "half_width": 0.057577214137
+      }
+     }
+    ]
+   }
+  }
+ },
+ "screen": {
+  "2wiki": {
+   "prefixes": 1296,
+   "converted": 500,
+   "empty_reference": 0,
+   "extra_index_seconds": 0.7683934085071087,
+   "sample_seconds": 1585.8710588254035,
+   "replay_seconds": 594.8174569532275,
+   "replay_tokens": 7486371,
+   "candidate_tokens": 62502,
+   "valid": 7776,
+   "pairs": 19440,
+   "same_query": 12518,
+   "same_document": 17299,
+   "discordant": 619,
+   "discordant_title": 39
+  },
+  "hotpot": {
+   "prefixes": 1012,
+   "converted": 432,
+   "empty_reference": 0,
+   "extra_index_seconds": 0.7808481715619564,
+   "sample_seconds": 1339.0669285655022,
+   "replay_seconds": 441.7633494362235,
+   "replay_tokens": 5501927,
+   "candidate_tokens": 54416,
+   "valid": 6072,
+   "pairs": 15180,
+   "same_query": 8023,
+   "same_document": 12636,
+   "discordant": 851,
+   "discordant_title": 24
+  },
+  "musique": {
+   "prefixes": 1631,
+   "converted": 795,
+   "empty_reference": 0,
+   "extra_index_seconds": 1.8797720223665237,
+   "sample_seconds": 2000.9051227644086,
+   "replay_seconds": 797.9711653143167,
+   "replay_tokens": 10211643,
+   "candidate_tokens": 76547,
+   "valid": 9786,
+   "pairs": 24465,
+   "same_query": 11177,
+   "same_document": 17938,
+   "discordant": 1187,
+   "discordant_title": 60
+  }
+ },
+ "prefixes": 3939,
+ "fold_sha256": "66a3381eb8309d7790d58be476ee9653077fa3a1dd918c4332402fd7fdee7436",
+ "encoder": [
+  "sentence-transformers/all-MiniLM-L6-v2",
+  "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+ ],
+ "registration": "166fcfe5ae49f838d511549575fe7be6c0a4c13da33f7c81f66086194b23a7b7",
+ "pilot_source": "c504e197710fa4170c3e6686bb9acd15f7f8c789664bbca191802bebe8495f70",
+ "train_files": "673486e19e68b96f33c44af90b11f86f45ca627fb4d1f64266cc0c27c229beeb"
+}

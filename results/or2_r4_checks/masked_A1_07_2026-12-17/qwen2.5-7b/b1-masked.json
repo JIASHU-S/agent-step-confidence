@@ -1,0 +1,34 @@
+{
+ "model": "qwen2.5-7b",
+ "key": "d6842670c8e471e0f4143647bfd79634fb889d708b84eb5dcb4d8b8064f2e1d0",
+ "masked": true,
+ "source": "0b5207316180c89c08532e93291fae9c41c6263f348f08c5f48db7e42d417ad7",
+ "train_files": "673486e19e68b96f33c44af90b11f86f45ca627fb4d1f64266cc0c27c229beeb",
+ "precision": {
+  "invalid": 0,
+  "half_width": 0.02467544483
+ },
+ "coverage": {
+  "hotpot": {
+   "rows": 687,
+   "contributing_questions": 399,
+   "pairs": 40882,
+   "requery": 0,
+   "empty_title": 0
+  },
+  "musique": {
+   "rows": 906,
+   "contributing_questions": 400,
+   "pairs": 59151,
+   "requery": 0,
+   "empty_title": 0
+  },
+  "2wiki": {
+   "rows": 924,
+   "contributing_questions": 400,
+   "pairs": 33011,
+   "requery": 0,
+   "empty_title": 0
+  }
+ }
+}

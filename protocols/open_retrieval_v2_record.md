@@ -3,9 +3,9 @@
 This file fills in the entries of [Section 8 of RC4](open_retrieval_v2.md#8-freeze-record) as they are completed.
 RC4 itself stays unchanged because the dated declarations bind to its hash.
 
-**Status, 17 December 2026 (Brisbane).** The OR1 blind repeat is complete. The pre-pilot record is dated, so selector
-fitting and the masked review may start. Final registration is still pending, and no OR2 test trajectory may be
-collected before it.
+**Registered 18 December 2026 (Brisbane).** The [final Section 8 record](open_retrieval_v2_registration_2026-12-18.md)
+and [frozen manifest](../manifests/open_retrieval/or2_freeze.2026-12-18.json) fix the sole primary test as pairwise
+Q1 under A1, all Search steps, temperature 0.7 and 400 new questions per dataset. Registration preceded evaluation.
 
 ## Pre-pilot record
 
@@ -46,7 +46,15 @@ describe Y = 0 as a useless search. The audit is reported as agreement on a stra
 validate or recalibrate Y on OR2 candidates. Failing to reach the 20% threshold is not presented as evidence that the
 automatic label is reliable.
 
-## Still open before final registration
+## Final decision and verification
 
-Design and rejected configurations, precision at the planned sizes, candidate and selector settings, the C1 budget, B1
-counts, the test manifest and the reproducibility hashes. These follow the masked review.
+On 17 December the [masked pilot](../results/or2_r4_checks/masked_A1_07_2026-12-17/README.md) passed at the first
+configuration and size for all three models. The final sample contains 245 MuSiQue components. None touches OR1 test.
+The recovered gold-title checks overlap 26 HotpotQA, 79 MuSiQue and 13 2Wiki questions. The
+[dated declaration](../configs/or2/registration.2026-12-18.json) and
+[overlap audit](../results/or2_r4_checks/registration_2026-12-18/selection_audit.json) supersede the original R4
+selector's hard-coded missing-list fields. The question order and component map are unchanged.
+
+The frozen manifest's LF SHA-256 is `944cc90851675f0521e0c3a211cdc9ad5d98089f76c49872d580f5bfc2fc2eb7`.
+Use the [verification instructions](../results/or2_r4_checks/registration_2026-12-18/README.md) with the original
+training checkpoints before evaluation. Record subsequent C1 decisions and measured outcomes separately.

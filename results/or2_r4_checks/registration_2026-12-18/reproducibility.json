@@ -1,0 +1,168 @@
+{
+  "analysis_source": "0b5207316180c89c08532e93291fae9c41c6263f348f08c5f48db7e42d417ad7",
+  "archive": "or2-rc4-registration-2026-12-18.zip",
+  "code_revision": "59d84d2b8c30300298e06384309efd9c40e85bff",
+  "collection_source": "c3e3d6566d628034ce0c8bc84f7733f01b281f858a7d45bb68628b987c07166f",
+  "data_files": {
+    "2wiki": {
+      "local_path": "data/source_swap/2wiki/612bc5039a457880d9e7d84c3b0a4cf154b70e4f/dev.parquet",
+      "sha256": "c0d8b60b9026b728fb07ad74c5252a0f188f6942e8ba5c02df4dfa369502ea8d"
+    },
+    "hotpot": {
+      "local_path": "data/submission_v2/hotpotqa/1908d6afbbead072334abe2965f91bd2709910ab/validation-00000-of-00001.parquet",
+      "sha256": "c20b638ca82b21d04fe12e14ff417ad05153d4d215a65de54497fca4e972f7c6"
+    },
+    "musique_dev": {
+      "local_path": "data/open_retrieval/musique/c8f4f8c9465fb69d31a8eae894c3fd509c4ca321/musique_ans_v1.0_dev.jsonl",
+      "sha256": "15fa63794d18a94ce12411aca6e2327e65b6e83b0b1490efab3f1962e48abf3b"
+    },
+    "musique_train": {
+      "local_path": "data/open_retrieval/musique/c8f4f8c9465fb69d31a8eae894c3fd509c4ca321/musique_ans_v1.0_train.jsonl",
+      "sha256": "83a75b1e11e4e9bb8f8308e72ac40ca617ae4431b3a0d955b61cab259248490a"
+    },
+    "triviaqa": {
+      "local_path": "data/submission_v2/triviaqa/0f7faf33a3908546c6fd5b73a660e0f8ff173c2f/validation-00000-of-00001.parquet",
+      "sha256": "48a5005c0eb4f8a4ae5b9868644297fd5bf1e694aeb3dc9c8ab958cac0d5b201"
+    }
+  },
+  "development_fold_digest": "66a3381eb8309d7790d58be476ee9653077fa3a1dd918c4332402fd7fdee7436",
+  "document_pools": {
+    "2wiki": {
+      "ids_sha256": "9085498a4ae2259df5503d8afe3a879a7502d280ae4a4651e0409e6a78ed0f66",
+      "paragraph_ids": 54957,
+      "paragraph_versions": 56687,
+      "titles": 54957
+    },
+    "hotpot": {
+      "ids_sha256": "7b7dbf4d1022bdc8ce903c915ff5888fe4706e7bb84d7e317534c4daeb0b0a5d",
+      "paragraph_ids": 66581,
+      "paragraph_versions": 66635,
+      "titles": 66581
+    },
+    "musique": {
+      "ids_sha256": "247eb9e12cfd6e952c0b9e77676a8d5cbeaef11a42a29ea63913efc1d8f47415",
+      "paragraph_ids": 99761,
+      "paragraph_versions": 101962,
+      "titles": 84459
+    }
+  },
+  "environment": {
+    "os": "Windows",
+    "python": "3.10.10",
+    "versions": {
+      "numpy": "1.26.4",
+      "scikit-learn": "1.7.2",
+      "scipy": "1.15.3",
+      "threadpoolctl": "3.7.0",
+      "tokenizers": "0.22.2",
+      "torch": "2.6.0+cu124",
+      "transformers": "4.57.6"
+    }
+  },
+  "hub": ".cache/huggingface/hub",
+  "masked_review_sha256": "c44e80d823b12ca5d1bf9bd1e4e29c514e52c2b405abc96fd0aa3e886430fc23",
+  "masked_review_zip_sha256": "bbe21f6c5ed10e74691c589e941d77b36e79ace08d2eabf5513c6ab761276273",
+  "metadata_sha256_lf": {
+    "OR2_CONFIRM.md": "70dc416f5d6cd9055dbdf862e0d616072911321cb87dd75a241b4558210748f4",
+    "OR2_SERVER.md": "9b6ee36f7cdc1b93e46d6911edc91c7e300d7a014c73dc126180bfae45c84c52",
+    "configs/or2/pilot_record.2026-12-14.json": "50384a4d33289b233ff83327ca86117436402af4ef2c342ef5ac709917b63e87",
+    "configs/or2/pilot_record.2026-12-17.json": "abac2222c896e6068b3427acec5e8ee93e3b7b77efb83c0b2faa1f44b1be13e6",
+    "configs/or2/pilot_record.example.json": "4c7bffc2e659a46e539df6698692140ccca9f763ac3cd243fa6ec4becb4de928",
+    "configs/or2/registration.example.json": "f693a007733e6178f0614747ca14041e2c37d32634d2176e4b3ce20fdc7f80c1",
+    "configs/or2/requirements-server.txt": "3384c23bc29b699bac63ec13953bd9d001ec060f407a8fee873c95fb861002b7",
+    "manifests/heldout_v1/heldout_manifest.json": "d21d6fcf89aa7dfeca101891b7e47d0e5cbf211a30ca7464b0517408da2ca66f",
+    "manifests/open_retrieval/questions_v1.json": "f60f545d425a8a8cf7a254e273e67a8448378c9bbfc293624e6268373cfc303b",
+    "manifests/source_swap/data.json": "3e5fa8c0ae4a73e04f7877cd18d71f9df82fbec119c08a85e33e4f6c0c3a1f8c",
+    "manifests/submission_v2/p0/dataset_verification.json": "60732e32f138a49db83003494904bb41ac97358d705b31f2df50286d98fa125f",
+    "protocols/open_retrieval_v1.md": "c37dec2099f9fbb872f973e027b30061e883a409e04f0d10358dd0eac60b8c37",
+    "protocols/open_retrieval_v1_results.md": "6018ba672e7f4601f45407d1f4a6c8868975037a2d91c29f802e4ddbd170e56f",
+    "protocols/open_retrieval_v2.md": "25f5d36b8183f1401d5ea8076b158511659e26fdc05df49667e4a4431c886c83",
+    "results/llama8b/meta.json": "e981e42f5f6ab03cf217dcafcd136a66005fe0175b225ccbcc89e59765d4f808",
+    "results/qwen7b/meta.json": "b7bd9c6042b5f4472eef2c3d20d2861813d3af7f316bb28198fb90179f9103ea"
+  },
+  "or1_question_manifest_reproduced": true,
+  "original_or1_audit_record_sha256_lf": "71da7752c46666ba9cc382aec0df6276765ba51b567a53a04f124ef2cf8dbdd5",
+  "pilot_decision_digest": "18f908d6c8b29c4ae6f7438c14edbac8a423410f4958114cd67621b1cc973899",
+  "pilot_source": "c504e197710fa4170c3e6686bb9acd15f7f8c789664bbca191802bebe8495f70",
+  "preflight_sha256_lf": {
+    "or2_synthetic_replay_llama3.1-8b.json": "10073ca2406fbf4d0be1486694b2026e723bfa1a1cb7f798ba6daa1945bbbaf5",
+    "or2_synthetic_replay_qwen2.5-7b.json": "28532c69d51db320aaa7126271488ae42ea499b4cd7f73b79b1f1c3646eed2d2",
+    "or2_synthetic_replay_qwen3-8b.json": "9f7e6dfb94c4dcc001b01d69602807df3a3e7d9db2e66683fb5f6ea32c154482",
+    "verified_return_2026-12-16.json": "240a89cd3d9a99c6b1e3b915a0add54d8e7a5c1b9095e8d28ba5440af37f5ea9"
+  },
+  "r4_bundle": "f134d13e61817c060f072c93454d118bd23afe956cf71d02bd765adfb87d1f6a",
+  "revision_scope": "Pre-pilot protocol and dated record. Use the archived source manifest for code outside this commit.",
+  "root": "runs/or2_r4",
+  "source_sha256_lf": {
+    "agentconf/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "agentconf/data.py": "21d9cd0ede1c7b8ebc65e1e75b19fe1d25eb7853729a030ada7047b411d7dd3c",
+    "agentconf/env.py": "e10b295d2ee95f37151f843a20d5ea934880c443a4499fa77c03ee9c97a737de",
+    "agentconf/heldout.py": "ccce77ff5a953659307f98811db32f59e866e4aa6c0fd87a8482222c8ce15f01",
+    "agentconf/io.py": "017d8eb3dd3ae4d2b0de449be51fbb746afcef28b0192d235040d4b7a3d9dff3",
+    "agentconf/metrics.py": "174cfaecf3fb1f928d573d4f43fd1ef1f8d212191cb470b6e526f740eb0aea53",
+    "agentconf/model.py": "bf5cd14b6a3e8e35355dd5edfaaedc662b8ae8a73d7f9304f2e4a56114c88aa8",
+    "agentconf/opendata.py": "de464ab5ee92af1a7eee719c36a7c19128f37fe251ef01630d276efec7fa826c",
+    "agentconf/openmethods.py": "d9e16abf940086ff34f84b72ffde4b7a372347b5151d20d4aab5f2845a98d993",
+    "agentconf/openpool.py": "ec2a13a32f0eb2a96a6dff3218b03bfb47ebf609afcdb3c1c4f2fb8b0c83cf99",
+    "agentconf/openprompts.py": "c3a68a46b376b8e3bb9bb612e2634590314aa2883e944a6b82097d0a3e4e6a18",
+    "agentconf/openrun.py": "3e3f0e00a28cf730a75738a5fb1101d7edef5d36b7d105c02baba6e2136d6e67",
+    "agentconf/or2/__init__.py": "321fbd1865b53c9f1d574ea43f59a3e543990cdf53e320635d7fda1aed9e6fbf",
+    "agentconf/or2/b1.py": "dde6dc40b6f17936f21c45904385a3cfcfc597a964960ac39075f982de089810",
+    "agentconf/or2/branches.py": "95fdf973517caebe2a8f7200f3b987a2bafd104137e5908bcaf9b70f2c4c3cb6",
+    "agentconf/or2/c1.py": "5435a163ba07f016ac1fe7497e60ff92f94389342f1e55ab4e46fc2063c9c37e",
+    "agentconf/or2/candidates.py": "e2c29c4e3453bfc86bfd8b82590fef39356716a24d65fbeb022d77f6f8bc3b0b",
+    "agentconf/or2/collection.py": "ac007d10c1c30c4f1c32de8ed0a03b8e4b397ec89612d1b6d971bb472005a93b",
+    "agentconf/or2/collector.py": "76064bba6024c9ece9ed9b4544ce5f5f5a83ff1509f499654c9b4092acf32c7d",
+    "agentconf/or2/fixture.py": "f961c896eacc6074a90325350ef26080e3d244e16f90beed742dc840bc0a05e2",
+    "agentconf/or2/frames.py": "505943d0140fa54c557552277febe9d625f36bbbcf00c7740eb560e698727d53",
+    "agentconf/or2/inference.py": "3cdc73f17cc01ca19765ab60d8bd605998e07a5601a1c327424741314fdab8cb",
+    "agentconf/or2/metrics.py": "ba0a6eb3f0459c8a79b650d853ba86aacb802588003abe3c22bdad8a308508fe",
+    "agentconf/or2/plan.py": "ccbcac5cf89f7f5e7689566728b30790eaeaca7d6f0e13cfa7a3421e4dec9ac3",
+    "agentconf/or2/registration.py": "7affacf9ddc3c67566f61f4e069b4e19834d44d3453f09a01612fb6200cc2daa",
+    "agentconf/or2/replay.py": "da624b9598ce950db69beb5fa50fc7a1e94959fa40fb5101bc54ade75e349ed3",
+    "agentconf/or2/review.py": "8bd124a68311494a0d392ba97a4bf1dd4be7979f24a74e7d9df92f687ac06275",
+    "agentconf/or2/scoring.py": "3c74236cb79c339b1615a7cf44d57b362c6dfd38ddae82ae010059507b836842",
+    "agentconf/or2/selection.py": "3b305a9735ba870cf1b64cfc0c2cbd474d1447e88d4722dce1e799a8cffe020f",
+    "agentconf/or2/selector.py": "50bbb66645e40872cdbb535399d272d6a37cdc59ec9a983ccb86463360e75836",
+    "agentconf/or2/training.py": "c32b57080a42e7f7a8c7368e2d79ae85e2844fca2694886e3a7dcc8f55dfbd19",
+    "agentconf/sources.py": "4fc40855d5752396a85422e9b416ae3ed2094152a7c208a042df64f1c2c5db24",
+    "agentconf/text.py": "51664e9782ba8bc560937c7f55dc8073ee0b9c506276e60afbeea3d71c48c104",
+    "agentconf/textbase.py": "1bfc8a4b930c6ca4d084a5570a8ecde51d8dbd6ec22a6aa510e3201c67a32b9c",
+    "scripts/26_open_questions.py": "f97dc3c0ebcb951e3ab24e21da09d769db5dfd7535ec872b8969df2685ee7897",
+    "scripts/35_or2_replay.py": "4573b0f64107a4f03e9d4a6a8a19222f45a7642c59d0afdf762a2b4869d2d550",
+    "scripts/38_or2_inventory.py": "1fa08d9c49df9ee43ebe03fef8c292eed17c03333473e77af99b62f32a9f93ea",
+    "scripts/39_or2_pilot.py": "387d33e9a737ec4c9730eab4b1da8df2a4c604b2f0a9170b62d13c8566a0ca89",
+    "scripts/41_or2_confirm.py": "73b9623833e9ef06bcb006f260de13d96887ab864d23445989484ba78d566221",
+    "scripts/42_or2_freeze.py": "d89a80ca5d2bc725d75c213744ec1655b1a97090f169982a32da155de55eea90",
+    "scripts/43_or2_collect_test.py": "62e2c4526d4c7064b3811ef5e3623f1cb64a972306f1aedadc0825aa34823bc2"
+  },
+  "tests": {
+    "command": "python -B -m pytest -p no:cacheprovider -q --tb=no tests/test_or2_*.py (expanded to the eleven listed files)",
+    "passed": 58,
+    "reason": "Linux-only single-writer lock on Windows. The archived Linux run passed.",
+    "sha256_lf": {
+      "tests/test_or2_before_repeat.py": "f66158b0a852e08ab5b6c3e133af6394938e535f4fb32d139f2c9746c36fd334",
+      "tests/test_or2_branches.py": "eb887fd490b2c527937b22740ab8e68ea9260d1e4ec13f2dfbf25a6c9cfc512e",
+      "tests/test_or2_bridge.py": "fb104f3a223cfbe2ea2fc3949f3c8d88cc4eb51fe10af4c9a6145416bef943ae",
+      "tests/test_or2_candidates.py": "cf38506e0a4733b30a42e4f9d08471da9d123b1ffdc6021c9fc4d4569444e8be",
+      "tests/test_or2_confirm.py": "d196eda2f10d8c005300dd2a86d2f7f65f676597efbc9a602dfd48bdf9eb28a8",
+      "tests/test_or2_inventory.py": "c3263e4ccf91da7aa60bd03ec84484513ea76ca550e5434102a9185144bbf809",
+      "tests/test_or2_metrics.py": "4a45e4352c08650910dac6b8ffd261edd7a19cbb2c960970d59edcd57a9f896e",
+      "tests/test_or2_pilot.py": "cd2f4eef17eb34468b525a6ce2524c0a1a1845b45c5b481b312e6527e528895a",
+      "tests/test_or2_replay.py": "e691f945bd4097442a7fddfe0be5ea42712e019b68ea4199ec7c532adb0df24e",
+      "tests/test_or2_revisions.py": "a41663f61047a533e165da5fb1f0089a48b4e7e0522d3db9735547fd22bb099f",
+      "tests/test_or2_verify_return.py": "d2f1a7ca444fa9effaa687dbd322ebfd194f7a32b5fc25e250630fbe41ab5544"
+    },
+    "skipped": 1
+  },
+  "training_bundle_digests": {
+    "llama3.1-8b": "52c7621544af7678499e6bb182a52c759f7a08e074fd7f200c1f35714ebce4e9",
+    "qwen2.5-7b": "673486e19e68b96f33c44af90b11f86f45ca627fb4d1f64266cc0c27c229beeb",
+    "qwen3-8b": "ef2118a4f5a499c2368369cafaabafe57148805ed8ae9a22742d4e61b5cfbe3e"
+  },
+  "training_collection_keys": {
+    "llama3.1-8b": "c93c1a4c8a6a8c913158cdec3355f07fffae8e68e52849390b8c0bfbf05924a7",
+    "qwen2.5-7b": "d6842670c8e471e0f4143647bfd79634fb889d708b84eb5dcb4d8b8064f2e1d0",
+    "qwen3-8b": "fbc4423f7d3117e73e1b0e0cc480a39aad2f8f2d7d9ee930709917d6b57d88f1"
+  }
+}

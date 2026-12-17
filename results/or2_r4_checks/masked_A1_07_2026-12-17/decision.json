@@ -1,0 +1,38 @@
+{
+ "status": "A passes",
+ "config": [
+  "A1",
+  "all",
+  0.7
+ ],
+ "questions": [
+  400,
+  400,
+  400
+ ],
+ "log": [
+  {
+   "config": [
+    "A1",
+    "all",
+    0.7
+   ],
+   "questions": [
+    400,
+    400,
+    400
+   ],
+   "reasons": {
+    "qwen2.5-7b": [],
+    "llama3.1-8b": [],
+    "qwen3-8b": []
+   }
+  }
+ ],
+ "registration": "166fcfe5ae49f838d511549575fe7be6c0a4c13da33f7c81f66086194b23a7b7",
+ "reports": {
+  "train/qwen2.5-7b/A1-0.7": "114935ded60c4bb747c549b47be87f9c3e7116af60b9ff22d7977a031669ad8d",
+  "train/llama3.1-8b/A1-0.7": "cc5d69bf364b483dcab216d81de1489ffc9e32887e115967c7ce593130e5b9f8",
+  "train/qwen3-8b/A1-0.7": "4da2c8c7fcc2c85953df89da4d421a9b38312a6703e567784cc54508777da871"
+ }
+}

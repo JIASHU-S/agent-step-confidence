@@ -1,0 +1,112 @@
+{
+  "archive": "protocols/open_retrieval_v2_registration_2026-12-18.md",
+  "b1": null,
+  "date_brisbane": "2026-12-18",
+  "evidence_sha256_lf": {
+    "results/or2_r4_checks/masked_A1_07_2026-12-17/ARCHIVE.sha256": "c44e80d823b12ca5d1bf9bd1e4e29c514e52c2b405abc96fd0aa3e886430fc23",
+    "results/or2_r4_checks/registration_2026-12-18/development_folds.json": "ba531c7664b2454f2dbf4489b22c7a480d49bb8b66683207c8d5c1f0c65e4671",
+    "results/or2_r4_checks/registration_2026-12-18/reproducibility.json": "919084416e681f541af8da8d89cdb9ca7b9caef9f07cf5627164cc7a78e74c92"
+  },
+  "overlap_audit": {
+    "audit_digest": "dd0dd3b6c345f05db49e5b84d0015ab22c99b170953a49e6b257add6c212ca70",
+    "historical_gold_title_checks": {
+      "2wiki": {
+        "or1_overlap": {
+          "pilot": 1,
+          "test": 27,
+          "train": 12
+        },
+        "provisional_overlap": 47,
+        "provisional_pool_n": 1014,
+        "sample_n": 500,
+        "sample_order_sha256": "950d42c9492cf92cea828bd967014178d0db6670502a0907335fa653da6cd235",
+        "sampling": "default_rng(0).choice(12576, 500, replace=False) over 2Wiki dev in file order",
+        "selected_n": 400,
+        "selected_not_in_check": 387,
+        "selected_overlap": 13,
+        "selected_overlap_digest": "d0ed3fa3454173282206f1bbc9599678bd186296fe9a11731232f7934e83af08",
+        "source": "pool_check.py"
+      },
+      "hotpot": {
+        "or1_overlap": {
+          "pilot": 9,
+          "test": 39,
+          "train": 25
+        },
+        "provisional_overlap": 315,
+        "provisional_pool_n": 4605,
+        "sample_n": 500,
+        "sample_order_sha256": "0c85a2f21845573f5fba5c3c4a5037256ff1c7ff727bce1b6593285cb5d5a25e",
+        "sampling": "default_rng(0).choice(7405, 500, replace=False) over HotpotQA dev in file order",
+        "selected_n": 400,
+        "selected_not_in_check": 374,
+        "selected_overlap": 26,
+        "selected_overlap_digest": "299cdfac5389b0ab92173785b7d4af8e1d494f62621326163fb8d08319fe5026",
+        "source": "pool_check.py"
+      },
+      "musique": {
+        "or1_overlap": {
+          "pilot": 0,
+          "test": 119,
+          "train": 0
+        },
+        "provisional_overlap": 87,
+        "provisional_pool_n": 445,
+        "sample_n": 500,
+        "sample_order_sha256": "c6ae22e8ec84cd7a4cb0b12b07221295a19068217940e7603fe5a58cd93b879a",
+        "sampling": "default_rng(0), third call: permutation(2417)[:500] over MuSiQue-Ans dev in file order, after two earlier permutation(2417) calls",
+        "selected_n": 400,
+        "selected_not_in_check": 321,
+        "selected_overlap": 79,
+        "selected_overlap_components": 68,
+        "selected_overlap_digest": "dce493ac5dc9d2f794bc1c15287e09b78ded7f34ab242a2e25ee3ff981ee115a",
+        "selected_questions_in_shared_components": 160,
+        "shared_full_dev_components": 71,
+        "source": "musique_check.py"
+      }
+    },
+    "historical_sources_sha256_lf": {
+      "ids.json": "34ac1934b16d57e28b1e08eb3c752f7f5a3b630c5589a203f4fa864e54e84722",
+      "musique_check.py": "f530803aefc2fc35e7557bba1ed533f3a287be6d0c0b3b1fdc844b82221bf6cd",
+      "pool_check.py": "02b545e92d1bec6e35722dac223c64f8ec5fbf8a3d3204fc1274c30629c347ab"
+    },
+    "musique": {
+      "all_dev_components": 544,
+      "all_dev_questions": 2417,
+      "largest_selected_component": 8,
+      "or1_test_components": 280,
+      "or1_test_groups_within_old_split": 298,
+      "or1_test_shared_components": 0,
+      "selected_components": 245,
+      "selected_groups_sha256": "01e0dcb63e68fe5177f62acbeb703f7722c82deae020bda64166f38a208e0de2",
+      "selected_size_frequency": {
+        "1": 170,
+        "2": 27,
+        "3": 26,
+        "4": 17,
+        "5": 2,
+        "6": 2,
+        "8": 1
+      },
+      "shared_direct_hops_with_or1_test": 0,
+      "shared_hop_ids_with_other_splits": {
+        "pilot": 0,
+        "train": 0
+      },
+      "train_components": 321,
+      "train_size_frequency": {
+        "1": 261,
+        "2": 43,
+        "3": 15,
+        "4": 2
+      }
+    },
+    "path": "results/or2_r4_checks/registration_2026-12-18/selection_audit.json",
+    "scope": "Use these recovered counts instead of the historical_overlap nulls and hard-coded no-list message in R4 selection. The overlap is reported, not an exclusion.",
+    "selection_digest": "a5737f54dc13eec9c1ce29c5b730b1d139e38a065d1b65ab0d20450933dfae9f",
+    "sha256_lf": "1aa01c1f9d70724a2345b0d75f6295294a8ebaf66d7379f5c171d17f30400717",
+    "verifier": "scripts/or2_registration_audit_2026-12-18.py",
+    "verifier_sha256_lf": "2300e49f26a27a944ae9fa9f43e38884dbd4da2662c76925607cc489a6fa90d0"
+  },
+  "registered": true
+}

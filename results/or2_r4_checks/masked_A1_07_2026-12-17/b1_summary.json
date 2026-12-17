@@ -1,0 +1,155 @@
+{
+  "masked": true,
+  "stage": "B1 replication, secondary only",
+  "decision_digest": "18f908d6c8b29c4ae6f7438c14edbac8a423410f4958114cd67621b1cc973899",
+  "primary": "Q1_logprob",
+  "source": "0b5207316180c89c08532e93291fae9c41c6263f348f08c5f48db7e42d417ad7",
+  "subset": "greedy reference Search with a returned result and no re-query",
+  "statistic": "D1 interval half-width at observed training group sizes",
+  "bootstrap_replicates": 2000,
+  "seed": 0,
+  "outer_folds": 5,
+  "inner_folds": 3,
+  "title": [
+    "requery",
+    "empty_title",
+    "exact_title",
+    "title_jaccard",
+    "question_overlap"
+  ],
+  "full": [
+    "requery",
+    "empty_title",
+    "exact_title",
+    "title_jaccard",
+    "question_overlap",
+    "top",
+    "gap",
+    "returned_score",
+    "returned_rank",
+    "missing_return",
+    "missing_second"
+  ],
+  "models": {
+    "qwen2.5-7b": {
+      "report_digest": "5c4ab433809166a3f157fc1e479585beb02cee07b024c51cf62a89047df6b909",
+      "totals": {
+        "rows": 2517,
+        "contributing_questions": 1199,
+        "pairs": 133044,
+        "requery": 0,
+        "empty_title": 0
+      },
+      "precision": {
+        "invalid": 0,
+        "half_width": 0.02467544483
+      },
+      "coverage": {
+        "hotpot": {
+          "rows": 687,
+          "contributing_questions": 399,
+          "pairs": 40882,
+          "requery": 0,
+          "empty_title": 0
+        },
+        "musique": {
+          "rows": 906,
+          "contributing_questions": 400,
+          "pairs": 59151,
+          "requery": 0,
+          "empty_title": 0
+        },
+        "2wiki": {
+          "rows": 924,
+          "contributing_questions": 400,
+          "pairs": 33011,
+          "requery": 0,
+          "empty_title": 0
+        }
+      }
+    },
+    "llama3.1-8b": {
+      "report_digest": "5488f11d7c8b6f4cac6cf0bd7aaffe5963445619b86a226caa5184ceabaa0b38",
+      "totals": {
+        "rows": 2679,
+        "contributing_questions": 1200,
+        "pairs": 144877,
+        "requery": 0,
+        "empty_title": 0
+      },
+      "precision": {
+        "invalid": 0,
+        "half_width": 0.020165923688
+      },
+      "coverage": {
+        "hotpot": {
+          "rows": 721,
+          "contributing_questions": 400,
+          "pairs": 42992,
+          "requery": 0,
+          "empty_title": 0
+        },
+        "musique": {
+          "rows": 980,
+          "contributing_questions": 400,
+          "pairs": 62719,
+          "requery": 0,
+          "empty_title": 0
+        },
+        "2wiki": {
+          "rows": 978,
+          "contributing_questions": 400,
+          "pairs": 39166,
+          "requery": 0,
+          "empty_title": 0
+        }
+      }
+    },
+    "qwen3-8b": {
+      "report_digest": "3a5d3d904596b2fc27d01c9adc1a85a5d5db19cbcbab1a99bd86824207fc32eb",
+      "totals": {
+        "rows": 2457,
+        "contributing_questions": 1199,
+        "pairs": 133027,
+        "requery": 0,
+        "empty_title": 0
+      },
+      "precision": {
+        "invalid": 0,
+        "half_width": 0.025078832103
+      },
+      "coverage": {
+        "hotpot": {
+          "rows": 674,
+          "contributing_questions": 400,
+          "pairs": 40567,
+          "requery": 0,
+          "empty_title": 0
+        },
+        "musique": {
+          "rows": 860,
+          "contributing_questions": 399,
+          "pairs": 60236,
+          "requery": 0,
+          "empty_title": 0
+        },
+        "2wiki": {
+          "rows": 923,
+          "contributing_questions": 400,
+          "pairs": 32224,
+          "requery": 0,
+          "empty_title": 0
+        }
+      }
+    }
+  },
+  "last_report_written_brisbane": {
+    "qwen2.5-7b": "2026-12-17T22:45:45+10:00",
+    "llama3.1-8b": "2026-12-17T22:31:19+10:00",
+    "qwen3-8b": "2026-12-17T23:29:48+10:00"
+  },
+  "execution_notes": [
+    "The R4 b1-pilot process ran on each model. Llama used the pinned HFEncoder once per distinct string within each field, restored row order and used four CPU threads only for that encoding. B1 reads no sentence embeddings. A separate synthetic check with embedding access blocked gave identical predictions and masked output.",
+    "The sequential queue started a second Qwen3 B1 pass before the parallel pass finished. Both runs exited normally. Both logged 2457 replication rows, half-width 0.025078832103 and 0 invalid replicates. Only the final file was retained and is counted once."
+  ]
+}
