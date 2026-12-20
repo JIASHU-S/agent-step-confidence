@@ -29,3 +29,7 @@ data/source_swap/**/*.parquet
 
 # open-retrieval datasets (pinned by sha256 in manifests/open_retrieval/)
 data/open_retrieval/
+
+# paper drafts stay local until submission
+paper/icml2027/
+paper/acl-or-local/

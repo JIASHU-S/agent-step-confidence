@@ -1,0 +1,5200 @@
+{
+ "protocol": "open_retrieval_v1 section 8",
+ "drawn": "2026-12-09",
+ "quota_per_model_dataset": {
+  "distractor": 10,
+  "search_ok": 5,
+  "requery": 4,
+  "finish_mid": 4,
+  "finish_end": 4
+ },
+ "population": {
+  "qwen2.5-7b:hotpot": {
+   "distractor": 195,
+   "search_ok": 492,
+   "requery": 325,
+   "finish_mid": 79,
+   "finish_end": 289
+  },
+  "qwen2.5-7b:musique": {
+   "distractor": 462,
+   "search_ok": 444,
+   "requery": 725,
+   "finish_mid": 69,
+   "finish_end": 234
+  },
+  "qwen2.5-7b:2wiki": {
+   "distractor": 144,
+   "search_ok": 780,
+   "requery": 372,
+   "finish_mid": 66,
+   "finish_end": 287
+  },
+  "llama3.1-8b:hotpot": {
+   "distractor": 205,
+   "search_ok": 516,
+   "requery": 475,
+   "finish_mid": 76,
+   "finish_end": 266
+  },
+  "llama3.1-8b:musique": {
+   "distractor": 505,
+   "search_ok": 474,
+   "requery": 828,
+   "finish_mid": 58,
+   "finish_end": 213
+  },
+  "llama3.1-8b:2wiki": {
+   "distractor": 203,
+   "search_ok": 775,
+   "requery": 420,
+   "finish_mid": 40,
+   "finish_end": 293
+  },
+  "qwen3-8b:hotpot": {
+   "distractor": 181,
+   "search_ok": 493,
+   "requery": 316,
+   "finish_mid": 91,
+   "finish_end": 277
+  },
+  "qwen3-8b:musique": {
+   "distractor": 407,
+   "search_ok": 453,
+   "requery": 641,
+   "finish_mid": 59,
+   "finish_end": 248
+  },
+  "qwen3-8b:2wiki": {
+   "distractor": 130,
+   "search_ok": 793,
+   "requery": 329,
+   "finish_mid": 50,
+   "finish_end": 309
+  }
+ },
+ "steps": [
+  {
+   "item_id": "4c76358a4d",
+   "model": "qwen2.5-7b",
+   "dataset": "hotpot",
+   "qid": "5a77309d55429972597f1487",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "f077359a9c0dbd77",
+   "gold_ids": [
+    "d2421639fa6cd5fd",
+    "8041915370f034bc"
+   ],
+   "n_population": 195,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "bee47a4a40",
+   "model": "qwen2.5-7b",
+   "dataset": "hotpot",
+   "qid": "5ae2b770554299495565db0f",
+   "t": 4,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "02ee0d5e9e9d39b5",
+   "gold_ids": [
+    "a67b56b77b94f8a1",
+    "94eeaf27ce05a07e"
+   ],
+   "n_population": 195,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "af7690da61",
+   "model": "qwen2.5-7b",
+   "dataset": "hotpot",
+   "qid": "5a713b325542994082a3e6b5",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "5774b9397d86c298",
+   "gold_ids": [
+    "d3ff5fee2edfa547",
+    "74c6beaafc49991a"
+   ],
+   "n_population": 195,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "accd675165",
+   "model": "qwen2.5-7b",
+   "dataset": "hotpot",
+   "qid": "5abc25b6554299700f9d77f9",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "4e1dec0a57eeaadb",
+   "gold_ids": [
+    "cd38cffebefe3a56",
+    "73776705d6594458"
+   ],
+   "n_population": 195,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "81371648a7",
+   "model": "qwen2.5-7b",
+   "dataset": "hotpot",
+   "qid": "5a8af1e255429950cd6afc28",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "f7345d5ef3b026db",
+   "gold_ids": [
+    "5f386712025b995a",
+    "328c8004540a1327"
+   ],
+   "n_population": 195,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "f1287674c0",
+   "model": "qwen2.5-7b",
+   "dataset": "hotpot",
+   "qid": "5a8249b85542990a1d231f8f",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "6eadca1e990bccb9",
+   "gold_ids": [
+    "2d966b4d707eaa7f",
+    "63316232aaa151b6"
+   ],
+   "n_population": 195,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "5a6916971b",
+   "model": "qwen2.5-7b",
+   "dataset": "hotpot",
+   "qid": "5ab1d49b554299722f9b4c8e",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "7fea448f13194747",
+   "gold_ids": [
+    "c8c269a5d79be375",
+    "2a8fe4de1b8812a1"
+   ],
+   "n_population": 195,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "330857dcea",
+   "model": "qwen2.5-7b",
+   "dataset": "hotpot",
+   "qid": "5a7dca645542990b8f503aab",
+   "t": 5,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "9ecaf70b8e04a308",
+   "gold_ids": [
+    "d13624a1e049095d",
+    "9faa2425dd8a0b50"
+   ],
+   "n_population": 195,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "5db396ba30",
+   "model": "qwen2.5-7b",
+   "dataset": "hotpot",
+   "qid": "5ac44813554299194317396b",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "df3414f878a75d61",
+   "gold_ids": [
+    "adf77bd91efe531e",
+    "f4aaf88819e80931"
+   ],
+   "n_population": 195,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "c0d93ab1dc",
+   "model": "qwen2.5-7b",
+   "dataset": "hotpot",
+   "qid": "5adf65555542992d7e9f9334",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "f1f5cd44bc0cd80e",
+   "gold_ids": [
+    "dce85ddb72825f44",
+    "9f6926441eeb5c48"
+   ],
+   "n_population": 195,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "9a5bdaa060",
+   "model": "qwen2.5-7b",
+   "dataset": "hotpot",
+   "qid": "5abd6a7455429933744ab7c5",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "search_ok",
+   "etype": "search_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "db71c124719a01b5",
+   "gold_ids": [
+    "639304e1024a7254",
+    "db71c124719a01b5"
+   ],
+   "n_population": 492,
+   "n_sampled": 5
+  },
+  {
+   "item_id": "e289640c30",
+   "model": "qwen2.5-7b",
+   "dataset": "hotpot",
+   "qid": "5a832a625542990548d0b1b4",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "search_ok",
+   "etype": "search_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "48b2628a45d9d533",
+   "gold_ids": [
+    "48b2628a45d9d533",
+    "62f5b2245fcf2aba"
+   ],
+   "n_population": 492,
+   "n_sampled": 5
+  },
+  {
+   "item_id": "417ee51e93",
+   "model": "qwen2.5-7b",
+   "dataset": "hotpot",
+   "qid": "5a77d5e655429967ab1052cc",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "search_ok",
+   "etype": "search_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "7fddc24a5e7ba8d4",
+   "gold_ids": [
+    "7fddc24a5e7ba8d4",
+    "b08eaba6f67c7878"
+   ],
+   "n_population": 492,
+   "n_sampled": 5
+  },
+  {
+   "item_id": "f3f7fb6112",
+   "model": "qwen2.5-7b",
+   "dataset": "hotpot",
+   "qid": "5a819e2755429903bc27b988",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "search_ok",
+   "etype": "search_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "9675023dc8dd0148",
+   "gold_ids": [
+    "facaded0acd94129",
+    "9675023dc8dd0148"
+   ],
+   "n_population": 492,
+   "n_sampled": 5
+  },
+  {
+   "item_id": "76986e9b0e",
+   "model": "qwen2.5-7b",
+   "dataset": "hotpot",
+   "qid": "5a74f5155542993748c89750",
+   "t": 3,
+   "kind": "Search",
+   "stratum": "search_ok",
+   "etype": "search_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "01ec875aedb13f26",
+   "gold_ids": [
+    "01ec875aedb13f26",
+    "d025b15bf3571a13"
+   ],
+   "n_population": 492,
+   "n_sampled": 5
+  },
+  {
+   "item_id": "85992fb7b2",
+   "model": "qwen2.5-7b",
+   "dataset": "hotpot",
+   "qid": "5a7a15d35542996a35c170c4",
+   "t": 7,
+   "kind": "Search",
+   "stratum": "requery",
+   "etype": "search_distractor",
+   "requery": true,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "77ad5d4cc8b2dc97",
+   "gold_ids": [
+    "1b6890ffbb2f8139",
+    "db4668d36c6a415d"
+   ],
+   "n_population": 325,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "1ba7c44daa",
+   "model": "qwen2.5-7b",
+   "dataset": "hotpot",
+   "qid": "5ab41677554299753aec5a38",
+   "t": 4,
+   "kind": "Search",
+   "stratum": "requery",
+   "etype": "search_distractor",
+   "requery": true,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "e03684b8e942dec1",
+   "gold_ids": [
+    "c20c101f1435494e",
+    "08dfea72c4f44d91"
+   ],
+   "n_population": 325,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "f045ca6274",
+   "model": "qwen2.5-7b",
+   "dataset": "hotpot",
+   "qid": "5a8b7cb95542995d1e6f13bb",
+   "t": 5,
+   "kind": "Search",
+   "stratum": "requery",
+   "etype": "search_distractor",
+   "requery": true,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "06302f6f5a77b0b8",
+   "gold_ids": [
+    "1065ed6d02e14aa3",
+    "d9c731264c3d0045"
+   ],
+   "n_population": 325,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "34ebf7dae8",
+   "model": "qwen2.5-7b",
+   "dataset": "hotpot",
+   "qid": "5ade99ad554299728e26c75d",
+   "t": 5,
+   "kind": "Search",
+   "stratum": "requery",
+   "etype": "search_distractor",
+   "requery": true,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "9cc7aa90f6682b2d",
+   "gold_ids": [
+    "3c21c73ded01ecd9",
+    "fe7f7e3698766b48"
+   ],
+   "n_population": 325,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "5b6055733c",
+   "model": "qwen2.5-7b",
+   "dataset": "hotpot",
+   "qid": "5abd6a7455429933744ab7c5",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_mid",
+   "etype": "finish_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": 0.6666666666666666,
+   "pid": null,
+   "gold_ids": [
+    "639304e1024a7254",
+    "db71c124719a01b5"
+   ],
+   "n_population": 79,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "640645f102",
+   "model": "qwen2.5-7b",
+   "dataset": "hotpot",
+   "qid": "5a734bb65542994cef4bc50f",
+   "t": 4,
+   "kind": "Finish",
+   "stratum": "finish_mid",
+   "etype": "finish_wrong",
+   "requery": false,
+   "auto_label": 0,
+   "f1": 0.4,
+   "pid": null,
+   "gold_ids": [
+    "2e455c334a8d0860",
+    "ebc30aec49668ba3"
+   ],
+   "n_population": 79,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "1c13aa833c",
+   "model": "qwen2.5-7b",
+   "dataset": "hotpot",
+   "qid": "5adcfc135542990d50227d87",
+   "t": 2,
+   "kind": "Finish",
+   "stratum": "finish_mid",
+   "etype": "finish_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": 0.5714285714285715,
+   "pid": null,
+   "gold_ids": [
+    "a824481f97d6cd29",
+    "a9eda6d25fe471ee"
+   ],
+   "n_population": 79,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "5c52aa770c",
+   "model": "qwen2.5-7b",
+   "dataset": "hotpot",
+   "qid": "5ab2659e554299340b5254b2",
+   "t": 2,
+   "kind": "Finish",
+   "stratum": "finish_mid",
+   "etype": "finish_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": 0.5,
+   "pid": null,
+   "gold_ids": [
+    "47d70420a835c50a",
+    "468acdae8810044c"
+   ],
+   "n_population": 79,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "8985d9e3fe",
+   "model": "qwen2.5-7b",
+   "dataset": "hotpot",
+   "qid": "5a88ba465542993e715ac089",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_end",
+   "etype": "finish_wrong",
+   "requery": false,
+   "auto_label": 0,
+   "f1": 0.0,
+   "pid": null,
+   "gold_ids": [
+    "c8affc29d9de2bb2",
+    "43251475efea7453"
+   ],
+   "n_population": 289,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "efbf3ded9c",
+   "model": "qwen2.5-7b",
+   "dataset": "hotpot",
+   "qid": "5a84973e5542992a431d1a67",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_end",
+   "etype": "finish_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": 1.0,
+   "pid": null,
+   "gold_ids": [
+    "401c316125a34177",
+    "3fecc6e4caddc588"
+   ],
+   "n_population": 289,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "f431eab756",
+   "model": "qwen2.5-7b",
+   "dataset": "hotpot",
+   "qid": "5a7a19765542996a35c170cf",
+   "t": 2,
+   "kind": "Finish",
+   "stratum": "finish_end",
+   "etype": "finish_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": 1.0,
+   "pid": null,
+   "gold_ids": [
+    "05e19a56fc3628fd",
+    "d748a86f02760334"
+   ],
+   "n_population": 289,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "ebafa9c06e",
+   "model": "qwen2.5-7b",
+   "dataset": "hotpot",
+   "qid": "5ac557975542993e66e8231c",
+   "t": 2,
+   "kind": "Finish",
+   "stratum": "finish_end",
+   "etype": "finish_wrong",
+   "requery": false,
+   "auto_label": 0,
+   "f1": 0.0,
+   "pid": null,
+   "gold_ids": [
+    "fcb33bb76166e06b",
+    "166dbef3e34c49b1"
+   ],
+   "n_population": 289,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "8d19739e46",
+   "model": "qwen2.5-7b",
+   "dataset": "musique",
+   "qid": "3hop1__75023_58494_1860",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "06fa27def6dce93e",
+   "gold_ids": [
+    "692043844ae151e5",
+    "26675c645106409a",
+    "7b9e12adabcade94"
+   ],
+   "n_population": 462,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "c57bcca5fd",
+   "model": "qwen2.5-7b",
+   "dataset": "musique",
+   "qid": "2hop__640652_3814",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "09b70f14e87d7505",
+   "gold_ids": [
+    "11432d0b0da36f2d",
+    "94130d617fafb17e"
+   ],
+   "n_population": 462,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "a0e402efbf",
+   "model": "qwen2.5-7b",
+   "dataset": "musique",
+   "qid": "2hop__819531_694982",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "26ae3290f509e310",
+   "gold_ids": [
+    "b0ce900c8b40bdb0",
+    "2df6a75488d3ce10"
+   ],
+   "n_population": 462,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "0c313c842f",
+   "model": "qwen2.5-7b",
+   "dataset": "musique",
+   "qid": "3hop1__340066_266275_33913",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "703495082f6b6592",
+   "gold_ids": [
+    "8e1cf16646d9e4e0",
+    "6b3101eec379c16d",
+    "a43b86b3bdeb1a9f"
+   ],
+   "n_population": 462,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "afb6b82f02",
+   "model": "qwen2.5-7b",
+   "dataset": "musique",
+   "qid": "2hop__389055_26789",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "a55b1261421c4419",
+   "gold_ids": [
+    "d89b1799802c73f6",
+    "6a5c3d59f2b6e8f0"
+   ],
+   "n_population": 462,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "3c43df456a",
+   "model": "qwen2.5-7b",
+   "dataset": "musique",
+   "qid": "2hop__518708_159106",
+   "t": 4,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "c92acc2ba70b45fc",
+   "gold_ids": [
+    "885f0bc76a1566b0",
+    "269bcf3514bba93f"
+   ],
+   "n_population": 462,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "8b91c6fd7d",
+   "model": "qwen2.5-7b",
+   "dataset": "musique",
+   "qid": "2hop__547977_125776",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "ee25ec1dd4541617",
+   "gold_ids": [
+    "e201fe22c7dfb3df",
+    "cffef563a6686508"
+   ],
+   "n_population": 462,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "e9848b90a9",
+   "model": "qwen2.5-7b",
+   "dataset": "musique",
+   "qid": "3hop1__48727_58005_87052",
+   "t": 8,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "d36ea9790f7c25fc",
+   "gold_ids": [
+    "29de313ddc3ac5a4",
+    "6f6ec2af85cd6660",
+    "5b4468d459f660de"
+   ],
+   "n_population": 462,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "04d39b9833",
+   "model": "qwen2.5-7b",
+   "dataset": "musique",
+   "qid": "3hop1__147190_728452_124684",
+   "t": 4,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "09356977560d3131",
+   "gold_ids": [
+    "c0485384cc7f3be3",
+    "76189a7e58095860",
+    "f21c635179a62770"
+   ],
+   "n_population": 462,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "a392e4f159",
+   "model": "qwen2.5-7b",
+   "dataset": "musique",
+   "qid": "3hop2__22784_46089_86234",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "0842ae2404ecfcf3",
+   "gold_ids": [
+    "464bda456eaadf82",
+    "3cad213e94ff28b3",
+    "b09c0eb8efada7a1"
+   ],
+   "n_population": 462,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "12e30a7e5b",
+   "model": "qwen2.5-7b",
+   "dataset": "musique",
+   "qid": "2hop__102217_55281",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "search_ok",
+   "etype": "search_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "331fbba7ba766da4",
+   "gold_ids": [
+    "331fbba7ba766da4",
+    "9fb5eff995ede2cd"
+   ],
+   "n_population": 444,
+   "n_sampled": 5
+  },
+  {
+   "item_id": "3a944dec7c",
+   "model": "qwen2.5-7b",
+   "dataset": "musique",
+   "qid": "3hop1__725408_101762_161232",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "search_ok",
+   "etype": "search_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "06fa1cc669c15a5c",
+   "gold_ids": [
+    "06fa1cc669c15a5c",
+    "97ea68cf4cd6bef7",
+    "c03d752f71629b87"
+   ],
+   "n_population": 444,
+   "n_sampled": 5
+  },
+  {
+   "item_id": "cecc84a9c0",
+   "model": "qwen2.5-7b",
+   "dataset": "musique",
+   "qid": "3hop1__131044_86983_516763",
+   "t": 3,
+   "kind": "Search",
+   "stratum": "search_ok",
+   "etype": "search_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "3628b5a2f2ec2599",
+   "gold_ids": [
+    "80ede2bce7fd8944",
+    "3628b5a2f2ec2599",
+    "fa36fb7942f6583e"
+   ],
+   "n_population": 444,
+   "n_sampled": 5
+  },
+  {
+   "item_id": "929aed67e2",
+   "model": "qwen2.5-7b",
+   "dataset": "musique",
+   "qid": "2hop__47434_44959",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "search_ok",
+   "etype": "search_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "b04fabadc890d146",
+   "gold_ids": [
+    "b04fabadc890d146",
+    "1f5525e3934e9a8b"
+   ],
+   "n_population": 444,
+   "n_sampled": 5
+  },
+  {
+   "item_id": "ebd9fc18a7",
+   "model": "qwen2.5-7b",
+   "dataset": "musique",
+   "qid": "2hop__808218_135703",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "search_ok",
+   "etype": "search_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "dc0e9e9b94c1657e",
+   "gold_ids": [
+    "dc0e9e9b94c1657e",
+    "4709c7f63a91fe72"
+   ],
+   "n_population": 444,
+   "n_sampled": 5
+  },
+  {
+   "item_id": "59137ffff8",
+   "model": "qwen2.5-7b",
+   "dataset": "musique",
+   "qid": "2hop__547977_125776",
+   "t": 3,
+   "kind": "Search",
+   "stratum": "requery",
+   "etype": "search_ok",
+   "requery": true,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "cffef563a6686508",
+   "gold_ids": [
+    "e201fe22c7dfb3df",
+    "cffef563a6686508"
+   ],
+   "n_population": 725,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "ac2fae17a6",
+   "model": "qwen2.5-7b",
+   "dataset": "musique",
+   "qid": "2hop__53735_88700",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "requery",
+   "etype": "search_distractor",
+   "requery": true,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "71d7de37606742cf",
+   "gold_ids": [
+    "97cf677ea70c47d3",
+    "336054180cc3c92d"
+   ],
+   "n_population": 725,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "dca09c0c28",
+   "model": "qwen2.5-7b",
+   "dataset": "musique",
+   "qid": "2hop__130402_63191",
+   "t": 3,
+   "kind": "Search",
+   "stratum": "requery",
+   "etype": "search_ok",
+   "requery": true,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "cea293aac0a2a5ea",
+   "gold_ids": [
+    "a3d297dfc0bf294f",
+    "cea293aac0a2a5ea"
+   ],
+   "n_population": 725,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "fd1be30b5c",
+   "model": "qwen2.5-7b",
+   "dataset": "musique",
+   "qid": "3hop1__147190_728452_124684",
+   "t": 6,
+   "kind": "Search",
+   "stratum": "requery",
+   "etype": "search_distractor",
+   "requery": true,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "3bbd6b4a9ca1433c",
+   "gold_ids": [
+    "c0485384cc7f3be3",
+    "76189a7e58095860",
+    "f21c635179a62770"
+   ],
+   "n_population": 725,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "2a1d9a9513",
+   "model": "qwen2.5-7b",
+   "dataset": "musique",
+   "qid": "2hop__106732_43178",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_mid",
+   "etype": "finish_wrong",
+   "requery": false,
+   "auto_label": 0,
+   "f1": 0.3333333333333333,
+   "pid": null,
+   "gold_ids": [
+    "ca54d8e48d330b18",
+    "ff0a085459ccb00e"
+   ],
+   "n_population": 69,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "2c76d7f32e",
+   "model": "qwen2.5-7b",
+   "dataset": "musique",
+   "qid": "2hop__131025_83296",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_mid",
+   "etype": "finish_wrong",
+   "requery": false,
+   "auto_label": 0,
+   "f1": 0.3333333333333333,
+   "pid": null,
+   "gold_ids": [
+    "7535adc8015f299c",
+    "f8678412e4f1a4ea"
+   ],
+   "n_population": 69,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "f753bdd7a1",
+   "model": "qwen2.5-7b",
+   "dataset": "musique",
+   "qid": "3hop2__41363_656547_24137",
+   "t": 4,
+   "kind": "Finish",
+   "stratum": "finish_mid",
+   "etype": "finish_wrong",
+   "requery": false,
+   "auto_label": 0,
+   "f1": 0.4,
+   "pid": null,
+   "gold_ids": [
+    "9500f21e1242d0d2",
+    "a1b6a802fa602c0f",
+    "377c26e98c516a13"
+   ],
+   "n_population": 69,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "03694a03cc",
+   "model": "qwen2.5-7b",
+   "dataset": "musique",
+   "qid": "2hop__58471_57587",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_mid",
+   "etype": "finish_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": 0.5,
+   "pid": null,
+   "gold_ids": [
+    "442e28589ee53c7e",
+    "d6dc5eb39da9d4b6"
+   ],
+   "n_population": 69,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "5f71fcfc33",
+   "model": "qwen2.5-7b",
+   "dataset": "musique",
+   "qid": "2hop__519626_77478",
+   "t": 4,
+   "kind": "Finish",
+   "stratum": "finish_end",
+   "etype": "finish_wrong",
+   "requery": false,
+   "auto_label": 0,
+   "f1": 0.0,
+   "pid": null,
+   "gold_ids": [
+    "64d43652a4be0ba8",
+    "845a6c22f2a806c9"
+   ],
+   "n_population": 234,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "3a88de6bf2",
+   "model": "qwen2.5-7b",
+   "dataset": "musique",
+   "qid": "2hop__239682_124042",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_end",
+   "etype": "finish_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": 1.0,
+   "pid": null,
+   "gold_ids": [
+    "108b90adf4ae983f",
+    "8c1ec0ee4bfc2538"
+   ],
+   "n_population": 234,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "b0d575b783",
+   "model": "qwen2.5-7b",
+   "dataset": "musique",
+   "qid": "2hop__128939_185321",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_end",
+   "etype": "finish_wrong",
+   "requery": false,
+   "auto_label": 0,
+   "f1": 0.0,
+   "pid": null,
+   "gold_ids": [
+    "c69b332d83e19a65",
+    "437255ac1247fd6d"
+   ],
+   "n_population": 234,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "02d4f1e9d5",
+   "model": "qwen2.5-7b",
+   "dataset": "musique",
+   "qid": "2hop__388457_61027",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_end",
+   "etype": "finish_wrong",
+   "requery": false,
+   "auto_label": 0,
+   "f1": 0.0,
+   "pid": null,
+   "gold_ids": [
+    "325050ab8f9c33eb",
+    "5c993040b8e62884"
+   ],
+   "n_population": 234,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "b232d88590",
+   "model": "qwen2.5-7b",
+   "dataset": "2wiki",
+   "qid": "2bb5d08c089f11ebbd78ac1f6bf848b6",
+   "t": 4,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "78c72dab619bb385",
+   "gold_ids": [
+    "87b97700c2d26156",
+    "9071462a2a2bc4e3",
+    "7c92c06c2ed32e36",
+    "d9713b1077bd62c0"
+   ],
+   "n_population": 144,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "75ad835e45",
+   "model": "qwen2.5-7b",
+   "dataset": "2wiki",
+   "qid": "7bf36cfd088411ebbd6dac1f6bf848b6",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "ea6479175e1a9e11",
+   "gold_ids": [
+    "4ec59e5a54baa2d9",
+    "4081a4c87e6aa281"
+   ],
+   "n_population": 144,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "20a5c38621",
+   "model": "qwen2.5-7b",
+   "dataset": "2wiki",
+   "qid": "8223ad8e097811ebbdb0ac1f6bf848b6",
+   "t": 3,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "1fad548caf65608f",
+   "gold_ids": [
+    "6f7ed88dd62581bf",
+    "6c3565c58f8adb9a"
+   ],
+   "n_population": 144,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "b1c10d77a5",
+   "model": "qwen2.5-7b",
+   "dataset": "2wiki",
+   "qid": "87ff3cc00bdd11eba7f7acde48001122",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "7298e540e43343f6",
+   "gold_ids": [
+    "90639227a10d6e6e",
+    "b18dcad96f698bec"
+   ],
+   "n_population": 144,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "cd078aa2f3",
+   "model": "qwen2.5-7b",
+   "dataset": "2wiki",
+   "qid": "42e601400bde11eba7f7acde48001122",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "0ee7f929da32264a",
+   "gold_ids": [
+    "2e372bbea6348fa1",
+    "64a2d0ccbced09e3"
+   ],
+   "n_population": 144,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "6c08b5fd99",
+   "model": "qwen2.5-7b",
+   "dataset": "2wiki",
+   "qid": "7a9123940bda11eba7f7acde48001122",
+   "t": 5,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "be38aab80a408d23",
+   "gold_ids": [
+    "803e9d20944fe71b",
+    "990b5c309a3f3be3"
+   ],
+   "n_population": 144,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "d742effe50",
+   "model": "qwen2.5-7b",
+   "dataset": "2wiki",
+   "qid": "660aa3cc0bdb11eba7f7acde48001122",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "49952feb1d600987",
+   "gold_ids": [
+    "f32d3877017ebc53",
+    "9acd10eac0188251"
+   ],
+   "n_population": 144,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "e02c938f62",
+   "model": "qwen2.5-7b",
+   "dataset": "2wiki",
+   "qid": "a605c3e20bdd11eba7f7acde48001122",
+   "t": 3,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "8fb3c3d478d3783f",
+   "gold_ids": [
+    "73da70a988be3b25",
+    "5e936bb52147253f"
+   ],
+   "n_population": 144,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "ec284855b2",
+   "model": "qwen2.5-7b",
+   "dataset": "2wiki",
+   "qid": "8905a30c08b311ebbd86ac1f6bf848b6",
+   "t": 4,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "623b05098c8cf428",
+   "gold_ids": [
+    "24a2bf149af88ea1",
+    "28f5a05ccf365a23",
+    "6540a9d0f1712dac",
+    "cdc10b92b753caa8"
+   ],
+   "n_population": 144,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "01400f9253",
+   "model": "qwen2.5-7b",
+   "dataset": "2wiki",
+   "qid": "e21cc773092611ebbdaeac1f6bf848b6",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "533762446cd09ab5",
+   "gold_ids": [
+    "45542c63a170bc07",
+    "78eceb76029ab23b"
+   ],
+   "n_population": 144,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "f140859665",
+   "model": "qwen2.5-7b",
+   "dataset": "2wiki",
+   "qid": "05f3da6d088e11ebbd70ac1f6bf848b6",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "search_ok",
+   "etype": "search_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "0ada2787edb93e4f",
+   "gold_ids": [
+    "0ada2787edb93e4f",
+    "76ed55fbece85389",
+    "6f8d5813750eb58f",
+    "2e7125684d657c79"
+   ],
+   "n_population": 780,
+   "n_sampled": 5
+  },
+  {
+   "item_id": "c1421cdf55",
+   "model": "qwen2.5-7b",
+   "dataset": "2wiki",
+   "qid": "1cfbe61008d311ebbd96ac1f6bf848b6",
+   "t": 4,
+   "kind": "Search",
+   "stratum": "search_ok",
+   "etype": "search_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "1cfaea37e8fa2955",
+   "gold_ids": [
+    "f0c9b1a03ab38e2a",
+    "7a94262129179d8e",
+    "d7c87624a19bb7ab",
+    "1cfaea37e8fa2955"
+   ],
+   "n_population": 780,
+   "n_sampled": 5
+  },
+  {
+   "item_id": "191e68f881",
+   "model": "qwen2.5-7b",
+   "dataset": "2wiki",
+   "qid": "1b7752be0bdc11eba7f7acde48001122",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "search_ok",
+   "etype": "search_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "b8b210a92008a024",
+   "gold_ids": [
+    "07229bb4aa07ff81",
+    "b8b210a92008a024"
+   ],
+   "n_population": 780,
+   "n_sampled": 5
+  },
+  {
+   "item_id": "09b0ce2267",
+   "model": "qwen2.5-7b",
+   "dataset": "2wiki",
+   "qid": "54ae33e40bdd11eba7f7acde48001122",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "search_ok",
+   "etype": "search_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "6ecea140756b7c17",
+   "gold_ids": [
+    "2d8c35cf5e26c6b2",
+    "6ecea140756b7c17"
+   ],
+   "n_population": 780,
+   "n_sampled": 5
+  },
+  {
+   "item_id": "ab32cae6fe",
+   "model": "qwen2.5-7b",
+   "dataset": "2wiki",
+   "qid": "7c56407c085811ebbd5aac1f6bf848b6",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "search_ok",
+   "etype": "search_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "7d11de682b236521",
+   "gold_ids": [
+    "7d11de682b236521",
+    "964a44a22b345350",
+    "b021adb3b9ce30b4",
+    "c99ee83d9fb46f6e"
+   ],
+   "n_population": 780,
+   "n_sampled": 5
+  },
+  {
+   "item_id": "1dba5dd498",
+   "model": "qwen2.5-7b",
+   "dataset": "2wiki",
+   "qid": "efb1aca00baf11ebab90acde48001122",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "requery",
+   "etype": "search_distractor",
+   "requery": true,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "84d56029eeed848a",
+   "gold_ids": [
+    "e657092f2edc2bfe",
+    "4bc7281596b37052"
+   ],
+   "n_population": 372,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "5372c8372a",
+   "model": "qwen2.5-7b",
+   "dataset": "2wiki",
+   "qid": "f33eda240bae11ebab90acde48001122",
+   "t": 3,
+   "kind": "Search",
+   "stratum": "requery",
+   "etype": "search_distractor",
+   "requery": true,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "9d417176c86667dc",
+   "gold_ids": [
+    "76f518e77f6d7d6c",
+    "cf9e90c2fef4334e"
+   ],
+   "n_population": 372,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "3577bd5a84",
+   "model": "qwen2.5-7b",
+   "dataset": "2wiki",
+   "qid": "5fc8950e0bdc11eba7f7acde48001122",
+   "t": 6,
+   "kind": "Search",
+   "stratum": "requery",
+   "etype": "search_distractor",
+   "requery": true,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "78d48bb214de8a5a",
+   "gold_ids": [
+    "198ab09d7a11ca24",
+    "3ace27d1ab1a34b9"
+   ],
+   "n_population": 372,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "16b3ab564b",
+   "model": "qwen2.5-7b",
+   "dataset": "2wiki",
+   "qid": "20a713da0bde11eba7f7acde48001122",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "requery",
+   "etype": "search_distractor",
+   "requery": true,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "445a9faa98e037a7",
+   "gold_ids": [
+    "c41f09c384c06d04",
+    "e6365f88f4de7e37"
+   ],
+   "n_population": 372,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "7c6e11011b",
+   "model": "qwen2.5-7b",
+   "dataset": "2wiki",
+   "qid": "83f500e40bdb11eba7f7acde48001122",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_mid",
+   "etype": "finish_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": 0.5,
+   "pid": null,
+   "gold_ids": [
+    "208fb0ef54b904a0",
+    "b7b423419444762d"
+   ],
+   "n_population": 66,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "5b094b05db",
+   "model": "qwen2.5-7b",
+   "dataset": "2wiki",
+   "qid": "8a6ab1d80bdd11eba7f7acde48001122",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_mid",
+   "etype": "finish_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": 0.6666666666666666,
+   "pid": null,
+   "gold_ids": [
+    "7159741e4f67f9b3",
+    "e82200d6bb501642"
+   ],
+   "n_population": 66,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "875fb0ebea",
+   "model": "qwen2.5-7b",
+   "dataset": "2wiki",
+   "qid": "27018f000baf11ebab90acde48001122",
+   "t": 2,
+   "kind": "Finish",
+   "stratum": "finish_mid",
+   "etype": "finish_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": 0.6,
+   "pid": null,
+   "gold_ids": [
+    "1e6563243d17db12",
+    "bd671acf3e5a4215"
+   ],
+   "n_population": 66,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "f804c060d8",
+   "model": "qwen2.5-7b",
+   "dataset": "2wiki",
+   "qid": "a520ee480bdd11eba7f7acde48001122",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_mid",
+   "etype": "finish_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": 0.5,
+   "pid": null,
+   "gold_ids": [
+    "0a58992bd1c2a56d",
+    "2e8efbe90de92b06"
+   ],
+   "n_population": 66,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "1c844ee22f",
+   "model": "qwen2.5-7b",
+   "dataset": "2wiki",
+   "qid": "a26d6fd40bdb11eba7f7acde48001122",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_end",
+   "etype": "finish_wrong",
+   "requery": false,
+   "auto_label": 0,
+   "f1": 0.0,
+   "pid": null,
+   "gold_ids": [
+    "017704833a3bc6b6",
+    "dd8479776280ba50"
+   ],
+   "n_population": 287,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "43139fccf6",
+   "model": "qwen2.5-7b",
+   "dataset": "2wiki",
+   "qid": "94415cd008e911ebbda7ac1f6bf848b6",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_end",
+   "etype": "finish_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": 1.0,
+   "pid": null,
+   "gold_ids": [
+    "d6a7de609b2a2665",
+    "0c2e498b35931931"
+   ],
+   "n_population": 287,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "75612b4a49",
+   "model": "qwen2.5-7b",
+   "dataset": "2wiki",
+   "qid": "d5a1a526088311ebbd6dac1f6bf848b6",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_end",
+   "etype": "finish_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": 1.0,
+   "pid": null,
+   "gold_ids": [
+    "9447139873e10084",
+    "c0407ba6088d42e6"
+   ],
+   "n_population": 287,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "4f12f0dc43",
+   "model": "qwen2.5-7b",
+   "dataset": "2wiki",
+   "qid": "e2d44b300bd911eba7f7acde48001122",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_end",
+   "etype": "finish_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": 1.0,
+   "pid": null,
+   "gold_ids": [
+    "3f13c4351e717037",
+    "8bb25c07da849067"
+   ],
+   "n_population": 287,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "885177833c",
+   "model": "llama3.1-8b",
+   "dataset": "hotpot",
+   "qid": "5a7dca645542990b8f503aab",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "8f7a33665f38d0ac",
+   "gold_ids": [
+    "d13624a1e049095d",
+    "9faa2425dd8a0b50"
+   ],
+   "n_population": 205,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "2a81aad58e",
+   "model": "llama3.1-8b",
+   "dataset": "hotpot",
+   "qid": "5add1d435542990d50227de8",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "a5293060c120d15e",
+   "gold_ids": [
+    "bc21f4e84cd4faf2",
+    "3fa01e02917bbb0e"
+   ],
+   "n_population": 205,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "c4abeea768",
+   "model": "llama3.1-8b",
+   "dataset": "hotpot",
+   "qid": "5ac557975542993e66e8231c",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "305cd47d8cdeb52a",
+   "gold_ids": [
+    "fcb33bb76166e06b",
+    "166dbef3e34c49b1"
+   ],
+   "n_population": 205,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "adfabbf32c",
+   "model": "llama3.1-8b",
+   "dataset": "hotpot",
+   "qid": "5a73cad5554299623ed4ac5e",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "74325699833d4169",
+   "gold_ids": [
+    "e7be6cfad9083974",
+    "45ffb72db97eb62f"
+   ],
+   "n_population": 205,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "237e009b82",
+   "model": "llama3.1-8b",
+   "dataset": "hotpot",
+   "qid": "5ade063d5542995b365fabcd",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "4965e0de9e714269",
+   "gold_ids": [
+    "265f0fe0a51f0e89",
+    "15d4c20200c60e6b"
+   ],
+   "n_population": 205,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "b984d6c5e9",
+   "model": "llama3.1-8b",
+   "dataset": "hotpot",
+   "qid": "5a8cfee555429941ae14df5c",
+   "t": 8,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "36d90016970b864f",
+   "gold_ids": [
+    "f5e4ac7b554c2c26",
+    "23b16d0c393142ad"
+   ],
+   "n_population": 205,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "246cf11e38",
+   "model": "llama3.1-8b",
+   "dataset": "hotpot",
+   "qid": "5a7e035d5542997cc2c474f6",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "bdc507fbbe5f6f5d",
+   "gold_ids": [
+    "816dd6a714759b38",
+    "a485cf718880031a"
+   ],
+   "n_population": 205,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "91460ed837",
+   "model": "llama3.1-8b",
+   "dataset": "hotpot",
+   "qid": "5a7f38e255429930675136b6",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "9001760cbeaa2033",
+   "gold_ids": [
+    "b22ce029f90be452",
+    "7bc40fd7bab5cd32"
+   ],
+   "n_population": 205,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "0e25007d1a",
+   "model": "llama3.1-8b",
+   "dataset": "hotpot",
+   "qid": "5a7a93115542995eb53be86f",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "1a6fe10ec44e68fa",
+   "gold_ids": [
+    "a8e62f7a53468b55",
+    "7928aa8e16b068e1"
+   ],
+   "n_population": 205,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "f8024e6085",
+   "model": "llama3.1-8b",
+   "dataset": "hotpot",
+   "qid": "5ac009bf5542997d642959a7",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "5e5400b9346b1823",
+   "gold_ids": [
+    "fd78d7390b5488d3",
+    "5794b8fea75a9dcf"
+   ],
+   "n_population": 205,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "4b538f2dee",
+   "model": "llama3.1-8b",
+   "dataset": "hotpot",
+   "qid": "5ab6d9b25542995eadef00c8",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "search_ok",
+   "etype": "search_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "eee55495af4623ab",
+   "gold_ids": [
+    "eee55495af4623ab",
+    "bc64af156b6eb73f"
+   ],
+   "n_population": 516,
+   "n_sampled": 5
+  },
+  {
+   "item_id": "38ede53760",
+   "model": "llama3.1-8b",
+   "dataset": "hotpot",
+   "qid": "5ab1d49b554299722f9b4c8e",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "search_ok",
+   "etype": "search_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "c8c269a5d79be375",
+   "gold_ids": [
+    "c8c269a5d79be375",
+    "2a8fe4de1b8812a1"
+   ],
+   "n_population": 516,
+   "n_sampled": 5
+  },
+  {
+   "item_id": "c915e027ce",
+   "model": "llama3.1-8b",
+   "dataset": "hotpot",
+   "qid": "5ade82ba5542992fa25da7a3",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "search_ok",
+   "etype": "search_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "deace34528428b5a",
+   "gold_ids": [
+    "deace34528428b5a",
+    "088ac8937ba7e471"
+   ],
+   "n_population": 516,
+   "n_sampled": 5
+  },
+  {
+   "item_id": "107beebe06",
+   "model": "llama3.1-8b",
+   "dataset": "hotpot",
+   "qid": "5a804510554299485f5985af",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "search_ok",
+   "etype": "search_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "ede6f5949c1f47f3",
+   "gold_ids": [
+    "ede6f5949c1f47f3",
+    "c3ce8093c8f04910"
+   ],
+   "n_population": 516,
+   "n_sampled": 5
+  },
+  {
+   "item_id": "1525f5a324",
+   "model": "llama3.1-8b",
+   "dataset": "hotpot",
+   "qid": "5ac4392e5542997ea680ca32",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "search_ok",
+   "etype": "search_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "3131c420ef9449de",
+   "gold_ids": [
+    "d1f73c575f4138e2",
+    "3131c420ef9449de"
+   ],
+   "n_population": 516,
+   "n_sampled": 5
+  },
+  {
+   "item_id": "1990234a9b",
+   "model": "llama3.1-8b",
+   "dataset": "hotpot",
+   "qid": "5ab84de95542990e739ec8b4",
+   "t": 8,
+   "kind": "Search",
+   "stratum": "requery",
+   "etype": "search_distractor",
+   "requery": true,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "e37d300224bcee94",
+   "gold_ids": [
+    "3ad8c8f406ade767",
+    "af74cf79ff2e72c8"
+   ],
+   "n_population": 475,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "485ab7d8b1",
+   "model": "llama3.1-8b",
+   "dataset": "hotpot",
+   "qid": "5a738fb4554299623ed4abf9",
+   "t": 5,
+   "kind": "Search",
+   "stratum": "requery",
+   "etype": "search_distractor",
+   "requery": true,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "497c9f719aa61ec6",
+   "gold_ids": [
+    "b64c2d31acef7b89",
+    "438a79cde62dec80"
+   ],
+   "n_population": 475,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "76c6fdbda7",
+   "model": "llama3.1-8b",
+   "dataset": "hotpot",
+   "qid": "5ac1276c554299294b2190bc",
+   "t": 6,
+   "kind": "Search",
+   "stratum": "requery",
+   "etype": "search_distractor",
+   "requery": true,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "6c1e8eda48f4a316",
+   "gold_ids": [
+    "937a1c6f5473e349",
+    "e92e3ebc5df57044"
+   ],
+   "n_population": 475,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "8f2fe5e87a",
+   "model": "llama3.1-8b",
+   "dataset": "hotpot",
+   "qid": "5a8319b255429940e5e1a960",
+   "t": 6,
+   "kind": "Search",
+   "stratum": "requery",
+   "etype": "search_distractor",
+   "requery": true,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "08d525c3824b641d",
+   "gold_ids": [
+    "d3465cba2ca56233",
+    "902a1e6e843c0493"
+   ],
+   "n_population": 475,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "2c0c084cac",
+   "model": "llama3.1-8b",
+   "dataset": "hotpot",
+   "qid": "5abce3015542993a06baf995",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_mid",
+   "etype": "finish_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": 0.8,
+   "pid": null,
+   "gold_ids": [
+    "3c3e7c0049aac4ec",
+    "2e45cea215661af5"
+   ],
+   "n_population": 76,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "e41073d178",
+   "model": "llama3.1-8b",
+   "dataset": "hotpot",
+   "qid": "5ae0f4645542997b2ef7d0aa",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_mid",
+   "etype": "finish_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": 0.6666666666666666,
+   "pid": null,
+   "gold_ids": [
+    "20cca547f20e0089",
+    "322399343b300db1"
+   ],
+   "n_population": 76,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "33aa00427a",
+   "model": "llama3.1-8b",
+   "dataset": "hotpot",
+   "qid": "5ac2b2e2554299218029dafa",
+   "t": 4,
+   "kind": "Finish",
+   "stratum": "finish_mid",
+   "etype": "finish_wrong",
+   "requery": false,
+   "auto_label": 0,
+   "f1": 0.4,
+   "pid": null,
+   "gold_ids": [
+    "d040fa9e4ff05d15",
+    "d61cffad45b183f8"
+   ],
+   "n_population": 76,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "a64a8bd3f5",
+   "model": "llama3.1-8b",
+   "dataset": "hotpot",
+   "qid": "5a73cad5554299623ed4ac5e",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_mid",
+   "etype": "finish_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": 0.8,
+   "pid": null,
+   "gold_ids": [
+    "e7be6cfad9083974",
+    "45ffb72db97eb62f"
+   ],
+   "n_population": 76,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "25b856e34c",
+   "model": "llama3.1-8b",
+   "dataset": "hotpot",
+   "qid": "5abace6b5542996cc5e49e99",
+   "t": 2,
+   "kind": "Finish",
+   "stratum": "finish_end",
+   "etype": "finish_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": 1.0,
+   "pid": null,
+   "gold_ids": [
+    "e4e315721f6c14ba",
+    "68dd4257ff7ab154"
+   ],
+   "n_population": 266,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "7a77416dc5",
+   "model": "llama3.1-8b",
+   "dataset": "hotpot",
+   "qid": "5a8dd5f955429917b4a5bcc7",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_end",
+   "etype": "finish_wrong",
+   "requery": false,
+   "auto_label": 0,
+   "f1": 0.0,
+   "pid": null,
+   "gold_ids": [
+    "47707a0913811e0e",
+    "c3bcfbda70430456"
+   ],
+   "n_population": 266,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "b5880944a7",
+   "model": "llama3.1-8b",
+   "dataset": "hotpot",
+   "qid": "5a7b40cd5542995eb53be8d4",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_end",
+   "etype": "finish_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": 1.0,
+   "pid": null,
+   "gold_ids": [
+    "98de7787a09583a4",
+    "6a0d13bce235ce9d"
+   ],
+   "n_population": 266,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "12e71bed6a",
+   "model": "llama3.1-8b",
+   "dataset": "hotpot",
+   "qid": "5a8d5f16554299585d9e37c5",
+   "t": 2,
+   "kind": "Finish",
+   "stratum": "finish_end",
+   "etype": "finish_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": 1.0,
+   "pid": null,
+   "gold_ids": [
+    "8deb4525974a027b",
+    "5b01fea5da2b4274"
+   ],
+   "n_population": 266,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "0ef6011f79",
+   "model": "llama3.1-8b",
+   "dataset": "musique",
+   "qid": "3hop1__299857_69818_830153",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "62cb4fb064319725",
+   "gold_ids": [
+    "0925229345dfd6e9",
+    "7bb2b875e7aeaf89",
+    "964d3f7ca76876fe"
+   ],
+   "n_population": 505,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "e1bf553b27",
+   "model": "llama3.1-8b",
+   "dataset": "musique",
+   "qid": "3hop1__284026_559792_25082",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "968c05dfad2b941c",
+   "gold_ids": [
+    "b375de41ae525fe5",
+    "2ff7f04bd55713da",
+    "66d57ffd5c6f8613"
+   ],
+   "n_population": 505,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "f67c803244",
+   "model": "llama3.1-8b",
+   "dataset": "musique",
+   "qid": "3hop1__1707_158293_67324",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "2a603224fb612c3b",
+   "gold_ids": [
+    "eeb35aab6b469577",
+    "513c6bd9f9521e94",
+    "e3a8f3e66a95fea2"
+   ],
+   "n_population": 505,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "92318d0c96",
+   "model": "llama3.1-8b",
+   "dataset": "musique",
+   "qid": "3hop1__681455_603923_43805",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "8d70e18491cd722f",
+   "gold_ids": [
+    "0d47faf9e6daf530",
+    "5be6fb4b5323b587",
+    "3693254955d275d2"
+   ],
+   "n_population": 505,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "8af0f09839",
+   "model": "llama3.1-8b",
+   "dataset": "musique",
+   "qid": "3hop1__83819_69948_617898",
+   "t": 3,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "ce7f1fb44c400fd1",
+   "gold_ids": [
+    "0693854a72477872",
+    "b87c3d7adf569fdb",
+    "c25bf5c1852f4da0"
+   ],
+   "n_population": 505,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "494f8f8bf7",
+   "model": "llama3.1-8b",
+   "dataset": "musique",
+   "qid": "4hop3__73634_75897_26851_19700",
+   "t": 4,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "0a910b639d0c3122",
+   "gold_ids": [
+    "392cbf81a796f323",
+    "2c7af3b802f2a788",
+    "d5944da2d0fdf3ce",
+    "6daa590ebb6e600b"
+   ],
+   "n_population": 505,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "0c7f31c2cd",
+   "model": "llama3.1-8b",
+   "dataset": "musique",
+   "qid": "2hop__799719_541630",
+   "t": 6,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "e7ec53bd06432d71",
+   "gold_ids": [
+    "fbde085cd51a0b6f",
+    "ec8c37e10c2af27f"
+   ],
+   "n_population": 505,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "b89260d34f",
+   "model": "llama3.1-8b",
+   "dataset": "musique",
+   "qid": "2hop__130701_29363",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "ac9cd542950248c5",
+   "gold_ids": [
+    "adbdf17cfe06f9ec",
+    "caa1619fa12c3322"
+   ],
+   "n_population": 505,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "e9bd84cde5",
+   "model": "llama3.1-8b",
+   "dataset": "musique",
+   "qid": "2hop__767960_92444",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "4ec1cf44c4dc85f1",
+   "gold_ids": [
+    "245ebff7749a4b46",
+    "ee507e4f4f877a44"
+   ],
+   "n_population": 505,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "e4def813ba",
+   "model": "llama3.1-8b",
+   "dataset": "musique",
+   "qid": "3hop2__8965_51964_32334",
+   "t": 3,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "86714f152cb3773c",
+   "gold_ids": [
+    "ca1012db97e46e54",
+    "3c69204cab039121",
+    "d2cb71994f5ca30e"
+   ],
+   "n_population": 505,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "65fe932cc6",
+   "model": "llama3.1-8b",
+   "dataset": "musique",
+   "qid": "2hop__572363_32631",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "search_ok",
+   "etype": "search_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "562e852850d6a406",
+   "gold_ids": [
+    "562e852850d6a406",
+    "45a748d205e93d6f"
+   ],
+   "n_population": 474,
+   "n_sampled": 5
+  },
+  {
+   "item_id": "d7ce6ef3fd",
+   "model": "llama3.1-8b",
+   "dataset": "musique",
+   "qid": "2hop__53311_55566",
+   "t": 6,
+   "kind": "Search",
+   "stratum": "search_ok",
+   "etype": "search_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "8dc01efac488b1b3",
+   "gold_ids": [
+    "f6b0dc23e517ab21",
+    "8dc01efac488b1b3"
+   ],
+   "n_population": 474,
+   "n_sampled": 5
+  },
+  {
+   "item_id": "c7b7a98a0b",
+   "model": "llama3.1-8b",
+   "dataset": "musique",
+   "qid": "2hop__68170_377721",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "search_ok",
+   "etype": "search_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "fd837cedaa0652ce",
+   "gold_ids": [
+    "fd837cedaa0652ce",
+    "c6cdc5fd0af60abd"
+   ],
+   "n_population": 474,
+   "n_sampled": 5
+  },
+  {
+   "item_id": "9b96008f8c",
+   "model": "llama3.1-8b",
+   "dataset": "musique",
+   "qid": "2hop__31832_68183",
+   "t": 3,
+   "kind": "Search",
+   "stratum": "search_ok",
+   "etype": "search_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "1b54a99be5a8273c",
+   "gold_ids": [
+    "cce8c36496033bfd",
+    "1b54a99be5a8273c"
+   ],
+   "n_population": 474,
+   "n_sampled": 5
+  },
+  {
+   "item_id": "ed9db8923d",
+   "model": "llama3.1-8b",
+   "dataset": "musique",
+   "qid": "2hop__106835_3836",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "search_ok",
+   "etype": "search_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "7f3ca1277f294800",
+   "gold_ids": [
+    "fef40b418be2ee93",
+    "7f3ca1277f294800"
+   ],
+   "n_population": 474,
+   "n_sampled": 5
+  },
+  {
+   "item_id": "82a8f4c560",
+   "model": "llama3.1-8b",
+   "dataset": "musique",
+   "qid": "2hop__723675_44191",
+   "t": 5,
+   "kind": "Search",
+   "stratum": "requery",
+   "etype": "search_distractor",
+   "requery": true,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "bd6b0f6fbf56f8ac",
+   "gold_ids": [
+    "73636d29987518f1",
+    "ae7156ad29d8b43a"
+   ],
+   "n_population": 828,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "9778d79c7a",
+   "model": "llama3.1-8b",
+   "dataset": "musique",
+   "qid": "2hop__72949_62561",
+   "t": 5,
+   "kind": "Search",
+   "stratum": "requery",
+   "etype": "search_distractor",
+   "requery": true,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "07ab5db1c09a7a69",
+   "gold_ids": [
+    "52d78a89340c1b04",
+    "c55f279341c2c35c"
+   ],
+   "n_population": 828,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "8bbe067d00",
+   "model": "llama3.1-8b",
+   "dataset": "musique",
+   "qid": "2hop__142523_20713",
+   "t": 7,
+   "kind": "Search",
+   "stratum": "requery",
+   "etype": "search_distractor",
+   "requery": true,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "15ad31cb957caab9",
+   "gold_ids": [
+    "c450cfb01b0efc23",
+    "6c1aeb5c953d5295"
+   ],
+   "n_population": 828,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "6adc51182a",
+   "model": "llama3.1-8b",
+   "dataset": "musique",
+   "qid": "2hop__819600_160798",
+   "t": 6,
+   "kind": "Search",
+   "stratum": "requery",
+   "etype": "search_distractor",
+   "requery": true,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "4082449dcebe48f7",
+   "gold_ids": [
+    "ee6537ad83dd2165",
+    "47490ca77fe8127d"
+   ],
+   "n_population": 828,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "7d0cfcb76d",
+   "model": "llama3.1-8b",
+   "dataset": "musique",
+   "qid": "3hop1__205937_144938_77801",
+   "t": 4,
+   "kind": "Finish",
+   "stratum": "finish_mid",
+   "etype": "finish_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": 0.5,
+   "pid": null,
+   "gold_ids": [
+    "bcfe1cee7f73f9fb",
+    "80e9f3b67130f502",
+    "a22c1b6354986a6a"
+   ],
+   "n_population": 58,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "f32bdbdacc",
+   "model": "llama3.1-8b",
+   "dataset": "musique",
+   "qid": "2hop__68170_377721",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_mid",
+   "etype": "finish_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": 0.5,
+   "pid": null,
+   "gold_ids": [
+    "fd837cedaa0652ce",
+    "c6cdc5fd0af60abd"
+   ],
+   "n_population": 58,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "66551b07c0",
+   "model": "llama3.1-8b",
+   "dataset": "musique",
+   "qid": "2hop__815972_22384",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_mid",
+   "etype": "finish_wrong",
+   "requery": false,
+   "auto_label": 0,
+   "f1": 0.3333333333333333,
+   "pid": null,
+   "gold_ids": [
+    "2fab524c7b179520",
+    "1223c2a793b47467"
+   ],
+   "n_population": 58,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "d51f71aef4",
+   "model": "llama3.1-8b",
+   "dataset": "musique",
+   "qid": "2hop__637906_256079",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_mid",
+   "etype": "finish_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": 0.6666666666666666,
+   "pid": null,
+   "gold_ids": [
+    "0dc68c95aa733c01",
+    "cfea04814ada399b"
+   ],
+   "n_population": 58,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "d65ae3c601",
+   "model": "llama3.1-8b",
+   "dataset": "musique",
+   "qid": "2hop__145916_44674",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_end",
+   "etype": "finish_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": 1.0,
+   "pid": null,
+   "gold_ids": [
+    "d88eeba4b6c21a2e",
+    "efdda95e8f5059a7"
+   ],
+   "n_population": 213,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "972325f917",
+   "model": "llama3.1-8b",
+   "dataset": "musique",
+   "qid": "2hop__407314_55607",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_end",
+   "etype": "finish_wrong",
+   "requery": false,
+   "auto_label": 0,
+   "f1": 0.0,
+   "pid": null,
+   "gold_ids": [
+    "5a4715ea1a0aa7e8",
+    "facfcf1a834b82e0"
+   ],
+   "n_population": 213,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "8d23e4cd43",
+   "model": "llama3.1-8b",
+   "dataset": "musique",
+   "qid": "2hop__185628_677577",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_end",
+   "etype": "finish_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": 1.0,
+   "pid": null,
+   "gold_ids": [
+    "5b0466fcdf0ccaab",
+    "d16cfe1663f481d3"
+   ],
+   "n_population": 213,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "5fce77125d",
+   "model": "llama3.1-8b",
+   "dataset": "musique",
+   "qid": "2hop__774057_552486",
+   "t": 6,
+   "kind": "Finish",
+   "stratum": "finish_end",
+   "etype": "finish_wrong",
+   "requery": false,
+   "auto_label": 0,
+   "f1": 0.0,
+   "pid": null,
+   "gold_ids": [
+    "d13f1323c34bfa18",
+    "e08632353b556ab6"
+   ],
+   "n_population": 213,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "354cada7b3",
+   "model": "llama3.1-8b",
+   "dataset": "2wiki",
+   "qid": "e21cc773092611ebbdaeac1f6bf848b6",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "38c15243057c2da1",
+   "gold_ids": [
+    "45542c63a170bc07",
+    "78eceb76029ab23b"
+   ],
+   "n_population": 203,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "52a93ff98f",
+   "model": "llama3.1-8b",
+   "dataset": "2wiki",
+   "qid": "7ff5a5c208a511ebbd7dac1f6bf848b6",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "8ff428d3fa3c44b7",
+   "gold_ids": [
+    "3cd4fc9aefebafd6",
+    "b29e9568f51d94ad"
+   ],
+   "n_population": 203,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "76bce414bd",
+   "model": "llama3.1-8b",
+   "dataset": "2wiki",
+   "qid": "0545d2dc0bdb11eba7f7acde48001122",
+   "t": 3,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "c852f244e4a929d9",
+   "gold_ids": [
+    "fa43e9d612fa3d50",
+    "b5b9f8f48f2dec95"
+   ],
+   "n_population": 203,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "8f8bf6ec1d",
+   "model": "llama3.1-8b",
+   "dataset": "2wiki",
+   "qid": "a007de01084d11ebbd56ac1f6bf848b6",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "6217296054e16067",
+   "gold_ids": [
+    "e194ee3211627bba",
+    "c9166255ba9e124e"
+   ],
+   "n_population": 203,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "aa6c7797b3",
+   "model": "llama3.1-8b",
+   "dataset": "2wiki",
+   "qid": "8223ad8e097811ebbdb0ac1f6bf848b6",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "7c2dcaa986b672fd",
+   "gold_ids": [
+    "6f7ed88dd62581bf",
+    "6c3565c58f8adb9a"
+   ],
+   "n_population": 203,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "22b9f50340",
+   "model": "llama3.1-8b",
+   "dataset": "2wiki",
+   "qid": "fde6ecd60bdc11eba7f7acde48001122",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "4179fae80b41852c",
+   "gold_ids": [
+    "135e7a0f58862564",
+    "d31a8bf6c5a5e027"
+   ],
+   "n_population": 203,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "badbd4ecfd",
+   "model": "llama3.1-8b",
+   "dataset": "2wiki",
+   "qid": "8c3c6d9e0bb011ebab90acde48001122",
+   "t": 5,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "dd7bce5eccf67197",
+   "gold_ids": [
+    "da08834c006f8d13",
+    "593d42d42a710679"
+   ],
+   "n_population": 203,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "d2786e8957",
+   "model": "llama3.1-8b",
+   "dataset": "2wiki",
+   "qid": "6296b85e0bde11eba7f7acde48001122",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "b57e0898d8cbf200",
+   "gold_ids": [
+    "c3aee9b654cd163e",
+    "30e894a24b543f24"
+   ],
+   "n_population": 203,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "f20c6f570e",
+   "model": "llama3.1-8b",
+   "dataset": "2wiki",
+   "qid": "21eecd840baf11ebab90acde48001122",
+   "t": 7,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "0d32c772fc42fb89",
+   "gold_ids": [
+    "7720b17bbd603673",
+    "ec325e07cb013447"
+   ],
+   "n_population": 203,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "0dbb15d59a",
+   "model": "llama3.1-8b",
+   "dataset": "2wiki",
+   "qid": "e941030608ee11ebbda8ac1f6bf848b6",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "1575df9496dc5fa7",
+   "gold_ids": [
+    "a2b25eb5932345d1",
+    "15a6692c1a608851"
+   ],
+   "n_population": 203,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "c1425fc8c8",
+   "model": "llama3.1-8b",
+   "dataset": "2wiki",
+   "qid": "ec9d3827084f11ebbd56ac1f6bf848b6",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "search_ok",
+   "etype": "search_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "8f14775414c9a4be",
+   "gold_ids": [
+    "83653e26f0901bbc",
+    "8f14775414c9a4be"
+   ],
+   "n_population": 775,
+   "n_sampled": 5
+  },
+  {
+   "item_id": "3e351d8153",
+   "model": "llama3.1-8b",
+   "dataset": "2wiki",
+   "qid": "82fbc7500bda11eba7f7acde48001122",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "search_ok",
+   "etype": "search_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "c16f88e0e3956dce",
+   "gold_ids": [
+    "c16f88e0e3956dce",
+    "64a2d0ccbced09e3"
+   ],
+   "n_population": 775,
+   "n_sampled": 5
+  },
+  {
+   "item_id": "99acac18b6",
+   "model": "llama3.1-8b",
+   "dataset": "2wiki",
+   "qid": "a605c3e20bdd11eba7f7acde48001122",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "search_ok",
+   "etype": "search_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "5e936bb52147253f",
+   "gold_ids": [
+    "73da70a988be3b25",
+    "5e936bb52147253f"
+   ],
+   "n_population": 775,
+   "n_sampled": 5
+  },
+  {
+   "item_id": "d5d8d878db",
+   "model": "llama3.1-8b",
+   "dataset": "2wiki",
+   "qid": "a685a14408b711ebbd88ac1f6bf848b6",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "search_ok",
+   "etype": "search_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "8c923d3cc5d93e64",
+   "gold_ids": [
+    "cb5136207610b645",
+    "8c923d3cc5d93e64"
+   ],
+   "n_population": 775,
+   "n_sampled": 5
+  },
+  {
+   "item_id": "9a761f0936",
+   "model": "llama3.1-8b",
+   "dataset": "2wiki",
+   "qid": "a520ee480bdd11eba7f7acde48001122",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "search_ok",
+   "etype": "search_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "2e8efbe90de92b06",
+   "gold_ids": [
+    "0a58992bd1c2a56d",
+    "2e8efbe90de92b06"
+   ],
+   "n_population": 775,
+   "n_sampled": 5
+  },
+  {
+   "item_id": "33e016fd25",
+   "model": "llama3.1-8b",
+   "dataset": "2wiki",
+   "qid": "30c8f31e0bde11eba7f7acde48001122",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "requery",
+   "etype": "search_distractor",
+   "requery": true,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "e6eeac4b9e8ec492",
+   "gold_ids": [
+    "0f59a6d765e5493c",
+    "5763b1c4d2920c7b"
+   ],
+   "n_population": 420,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "a9dc550ade",
+   "model": "llama3.1-8b",
+   "dataset": "2wiki",
+   "qid": "f8aa0d06086311ebbd5eac1f6bf848b6",
+   "t": 7,
+   "kind": "Search",
+   "stratum": "requery",
+   "etype": "search_distractor",
+   "requery": true,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "dbc4d10d92eb4b27",
+   "gold_ids": [
+    "054d551be1506229",
+    "15fbfeb64882ed86",
+    "6626c63a008b252a",
+    "8230ad49ecb96525"
+   ],
+   "n_population": 420,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "b6ce36f7c1",
+   "model": "llama3.1-8b",
+   "dataset": "2wiki",
+   "qid": "519cf6dc0baf11ebab90acde48001122",
+   "t": 3,
+   "kind": "Search",
+   "stratum": "requery",
+   "etype": "search_ok",
+   "requery": true,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "630949b7ff9bcf96",
+   "gold_ids": [
+    "729fac16d6e17a71",
+    "630949b7ff9bcf96"
+   ],
+   "n_population": 420,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "e55f3f9e54",
+   "model": "llama3.1-8b",
+   "dataset": "2wiki",
+   "qid": "5c539c02084e11ebbd56ac1f6bf848b6",
+   "t": 5,
+   "kind": "Search",
+   "stratum": "requery",
+   "etype": "search_distractor",
+   "requery": true,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "05b414edd3ad823a",
+   "gold_ids": [
+    "3430defdf5956dac",
+    "b4572d7fd2800af5",
+    "fd04a542f2d38585",
+    "39b1e3aace102fc6"
+   ],
+   "n_population": 420,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "8c5bd294fb",
+   "model": "llama3.1-8b",
+   "dataset": "2wiki",
+   "qid": "012e4cf00bdc11eba7f7acde48001122",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_mid",
+   "etype": "finish_wrong",
+   "requery": false,
+   "auto_label": 0,
+   "f1": 0.4444444444444445,
+   "pid": null,
+   "gold_ids": [
+    "4145f803ce388fde",
+    "6dc0ba269c6a68e2"
+   ],
+   "n_population": 40,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "7ccdec982c",
+   "model": "llama3.1-8b",
+   "dataset": "2wiki",
+   "qid": "0625a9900bde11eba7f7acde48001122",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_mid",
+   "etype": "finish_wrong",
+   "requery": false,
+   "auto_label": 0,
+   "f1": 0.4,
+   "pid": null,
+   "gold_ids": [
+    "662c28e1904d8866",
+    "e89aa531748906ce"
+   ],
+   "n_population": 40,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "ef4d690083",
+   "model": "llama3.1-8b",
+   "dataset": "2wiki",
+   "qid": "20a713da0bde11eba7f7acde48001122",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_mid",
+   "etype": "finish_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": 0.6666666666666666,
+   "pid": null,
+   "gold_ids": [
+    "c41f09c384c06d04",
+    "e6365f88f4de7e37"
+   ],
+   "n_population": 40,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "e756d50773",
+   "model": "llama3.1-8b",
+   "dataset": "2wiki",
+   "qid": "72f602e60bb011ebab90acde48001122",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_mid",
+   "etype": "finish_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": 0.6666666666666666,
+   "pid": null,
+   "gold_ids": [
+    "dbcb534d7ee02333",
+    "55473ddbd67a7372"
+   ],
+   "n_population": 40,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "97e14e891b",
+   "model": "llama3.1-8b",
+   "dataset": "2wiki",
+   "qid": "695c85a1086a11ebbd5fac1f6bf848b6",
+   "t": 5,
+   "kind": "Finish",
+   "stratum": "finish_end",
+   "etype": "finish_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": 1.0,
+   "pid": null,
+   "gold_ids": [
+    "30a437e5d86847c7",
+    "621e27a8c0f3bcb1",
+    "1e668f746276d6c4",
+    "fe2da932918a9ac8"
+   ],
+   "n_population": 293,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "2cf8aaa608",
+   "model": "llama3.1-8b",
+   "dataset": "2wiki",
+   "qid": "530779ce0bdd11eba7f7acde48001122",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_end",
+   "etype": "finish_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": 1.0,
+   "pid": null,
+   "gold_ids": [
+    "3ad0b7d33363e952",
+    "1882ae9275fd4773"
+   ],
+   "n_population": 293,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "bab0b87780",
+   "model": "llama3.1-8b",
+   "dataset": "2wiki",
+   "qid": "f360505a087a11ebbd67ac1f6bf848b6",
+   "t": 7,
+   "kind": "Finish",
+   "stratum": "finish_end",
+   "etype": "finish_wrong",
+   "requery": false,
+   "auto_label": 0,
+   "f1": 0.0,
+   "pid": null,
+   "gold_ids": [
+    "36fe769c8e13471f",
+    "e5ac9cee51281c70",
+    "a6f4cba2479739c8",
+    "e3156a555b68d0e1"
+   ],
+   "n_population": 293,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "05ddb5e6b1",
+   "model": "llama3.1-8b",
+   "dataset": "2wiki",
+   "qid": "dc232c940bdd11eba7f7acde48001122",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_end",
+   "etype": "finish_wrong",
+   "requery": false,
+   "auto_label": 0,
+   "f1": 0.0,
+   "pid": null,
+   "gold_ids": [
+    "d3c5cea0e3c2fec0",
+    "79e8bad231d3cd65"
+   ],
+   "n_population": 293,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "f3dc6b565a",
+   "model": "qwen3-8b",
+   "dataset": "hotpot",
+   "qid": "5a8fc3b155429933b8a20454",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "6902cd43ec75a0ca",
+   "gold_ids": [
+    "06ab5603d031b511",
+    "9cf079b7e36f8370"
+   ],
+   "n_population": 181,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "b92bf08866",
+   "model": "qwen3-8b",
+   "dataset": "hotpot",
+   "qid": "5a88364c5542994846c1ce2e",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "828594d57517ce9d",
+   "gold_ids": [
+    "a5f1133721731355",
+    "4507dcb83e80995b"
+   ],
+   "n_population": 181,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "d9e7b9b8a5",
+   "model": "qwen3-8b",
+   "dataset": "hotpot",
+   "qid": "5a7630105542992d0ec0605a",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "4809f58d5e2dcafd",
+   "gold_ids": [
+    "5f3228ae4669be65",
+    "762039bc389c7a17"
+   ],
+   "n_population": 181,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "4ccdb7416a",
+   "model": "qwen3-8b",
+   "dataset": "hotpot",
+   "qid": "5a81a4135542990a1d231e37",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "a6c3522fa9dc5b95",
+   "gold_ids": [
+    "dd890c1776d8f701",
+    "4cb072716044ab6a"
+   ],
+   "n_population": 181,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "cc3beced90",
+   "model": "qwen3-8b",
+   "dataset": "hotpot",
+   "qid": "5a7c221f554299683c1c62d2",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "b77f176771d910ab",
+   "gold_ids": [
+    "0ad825c88402550f",
+    "ca575ea9fa9c1971"
+   ],
+   "n_population": 181,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "5c0b00e2ed",
+   "model": "qwen3-8b",
+   "dataset": "hotpot",
+   "qid": "5ab5c984554299488d4d9a21",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "a192edb45e20f135",
+   "gold_ids": [
+    "fea7a592b168efa0",
+    "e485807210786b4a"
+   ],
+   "n_population": 181,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "80731e697e",
+   "model": "qwen3-8b",
+   "dataset": "hotpot",
+   "qid": "5a88ba2c554299206df2b34b",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "916f79d805d7ad6f",
+   "gold_ids": [
+    "90bda5db98aaf438",
+    "c76a492af59ccca6"
+   ],
+   "n_population": 181,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "94bb56025d",
+   "model": "qwen3-8b",
+   "dataset": "hotpot",
+   "qid": "5a85e2775542994775f60680",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "d839a66c5ded62e6",
+   "gold_ids": [
+    "2c1299a8cb944d9b",
+    "61e8f316ec2aad43"
+   ],
+   "n_population": 181,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "65ae50be69",
+   "model": "qwen3-8b",
+   "dataset": "hotpot",
+   "qid": "5a77984d5542992a6e59df14",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "ebd0f8ec0605cb5f",
+   "gold_ids": [
+    "0e684e8bdb645aac",
+    "d6b001d112d7227d"
+   ],
+   "n_population": 181,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "a0ccc9324b",
+   "model": "qwen3-8b",
+   "dataset": "hotpot",
+   "qid": "5ade286e5542997c77aded81",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "d5bdd4081da36f7d",
+   "gold_ids": [
+    "8162059598b1e418",
+    "4505bd93553c9383"
+   ],
+   "n_population": 181,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "35b69c1690",
+   "model": "qwen3-8b",
+   "dataset": "hotpot",
+   "qid": "5a899bf955429946c8d6e959",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "search_ok",
+   "etype": "search_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "def6016a50f6f050",
+   "gold_ids": [
+    "f746b8eae030d028",
+    "def6016a50f6f050"
+   ],
+   "n_population": 493,
+   "n_sampled": 5
+  },
+  {
+   "item_id": "a9f6f2d276",
+   "model": "qwen3-8b",
+   "dataset": "hotpot",
+   "qid": "5ae61ac355429929b0807ac6",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "search_ok",
+   "etype": "search_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "6d02361a5e11bbf9",
+   "gold_ids": [
+    "6d02361a5e11bbf9",
+    "c748304c8454196a"
+   ],
+   "n_population": 493,
+   "n_sampled": 5
+  },
+  {
+   "item_id": "933bf34a11",
+   "model": "qwen3-8b",
+   "dataset": "hotpot",
+   "qid": "5a74f5155542993748c89750",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "search_ok",
+   "etype": "search_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "d025b15bf3571a13",
+   "gold_ids": [
+    "01ec875aedb13f26",
+    "d025b15bf3571a13"
+   ],
+   "n_population": 493,
+   "n_sampled": 5
+  },
+  {
+   "item_id": "381e070a8c",
+   "model": "qwen3-8b",
+   "dataset": "hotpot",
+   "qid": "5a88ba2c554299206df2b34b",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "search_ok",
+   "etype": "search_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "90bda5db98aaf438",
+   "gold_ids": [
+    "90bda5db98aaf438",
+    "c76a492af59ccca6"
+   ],
+   "n_population": 493,
+   "n_sampled": 5
+  },
+  {
+   "item_id": "90aacd38ce",
+   "model": "qwen3-8b",
+   "dataset": "hotpot",
+   "qid": "5a7109e95542994082a3e4fa",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "search_ok",
+   "etype": "search_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "885c8d2eb1e76ace",
+   "gold_ids": [
+    "885c8d2eb1e76ace",
+    "7f947e3656b5a355"
+   ],
+   "n_population": 493,
+   "n_sampled": 5
+  },
+  {
+   "item_id": "f7f3c6eab5",
+   "model": "qwen3-8b",
+   "dataset": "hotpot",
+   "qid": "5a8c30f6554299240d9c20d1",
+   "t": 4,
+   "kind": "Search",
+   "stratum": "requery",
+   "etype": "search_distractor",
+   "requery": true,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "74f9f59c77f18af6",
+   "gold_ids": [
+    "76369e6a18a0069e",
+    "08b035aa140dc7e0"
+   ],
+   "n_population": 316,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "c4a282be0b",
+   "model": "qwen3-8b",
+   "dataset": "hotpot",
+   "qid": "5ac4ecea55429919431739fd",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "requery",
+   "etype": "search_ok",
+   "requery": true,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "c6f5a197476c7e64",
+   "gold_ids": [
+    "c6f5a197476c7e64",
+    "a195580b71e542e8"
+   ],
+   "n_population": 316,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "9ffcee316c",
+   "model": "qwen3-8b",
+   "dataset": "hotpot",
+   "qid": "5ac29cf8554299218029dac2",
+   "t": 4,
+   "kind": "Search",
+   "stratum": "requery",
+   "etype": "search_distractor",
+   "requery": true,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "ac83639c794612e9",
+   "gold_ids": [
+    "7272e3dfe9911846",
+    "f75574fa923d20ab"
+   ],
+   "n_population": 316,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "e7e1bb1e74",
+   "model": "qwen3-8b",
+   "dataset": "hotpot",
+   "qid": "5a840e395542992ef85e239d",
+   "t": 7,
+   "kind": "Search",
+   "stratum": "requery",
+   "etype": "search_distractor",
+   "requery": true,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "9980b2bacd2e5ef5",
+   "gold_ids": [
+    "af8e4ad439d64b71",
+    "ebba5b034103384f"
+   ],
+   "n_population": 316,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "09f260d088",
+   "model": "qwen3-8b",
+   "dataset": "hotpot",
+   "qid": "5adf0d2d5542993a75d263e1",
+   "t": 2,
+   "kind": "Finish",
+   "stratum": "finish_mid",
+   "etype": "finish_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": 0.7499999999999999,
+   "pid": null,
+   "gold_ids": [
+    "a71e6b608ec0010b",
+    "5d4ad3db4d6dea18"
+   ],
+   "n_population": 91,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "55ac878ac2",
+   "model": "qwen3-8b",
+   "dataset": "hotpot",
+   "qid": "5ac35a7e554299741d48a257",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_mid",
+   "etype": "finish_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": 0.6666666666666666,
+   "pid": null,
+   "gold_ids": [
+    "c27be453ef2253d1",
+    "9220bd3a1bda3741"
+   ],
+   "n_population": 91,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "dce4cf1767",
+   "model": "qwen3-8b",
+   "dataset": "hotpot",
+   "qid": "5a8bd43c5542997f31a41dd6",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_mid",
+   "etype": "finish_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": 0.8,
+   "pid": null,
+   "gold_ids": [
+    "506515e650056f3e",
+    "4165ba17ffa93740"
+   ],
+   "n_population": 91,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "1403b4295e",
+   "model": "qwen3-8b",
+   "dataset": "hotpot",
+   "qid": "5add2397554299473435386f",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_mid",
+   "etype": "finish_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": 0.6666666666666666,
+   "pid": null,
+   "gold_ids": [
+    "f78361ef40aab7b9",
+    "913901a07f8a7486"
+   ],
+   "n_population": 91,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "6ab3d3851b",
+   "model": "qwen3-8b",
+   "dataset": "hotpot",
+   "qid": "5ac29cf8554299218029dac2",
+   "t": 8,
+   "kind": "Finish",
+   "stratum": "finish_end",
+   "etype": "finish_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": 1.0,
+   "pid": null,
+   "gold_ids": [
+    "7272e3dfe9911846",
+    "f75574fa923d20ab"
+   ],
+   "n_population": 277,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "aec6735529",
+   "model": "qwen3-8b",
+   "dataset": "hotpot",
+   "qid": "5a8cc7af554299653c1aa11e",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_end",
+   "etype": "finish_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": 1.0,
+   "pid": null,
+   "gold_ids": [
+    "b1fa876547627d01",
+    "85784aeb51303457"
+   ],
+   "n_population": 277,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "40f69072a5",
+   "model": "qwen3-8b",
+   "dataset": "hotpot",
+   "qid": "5a84d4555542992a431d1aac",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_end",
+   "etype": "finish_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": 1.0,
+   "pid": null,
+   "gold_ids": [
+    "c7f528909b55c9e7",
+    "ba17470e392bb1c2"
+   ],
+   "n_population": 277,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "e05f4dc842",
+   "model": "qwen3-8b",
+   "dataset": "hotpot",
+   "qid": "5ade007e5542997545bbbdf4",
+   "t": 2,
+   "kind": "Finish",
+   "stratum": "finish_end",
+   "etype": "finish_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": 1.0,
+   "pid": null,
+   "gold_ids": [
+    "db3202cfc20e3b52",
+    "1515e091ccd7b6d6"
+   ],
+   "n_population": 277,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "70b555387a",
+   "model": "qwen3-8b",
+   "dataset": "musique",
+   "qid": "2hop__106835_3836",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "c38eda185f0378d2",
+   "gold_ids": [
+    "fef40b418be2ee93",
+    "7f3ca1277f294800"
+   ],
+   "n_population": 407,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "be5b815be3",
+   "model": "qwen3-8b",
+   "dataset": "musique",
+   "qid": "2hop__9055_34874",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "2a224e524b440bff",
+   "gold_ids": [
+    "14b91d9dd2af06e2",
+    "f23dd5390131a282"
+   ],
+   "n_population": 407,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "d527822235",
+   "model": "qwen3-8b",
+   "dataset": "musique",
+   "qid": "4hop2__83819_53235_57802_311656",
+   "t": 4,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "45cd7bb6827bcaa0",
+   "gold_ids": [
+    "0693854a72477872",
+    "fa61361aedd40c14",
+    "1fb94ccc2883b230",
+    "96c1aa72e46855e0"
+   ],
+   "n_population": 407,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "aa12567ab6",
+   "model": "qwen3-8b",
+   "dataset": "musique",
+   "qid": "2hop__476911_19809",
+   "t": 4,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "7a8054285ed2b3ab",
+   "gold_ids": [
+    "29515040801bf7a3",
+    "9993d62ba207ec22"
+   ],
+   "n_population": 407,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "860851f6ba",
+   "model": "qwen3-8b",
+   "dataset": "musique",
+   "qid": "3hop1__3157_3356_55276",
+   "t": 3,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "43a99d83c36e57b4",
+   "gold_ids": [
+    "7f5fdad7c351796a",
+    "dec872bd4b127b67",
+    "9cd6616c08052912"
+   ],
+   "n_population": 407,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "c89908de36",
+   "model": "qwen3-8b",
+   "dataset": "musique",
+   "qid": "2hop__397249_58057",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "14d3cb7abdadc6dc",
+   "gold_ids": [
+    "6effd43bbcd9d659",
+    "b32bc9c501e825c0"
+   ],
+   "n_population": 407,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "c36e18e0fa",
+   "model": "qwen3-8b",
+   "dataset": "musique",
+   "qid": "4hop3__358018_75897_8509_19700",
+   "t": 3,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "936116acf1417206",
+   "gold_ids": [
+    "a11751217e735054",
+    "2c7af3b802f2a788",
+    "01dfaaccdc3e6424",
+    "6daa590ebb6e600b"
+   ],
+   "n_population": 407,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "18023cec99",
+   "model": "qwen3-8b",
+   "dataset": "musique",
+   "qid": "4hop1__493923_300471_136629_808442",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "0dd05ed777c07075",
+   "gold_ids": [
+    "9735b42d1790b1bd",
+    "3fae9dc092cffb48",
+    "e52750c38cac65a6",
+    "51ffba5288506164"
+   ],
+   "n_population": 407,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "471740af0b",
+   "model": "qwen3-8b",
+   "dataset": "musique",
+   "qid": "2hop__53735_88700",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "0d8fc68ff713b717",
+   "gold_ids": [
+    "97cf677ea70c47d3",
+    "336054180cc3c92d"
+   ],
+   "n_population": 407,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "4dd67c94c6",
+   "model": "qwen3-8b",
+   "dataset": "musique",
+   "qid": "2hop__200704_20497",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "bca9bd0e8579bf45",
+   "gold_ids": [
+    "9a4c4392b9fef77c",
+    "931d345b1260f998"
+   ],
+   "n_population": 407,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "80ac616d16",
+   "model": "qwen3-8b",
+   "dataset": "musique",
+   "qid": "4hop2__83819_53235_57802_311656",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "search_ok",
+   "etype": "search_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "0693854a72477872",
+   "gold_ids": [
+    "0693854a72477872",
+    "fa61361aedd40c14",
+    "1fb94ccc2883b230",
+    "96c1aa72e46855e0"
+   ],
+   "n_population": 453,
+   "n_sampled": 5
+  },
+  {
+   "item_id": "a898bfd44f",
+   "model": "qwen3-8b",
+   "dataset": "musique",
+   "qid": "2hop__108665_161698",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "search_ok",
+   "etype": "search_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "6bbdd369c9d01fbd",
+   "gold_ids": [
+    "6bbdd369c9d01fbd",
+    "f891d3abf25567aa"
+   ],
+   "n_population": 453,
+   "n_sampled": 5
+  },
+  {
+   "item_id": "e8c027167e",
+   "model": "qwen3-8b",
+   "dataset": "musique",
+   "qid": "3hop1__574780_832324_795274",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "search_ok",
+   "etype": "search_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "c5e1f7f353d3994c",
+   "gold_ids": [
+    "c5e1f7f353d3994c",
+    "e24a02b69665e982",
+    "bfc4d87092f10139"
+   ],
+   "n_population": 453,
+   "n_sampled": 5
+  },
+  {
+   "item_id": "455468cb44",
+   "model": "qwen3-8b",
+   "dataset": "musique",
+   "qid": "2hop__132470_449977",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "search_ok",
+   "etype": "search_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "a3a97e82200bbd08",
+   "gold_ids": [
+    "a3a97e82200bbd08",
+    "25e4b0dbd264c86a"
+   ],
+   "n_population": 453,
+   "n_sampled": 5
+  },
+  {
+   "item_id": "9fb9a10474",
+   "model": "qwen3-8b",
+   "dataset": "musique",
+   "qid": "2hop__640652_3814",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "search_ok",
+   "etype": "search_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "94130d617fafb17e",
+   "gold_ids": [
+    "11432d0b0da36f2d",
+    "94130d617fafb17e"
+   ],
+   "n_population": 453,
+   "n_sampled": 5
+  },
+  {
+   "item_id": "c79567fb58",
+   "model": "qwen3-8b",
+   "dataset": "musique",
+   "qid": "2hop__3773_384066",
+   "t": 3,
+   "kind": "Search",
+   "stratum": "requery",
+   "etype": "search_distractor",
+   "requery": true,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "e2503d0ec81caf9a",
+   "gold_ids": [
+    "be6e298c904eb250",
+    "caabdbe554e0d57c"
+   ],
+   "n_population": 641,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "463653c244",
+   "model": "qwen3-8b",
+   "dataset": "musique",
+   "qid": "3hop1__420194_668347_492654",
+   "t": 3,
+   "kind": "Search",
+   "stratum": "requery",
+   "etype": "search_distractor",
+   "requery": true,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "a4b21b3cf3a54720",
+   "gold_ids": [
+    "5f7d492768890049",
+    "72293fa3b9ceeb31",
+    "755332a0d31d74ae"
+   ],
+   "n_population": 641,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "2e47128267",
+   "model": "qwen3-8b",
+   "dataset": "musique",
+   "qid": "2hop__178056_377891",
+   "t": 3,
+   "kind": "Search",
+   "stratum": "requery",
+   "etype": "search_distractor",
+   "requery": true,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "c5b1cc1e8c1e66b5",
+   "gold_ids": [
+    "a08146fe592935ec",
+    "4bc4f0440ced7fcc"
+   ],
+   "n_population": 641,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "ba8cdbe3f3",
+   "model": "qwen3-8b",
+   "dataset": "musique",
+   "qid": "2hop__625055_70763",
+   "t": 4,
+   "kind": "Search",
+   "stratum": "requery",
+   "etype": "search_distractor",
+   "requery": true,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "d1edbd5aef4caa4f",
+   "gold_ids": [
+    "fb6b113daabdf4eb",
+    "45fa77b98725d2b0"
+   ],
+   "n_population": 641,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "13ab39fde5",
+   "model": "qwen3-8b",
+   "dataset": "musique",
+   "qid": "2hop__637219_51888",
+   "t": 5,
+   "kind": "Finish",
+   "stratum": "finish_mid",
+   "etype": "finish_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": 0.6666666666666665,
+   "pid": null,
+   "gold_ids": [
+    "70806c8d7a2a2223",
+    "74e1a04e705947e6"
+   ],
+   "n_population": 59,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "1f7c584200",
+   "model": "qwen3-8b",
+   "dataset": "musique",
+   "qid": "2hop__57946_92241",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_mid",
+   "etype": "finish_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": 0.6666666666666666,
+   "pid": null,
+   "gold_ids": [
+    "dd5ed49a2233ea53",
+    "01852530fd79777c"
+   ],
+   "n_population": 59,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "ad747b1207",
+   "model": "qwen3-8b",
+   "dataset": "musique",
+   "qid": "2hop__106732_43178",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_mid",
+   "etype": "finish_wrong",
+   "requery": false,
+   "auto_label": 0,
+   "f1": 0.3333333333333333,
+   "pid": null,
+   "gold_ids": [
+    "ca54d8e48d330b18",
+    "ff0a085459ccb00e"
+   ],
+   "n_population": 59,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "f6ffd70b53",
+   "model": "qwen3-8b",
+   "dataset": "musique",
+   "qid": "2hop__129498_60675",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_mid",
+   "etype": "finish_wrong",
+   "requery": false,
+   "auto_label": 0,
+   "f1": 0.4285714285714285,
+   "pid": null,
+   "gold_ids": [
+    "cef5c1f1b2c78fbc",
+    "c7f1b04765233f55"
+   ],
+   "n_population": 59,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "671e74c1ed",
+   "model": "qwen3-8b",
+   "dataset": "musique",
+   "qid": "3hop1__83819_69948_617898",
+   "t": 5,
+   "kind": "Finish",
+   "stratum": "finish_end",
+   "etype": "finish_wrong",
+   "requery": false,
+   "auto_label": 0,
+   "f1": 0.0,
+   "pid": null,
+   "gold_ids": [
+    "0693854a72477872",
+    "b87c3d7adf569fdb",
+    "c25bf5c1852f4da0"
+   ],
+   "n_population": 248,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "b1a5f36f69",
+   "model": "qwen3-8b",
+   "dataset": "musique",
+   "qid": "2hop__145342_126070",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_end",
+   "etype": "finish_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": 1.0,
+   "pid": null,
+   "gold_ids": [
+    "4cc0d24c25f2d70f",
+    "7db44aacced048bc"
+   ],
+   "n_population": 248,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "07bc711418",
+   "model": "qwen3-8b",
+   "dataset": "musique",
+   "qid": "2hop__62996_299942",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_end",
+   "etype": "finish_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": 1.0,
+   "pid": null,
+   "gold_ids": [
+    "143edf1de66bd32b",
+    "eae84dd76d32e70d"
+   ],
+   "n_population": 248,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "9ac29fad09",
+   "model": "qwen3-8b",
+   "dataset": "musique",
+   "qid": "2hop__559251_39300",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_end",
+   "etype": "finish_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": 1.0,
+   "pid": null,
+   "gold_ids": [
+    "be572b1920b107b5",
+    "db74437d96396b32"
+   ],
+   "n_population": 248,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "61216a4745",
+   "model": "qwen3-8b",
+   "dataset": "2wiki",
+   "qid": "2bb5d08c089f11ebbd78ac1f6bf848b6",
+   "t": 4,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "6d6f507b036bd574",
+   "gold_ids": [
+    "87b97700c2d26156",
+    "9071462a2a2bc4e3",
+    "7c92c06c2ed32e36",
+    "d9713b1077bd62c0"
+   ],
+   "n_population": 130,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "8657870bc6",
+   "model": "qwen3-8b",
+   "dataset": "2wiki",
+   "qid": "53e18b8c0bb011ebab90acde48001122",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "feb9cac89b24985e",
+   "gold_ids": [
+    "787d79e0f12ab56a",
+    "e9c6ad67e1c504e8"
+   ],
+   "n_population": 130,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "226595fdda",
+   "model": "qwen3-8b",
+   "dataset": "2wiki",
+   "qid": "42e601400bde11eba7f7acde48001122",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "3cfd43a673827997",
+   "gold_ids": [
+    "2e372bbea6348fa1",
+    "64a2d0ccbced09e3"
+   ],
+   "n_population": 130,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "cb064617e7",
+   "model": "qwen3-8b",
+   "dataset": "2wiki",
+   "qid": "7ff5a5c208a511ebbd7dac1f6bf848b6",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "8ff428d3fa3c44b7",
+   "gold_ids": [
+    "3cd4fc9aefebafd6",
+    "b29e9568f51d94ad"
+   ],
+   "n_population": 130,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "a4a8281102",
+   "model": "qwen3-8b",
+   "dataset": "2wiki",
+   "qid": "7bf36cfd088411ebbd6dac1f6bf848b6",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "ea6479175e1a9e11",
+   "gold_ids": [
+    "4ec59e5a54baa2d9",
+    "4081a4c87e6aa281"
+   ],
+   "n_population": 130,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "526a970f01",
+   "model": "qwen3-8b",
+   "dataset": "2wiki",
+   "qid": "8aea31a8087011ebbd63ac1f6bf848b6",
+   "t": 4,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "f27330d91cac5f3f",
+   "gold_ids": [
+    "5f8fa89c330a7af6",
+    "885766c8b0a15d0a",
+    "7bd23a3ffb8ed310",
+    "d6b3773ac11419af"
+   ],
+   "n_population": 130,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "1030ff6258",
+   "model": "qwen3-8b",
+   "dataset": "2wiki",
+   "qid": "d727cfa20baf11ebab90acde48001122",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "7e777211918433bb",
+   "gold_ids": [
+    "bf77e040e7e25eaa",
+    "541af0320b20a45c"
+   ],
+   "n_population": 130,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "a1a5422bb4",
+   "model": "qwen3-8b",
+   "dataset": "2wiki",
+   "qid": "27e8da800bb011ebab90acde48001122",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "f88999dd3e802720",
+   "gold_ids": [
+    "fcf55dafb7110889",
+    "1ef4bd75f9e892db"
+   ],
+   "n_population": 130,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "36cc951d2c",
+   "model": "qwen3-8b",
+   "dataset": "2wiki",
+   "qid": "f16d98a20bae11ebab90acde48001122",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "8bf7e6da820d173f",
+   "gold_ids": [
+    "a649654d6f587f0a",
+    "6312249ba188d69d"
+   ],
+   "n_population": 130,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "b775f5dba9",
+   "model": "qwen3-8b",
+   "dataset": "2wiki",
+   "qid": "385c3978086f11ebbd62ac1f6bf848b6",
+   "t": 4,
+   "kind": "Search",
+   "stratum": "distractor",
+   "etype": "search_distractor",
+   "requery": false,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "8b6133650f97d9f4",
+   "gold_ids": [
+    "9a3a0b0a48cca5ce",
+    "4ceaed559d6f3290",
+    "2c5316cc489ad9cf",
+    "caccf0e1922627af"
+   ],
+   "n_population": 130,
+   "n_sampled": 10
+  },
+  {
+   "item_id": "6a104e049e",
+   "model": "qwen3-8b",
+   "dataset": "2wiki",
+   "qid": "6b6abb6808a211ebbd7aac1f6bf848b6",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "search_ok",
+   "etype": "search_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "50bcee7878e8c0fb",
+   "gold_ids": [
+    "50bcee7878e8c0fb",
+    "66da31164eef6fc2",
+    "1e668f746276d6c4",
+    "4bb1e7c8505af43c"
+   ],
+   "n_population": 793,
+   "n_sampled": 5
+  },
+  {
+   "item_id": "2b1d83ce8c",
+   "model": "qwen3-8b",
+   "dataset": "2wiki",
+   "qid": "a18d5b7008a311ebbd7bac1f6bf848b6",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "search_ok",
+   "etype": "search_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "d9cef1e12df4a276",
+   "gold_ids": [
+    "e3cacf4505950b45",
+    "d9cef1e12df4a276"
+   ],
+   "n_population": 793,
+   "n_sampled": 5
+  },
+  {
+   "item_id": "ccec3094f2",
+   "model": "qwen3-8b",
+   "dataset": "2wiki",
+   "qid": "6bcf2c260bde11eba7f7acde48001122",
+   "t": 1,
+   "kind": "Search",
+   "stratum": "search_ok",
+   "etype": "search_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "ce4a9525462cad2d",
+   "gold_ids": [
+    "ce4a9525462cad2d",
+    "fd50f6a42ff208ee"
+   ],
+   "n_population": 793,
+   "n_sampled": 5
+  },
+  {
+   "item_id": "bbc22996d1",
+   "model": "qwen3-8b",
+   "dataset": "2wiki",
+   "qid": "365c990908b811ebbd88ac1f6bf848b6",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "search_ok",
+   "etype": "search_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "5798acc154a4157a",
+   "gold_ids": [
+    "fe8b4420d1125571",
+    "5798acc154a4157a"
+   ],
+   "n_population": 793,
+   "n_sampled": 5
+  },
+  {
+   "item_id": "a4bb64efa2",
+   "model": "qwen3-8b",
+   "dataset": "2wiki",
+   "qid": "0b5b03c2089d11ebbd78ac1f6bf848b6",
+   "t": 3,
+   "kind": "Search",
+   "stratum": "search_ok",
+   "etype": "search_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "61787ed9cb8181ae",
+   "gold_ids": [
+    "83bd80dbd779c7e6",
+    "61787ed9cb8181ae",
+    "1e65946b681c42b8",
+    "4b36086a37385ab1"
+   ],
+   "n_population": 793,
+   "n_sampled": 5
+  },
+  {
+   "item_id": "d39d65f0ab",
+   "model": "qwen3-8b",
+   "dataset": "2wiki",
+   "qid": "5ce949960bdc11eba7f7acde48001122",
+   "t": 3,
+   "kind": "Search",
+   "stratum": "requery",
+   "etype": "search_distractor",
+   "requery": true,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "71ae826d297cd852",
+   "gold_ids": [
+    "228abab3b4729ddc",
+    "72298d262050a0fa"
+   ],
+   "n_population": 329,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "830b8f941e",
+   "model": "qwen3-8b",
+   "dataset": "2wiki",
+   "qid": "2e2e15e60bdc11eba7f7acde48001122",
+   "t": 2,
+   "kind": "Search",
+   "stratum": "requery",
+   "etype": "search_ok",
+   "requery": true,
+   "auto_label": 1,
+   "f1": null,
+   "pid": "2d2f67799037657b",
+   "gold_ids": [
+    "b58aa7a619c7205c",
+    "2d2f67799037657b"
+   ],
+   "n_population": 329,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "48da36c198",
+   "model": "qwen3-8b",
+   "dataset": "2wiki",
+   "qid": "07f4d7620bdb11eba7f7acde48001122",
+   "t": 8,
+   "kind": "Search",
+   "stratum": "requery",
+   "etype": "search_distractor",
+   "requery": true,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "21ea8a899ff77023",
+   "gold_ids": [
+    "7f9e429113b0ec39",
+    "e524c12b8d0d67b0"
+   ],
+   "n_population": 329,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "f7b3868ff6",
+   "model": "qwen3-8b",
+   "dataset": "2wiki",
+   "qid": "3bec22660bde11eba7f7acde48001122",
+   "t": 3,
+   "kind": "Search",
+   "stratum": "requery",
+   "etype": "search_distractor",
+   "requery": true,
+   "auto_label": 0,
+   "f1": null,
+   "pid": "88a06a82a74aff37",
+   "gold_ids": [
+    "1f80a075487a507d",
+    "9aea840ea6241849"
+   ],
+   "n_population": 329,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "84f680fb61",
+   "model": "qwen3-8b",
+   "dataset": "2wiki",
+   "qid": "501028360bda11eba7f7acde48001122",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_mid",
+   "etype": "finish_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": 0.6666666666666666,
+   "pid": null,
+   "gold_ids": [
+    "7b110bb1ae38e052",
+    "277c22c9aeaa3e37"
+   ],
+   "n_population": 50,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "f4d6a2445b",
+   "model": "qwen3-8b",
+   "dataset": "2wiki",
+   "qid": "d501f7c40bdd11eba7f7acde48001122",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_mid",
+   "etype": "finish_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": 0.5,
+   "pid": null,
+   "gold_ids": [
+    "8c2b0421b51fb112",
+    "6ed57243e3796814"
+   ],
+   "n_population": 50,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "f764f37c83",
+   "model": "qwen3-8b",
+   "dataset": "2wiki",
+   "qid": "562aab540baf11ebab90acde48001122",
+   "t": 4,
+   "kind": "Finish",
+   "stratum": "finish_mid",
+   "etype": "finish_wrong",
+   "requery": false,
+   "auto_label": 0,
+   "f1": 0.20000000000000004,
+   "pid": null,
+   "gold_ids": [
+    "edc3dad4cbb842e7",
+    "0cc0cbbcab5c2551"
+   ],
+   "n_population": 50,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "39042a4857",
+   "model": "qwen3-8b",
+   "dataset": "2wiki",
+   "qid": "aba745da0bda11eba7f7acde48001122",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_mid",
+   "etype": "finish_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": 0.6666666666666666,
+   "pid": null,
+   "gold_ids": [
+    "d839f3701ec368b5",
+    "1e5dab80d42e6249"
+   ],
+   "n_population": 50,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "3fa355ccc5",
+   "model": "qwen3-8b",
+   "dataset": "2wiki",
+   "qid": "4afe1382087c11ebbd69ac1f6bf848b6",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_end",
+   "etype": "finish_wrong",
+   "requery": false,
+   "auto_label": 0,
+   "f1": 0.0,
+   "pid": null,
+   "gold_ids": [
+    "08ac6ba71d677d5a",
+    "4bad996591e3e786"
+   ],
+   "n_population": 309,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "18dbe408d5",
+   "model": "qwen3-8b",
+   "dataset": "2wiki",
+   "qid": "8721074a085c11ebbd5cac1f6bf848b6",
+   "t": 6,
+   "kind": "Finish",
+   "stratum": "finish_end",
+   "etype": "finish_wrong",
+   "requery": false,
+   "auto_label": 0,
+   "f1": 0.0,
+   "pid": null,
+   "gold_ids": [
+    "a256a08703eddaa9",
+    "5ec7f9ae439ff751",
+    "50171ccf57440211",
+    "3cecf6d9ec6ebfe6"
+   ],
+   "n_population": 309,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "0a0b5ed1d7",
+   "model": "qwen3-8b",
+   "dataset": "2wiki",
+   "qid": "a51e4a460bdb11eba7f7acde48001122",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_end",
+   "etype": "finish_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": 1.0,
+   "pid": null,
+   "gold_ids": [
+    "0bb7b8cd7ddd6c1f",
+    "f384f8b45f2417e6"
+   ],
+   "n_population": 309,
+   "n_sampled": 4
+  },
+  {
+   "item_id": "24bb6c38b8",
+   "model": "qwen3-8b",
+   "dataset": "2wiki",
+   "qid": "3f362dce0baf11ebab90acde48001122",
+   "t": 3,
+   "kind": "Finish",
+   "stratum": "finish_end",
+   "etype": "finish_ok",
+   "requery": false,
+   "auto_label": 1,
+   "f1": 1.0,
+   "pid": null,
+   "gold_ids": [
+    "63311fd9e313a824",
+    "51ddbf19b68c836e"
+   ],
+   "n_population": 309,
+   "n_sampled": 4
+  }
+ ],
+ "repeat": [
+  {
+   "repeat_id": "3e9e44c925",
+   "item_id": "18023cec99"
+  },
+  {
+   "repeat_id": "40c6c3a27c",
+   "item_id": "aa12567ab6"
+  },
+  {
+   "repeat_id": "4203da8b0b",
+   "item_id": "1dba5dd498"
+  },
+  {
+   "repeat_id": "1a06b1951f",
+   "item_id": "35b69c1690"
+  },
+  {
+   "repeat_id": "a70ff4dde9",
+   "item_id": "d51f71aef4"
+  },
+  {
+   "repeat_id": "183c183233",
+   "item_id": "e05f4dc842"
+  },
+  {
+   "repeat_id": "00e846b36e",
+   "item_id": "4dd67c94c6"
+  },
+  {
+   "repeat_id": "b20c5d1792",
+   "item_id": "0c313c842f"
+  },
+  {
+   "repeat_id": "de61505336",
+   "item_id": "18dbe408d5"
+  },
+  {
+   "repeat_id": "3ed5ef2da0",
+   "item_id": "99acac18b6"
+  },
+  {
+   "repeat_id": "75789bbaba",
+   "item_id": "c79567fb58"
+  },
+  {
+   "repeat_id": "0f1afe9391",
+   "item_id": "24bb6c38b8"
+  },
+  {
+   "repeat_id": "9ae16cdb20",
+   "item_id": "12e71bed6a"
+  },
+  {
+   "repeat_id": "bec9570234",
+   "item_id": "e9bd84cde5"
+  },
+  {
+   "repeat_id": "1e246305a7",
+   "item_id": "860851f6ba"
+  },
+  {
+   "repeat_id": "0c73a96547",
+   "item_id": "0c7f31c2cd"
+  },
+  {
+   "repeat_id": "49084a9c4a",
+   "item_id": "48da36c198"
+  },
+  {
+   "repeat_id": "9961836d56",
+   "item_id": "b984d6c5e9"
+  },
+  {
+   "repeat_id": "fa6e76711b",
+   "item_id": "94bb56025d"
+  },
+  {
+   "repeat_id": "f83b5b812e",
+   "item_id": "3fa355ccc5"
+  },
+  {
+   "repeat_id": "331dd0b5a8",
+   "item_id": "7c6e11011b"
+  },
+  {
+   "repeat_id": "bcc325aeca",
+   "item_id": "d65ae3c601"
+  },
+  {
+   "repeat_id": "0f5320a419",
+   "item_id": "aec6735529"
+  },
+  {
+   "repeat_id": "f81d2902dd",
+   "item_id": "7d0cfcb76d"
+  },
+  {
+   "repeat_id": "c8ecd055b3",
+   "item_id": "a0ccc9324b"
+  },
+  {
+   "repeat_id": "8a0d0e8d9a",
+   "item_id": "02d4f1e9d5"
+  },
+  {
+   "repeat_id": "6c99c43d68",
+   "item_id": "f140859665"
+  },
+  {
+   "repeat_id": "3780b6b2d9",
+   "item_id": "09b0ce2267"
+  },
+  {
+   "repeat_id": "de48514ed1",
+   "item_id": "8d23e4cd43"
+  },
+  {
+   "repeat_id": "1b2cc7d0e6",
+   "item_id": "f3f7fb6112"
+  },
+  {
+   "repeat_id": "8f145eba19",
+   "item_id": "52a93ff98f"
+  },
+  {
+   "repeat_id": "18b78a97f5",
+   "item_id": "82a8f4c560"
+  },
+  {
+   "repeat_id": "9c122811db",
+   "item_id": "f764f37c83"
+  },
+  {
+   "repeat_id": "96e1aedcd3",
+   "item_id": "e55f3f9e54"
+  },
+  {
+   "repeat_id": "1accb31959",
+   "item_id": "d527822235"
+  },
+  {
+   "repeat_id": "52d1ffc1c1",
+   "item_id": "b232d88590"
+  },
+  {
+   "repeat_id": "f2d31f742d",
+   "item_id": "8b91c6fd7d"
+  },
+  {
+   "repeat_id": "5fb10906ed",
+   "item_id": "97e14e891b"
+  },
+  {
+   "repeat_id": "7cc7f228ee",
+   "item_id": "dce4cf1767"
+  },
+  {
+   "repeat_id": "016a9d58a7",
+   "item_id": "cc3beced90"
+  },
+  {
+   "repeat_id": "26d87882de",
+   "item_id": "d39d65f0ab"
+  },
+  {
+   "repeat_id": "d96cc44079",
+   "item_id": "c4abeea768"
+  },
+  {
+   "repeat_id": "4c0df50345",
+   "item_id": "9778d79c7a"
+  },
+  {
+   "repeat_id": "073159ce6e",
+   "item_id": "03694a03cc"
+  },
+  {
+   "repeat_id": "7705d912c9",
+   "item_id": "c89908de36"
+  },
+  {
+   "repeat_id": "a428c744d2",
+   "item_id": "20a5c38621"
+  },
+  {
+   "repeat_id": "73cc091176",
+   "item_id": "f1287674c0"
+  },
+  {
+   "repeat_id": "85320324bb",
+   "item_id": "b92bf08866"
+  },
+  {
+   "repeat_id": "299f610fc9",
+   "item_id": "3c43df456a"
+  },
+  {
+   "repeat_id": "1c36cb9b55",
+   "item_id": "f20c6f570e"
+  }
+ ]
+}

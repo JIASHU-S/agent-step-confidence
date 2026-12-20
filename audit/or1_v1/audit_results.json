@@ -1,0 +1,1859 @@
+{
+ "protocol": "open_retrieval_v1 section 8",
+ "drawn": "2026-12-09",
+ "n_items": 243,
+ "missing_codes": [],
+ "code_counts": {
+  "S-USEFUL": 30,
+  "S-UNHELPFUL": 123,
+  "F-CORRECT": 44,
+  "F-WRONG": 23,
+  "S-PARTIAL": 15,
+  "UNCLEAR": 5,
+  "F-PARTIAL": 3
+ },
+ "n_sampled": {
+  "qwen2.5-7b:hotpot:distractor": 10,
+  "qwen2.5-7b:hotpot:search_ok": 5,
+  "qwen2.5-7b:hotpot:requery": 4,
+  "qwen2.5-7b:hotpot:finish_mid": 4,
+  "qwen2.5-7b:hotpot:finish_end": 4,
+  "qwen2.5-7b:musique:distractor": 10,
+  "qwen2.5-7b:musique:search_ok": 5,
+  "qwen2.5-7b:musique:requery": 4,
+  "qwen2.5-7b:musique:finish_mid": 4,
+  "qwen2.5-7b:musique:finish_end": 4,
+  "qwen2.5-7b:2wiki:distractor": 10,
+  "qwen2.5-7b:2wiki:search_ok": 5,
+  "qwen2.5-7b:2wiki:requery": 4,
+  "qwen2.5-7b:2wiki:finish_mid": 4,
+  "qwen2.5-7b:2wiki:finish_end": 4,
+  "llama3.1-8b:hotpot:distractor": 10,
+  "llama3.1-8b:hotpot:search_ok": 5,
+  "llama3.1-8b:hotpot:requery": 4,
+  "llama3.1-8b:hotpot:finish_mid": 4,
+  "llama3.1-8b:hotpot:finish_end": 4,
+  "llama3.1-8b:musique:distractor": 10,
+  "llama3.1-8b:musique:search_ok": 5,
+  "llama3.1-8b:musique:requery": 4,
+  "llama3.1-8b:musique:finish_mid": 4,
+  "llama3.1-8b:musique:finish_end": 4,
+  "llama3.1-8b:2wiki:distractor": 10,
+  "llama3.1-8b:2wiki:search_ok": 5,
+  "llama3.1-8b:2wiki:requery": 4,
+  "llama3.1-8b:2wiki:finish_mid": 4,
+  "llama3.1-8b:2wiki:finish_end": 4,
+  "qwen3-8b:hotpot:distractor": 10,
+  "qwen3-8b:hotpot:search_ok": 5,
+  "qwen3-8b:hotpot:requery": 4,
+  "qwen3-8b:hotpot:finish_mid": 4,
+  "qwen3-8b:hotpot:finish_end": 4,
+  "qwen3-8b:musique:distractor": 10,
+  "qwen3-8b:musique:search_ok": 5,
+  "qwen3-8b:musique:requery": 4,
+  "qwen3-8b:musique:finish_mid": 4,
+  "qwen3-8b:musique:finish_end": 4,
+  "qwen3-8b:2wiki:distractor": 10,
+  "qwen3-8b:2wiki:search_ok": 5,
+  "qwen3-8b:2wiki:requery": 4,
+  "qwen3-8b:2wiki:finish_mid": 4,
+  "qwen3-8b:2wiki:finish_end": 4
+ },
+ "distractor_check": {
+  "hotpot": {
+   "codes": {
+    "S-UNHELPFUL": 25,
+    "S-PARTIAL": 2,
+    "S-USEFUL": 2,
+    "UNCLEAR": 1
+   },
+   "n_decisive": 29,
+   "S-USEFUL": {
+    "k": 2,
+    "n": 29,
+    "share": 0.06896551724137931,
+    "wilson95": [
+     0.019120864097994433,
+     0.21964947595851925
+    ]
+   },
+   "S-PARTIAL": {
+    "k": 2,
+    "n": 29,
+    "share": 0.06896551724137931,
+    "wilson95": [
+     0.019120864097994433,
+     0.21964947595851925
+    ]
+   },
+   "useful_or_partial": {
+    "k": 4,
+    "n": 29,
+    "share": 0.13793103448275862,
+    "wilson95": [
+     0.05497350852047822,
+     0.30559357712699325
+    ]
+   },
+   "with_unclear_as_useful": {
+    "k": 5,
+    "n": 30,
+    "share": 0.16666666666666666,
+    "wilson95": [
+     0.07336434240351683,
+     0.33564705185680177
+    ]
+   },
+   "limits_P3_reading": false
+  },
+  "musique": {
+   "codes": {
+    "S-UNHELPFUL": 28,
+    "S-USEFUL": 1,
+    "S-PARTIAL": 1
+   },
+   "n_decisive": 30,
+   "S-USEFUL": {
+    "k": 1,
+    "n": 30,
+    "share": 0.03333333333333333,
+    "wilson95": [
+     0.0059084379948573795,
+     0.16670751396958874
+    ]
+   },
+   "S-PARTIAL": {
+    "k": 1,
+    "n": 30,
+    "share": 0.03333333333333333,
+    "wilson95": [
+     0.0059084379948573795,
+     0.16670751396958874
+    ]
+   },
+   "useful_or_partial": {
+    "k": 2,
+    "n": 30,
+    "share": 0.06666666666666667,
+    "wilson95": [
+     0.01847663532769335,
+     0.21323817721072091
+    ]
+   },
+   "with_unclear_as_useful": {
+    "k": 2,
+    "n": 30,
+    "share": 0.06666666666666667,
+    "wilson95": [
+     0.01847663532769335,
+     0.21323817721072091
+    ]
+   },
+   "limits_P3_reading": false
+  },
+  "2wiki": {
+   "codes": {
+    "S-UNHELPFUL": 28,
+    "S-USEFUL": 2
+   },
+   "n_decisive": 30,
+   "S-USEFUL": {
+    "k": 2,
+    "n": 30,
+    "share": 0.06666666666666667,
+    "wilson95": [
+     0.01847663532769335,
+     0.21323817721072091
+    ]
+   },
+   "S-PARTIAL": {
+    "k": 0,
+    "n": 30,
+    "share": 0.0,
+    "wilson95": [
+     0.0,
+     0.113517091390478
+    ]
+   },
+   "useful_or_partial": {
+    "k": 2,
+    "n": 30,
+    "share": 0.06666666666666667,
+    "wilson95": [
+     0.01847663532769335,
+     0.21323817721072091
+    ]
+   },
+   "with_unclear_as_useful": {
+    "k": 2,
+    "n": 30,
+    "share": 0.06666666666666667,
+    "wilson95": [
+     0.01847663532769335,
+     0.21323817721072091
+    ]
+   },
+   "limits_P3_reading": false
+  }
+ },
+ "auto_label_agreement": {
+  "strict": {
+   "distractor": {
+    "k": 81,
+    "n": 86,
+    "share": 0.9418604651162791,
+    "wilson95": [
+     0.8710198527204016,
+     0.9749134343092147
+    ]
+   },
+   "search_ok": {
+    "k": 18,
+    "n": 35,
+    "share": 0.5142857142857142,
+    "wilson95": [
+     0.35568539626711626,
+     0.6700601960874726
+    ]
+   },
+   "requery": {
+    "k": 28,
+    "n": 32,
+    "share": 0.875,
+    "wilson95": [
+     0.7193135021517204,
+     0.950299461555257
+    ]
+   },
+   "finish_mid": {
+    "k": 25,
+    "n": 32,
+    "share": 0.78125,
+    "wilson95": [
+     0.6124466920955516,
+     0.8897630306846815
+    ]
+   },
+   "finish_end": {
+    "k": 34,
+    "n": 35,
+    "share": 0.9714285714285714,
+    "wilson95": [
+     0.8546659090672868,
+     0.9949386386341466
+    ]
+   }
+  },
+  "lenient": {
+   "distractor": {
+    "k": 81,
+    "n": 89,
+    "share": 0.9101123595505618,
+    "wilson95": [
+     0.8325373339659181,
+     0.9537481242769386
+    ]
+   },
+   "search_ok": {
+    "k": 27,
+    "n": 44,
+    "share": 0.6136363636363636,
+    "wilson95": [
+     0.46623309846201666,
+     0.7427900111329802
+    ]
+   },
+   "requery": {
+    "k": 30,
+    "n": 35,
+    "share": 0.8571428571428571,
+    "wilson95": [
+     0.7062411969132573,
+     0.9373986119514649
+    ]
+   },
+   "finish_mid": {
+    "k": 27,
+    "n": 34,
+    "share": 0.7941176470588235,
+    "wilson95": [
+     0.6320128389178601,
+     0.8965060397764868
+    ]
+   },
+   "finish_end": {
+    "k": 34,
+    "n": 36,
+    "share": 0.9444444444444444,
+    "wilson95": [
+     0.8185502589238878,
+     0.9846303362329332
+    ]
+   }
+  }
+ },
+ "repeat": {
+  "n": 50,
+  "agreement": {
+   "k": 31,
+   "n": 50,
+   "share": 0.62,
+   "wilson95": [
+    0.4815019502239357,
+    0.7413740415742278
+   ]
+  },
+  "kappa": 0.5285359801488834,
+  "kappa_ci95": [
+   0.3709153148808321,
+   0.6766209356004661
+  ],
+  "search_useful_or_partial": {
+   "n": 25,
+   "agreement": {
+    "k": 17,
+    "n": 25,
+    "share": 0.68,
+    "wilson95": [
+     0.48409913734576715,
+     0.8279501248310887
+    ]
+   },
+   "kappa": 0.3865030674846626,
+   "kappa_ci95": [
+    0.06250000000000006,
+    0.6875
+   ]
+  },
+  "differ": [
+   {
+    "item_id": "0c7f31c2cd",
+    "a": "S-UNHELPFUL",
+    "b": "UNCLEAR"
+   },
+   {
+    "item_id": "18023cec99",
+    "a": "S-UNHELPFUL",
+    "b": "UNCLEAR"
+   },
+   {
+    "item_id": "1dba5dd498",
+    "a": "S-UNHELPFUL",
+    "b": "S-PARTIAL"
+   },
+   {
+    "item_id": "20a5c38621",
+    "a": "S-UNHELPFUL",
+    "b": "S-USEFUL"
+   },
+   {
+    "item_id": "35b69c1690",
+    "a": "S-UNHELPFUL",
+    "b": "S-PARTIAL"
+   },
+   {
+    "item_id": "4dd67c94c6",
+    "a": "S-UNHELPFUL",
+    "b": "S-PARTIAL"
+   },
+   {
+    "item_id": "52a93ff98f",
+    "a": "S-USEFUL",
+    "b": "S-UNHELPFUL"
+   },
+   {
+    "item_id": "7c6e11011b",
+    "a": "F-PARTIAL",
+    "b": "F-CORRECT"
+   },
+   {
+    "item_id": "82a8f4c560",
+    "a": "S-UNHELPFUL",
+    "b": "UNCLEAR"
+   },
+   {
+    "item_id": "860851f6ba",
+    "a": "S-UNHELPFUL",
+    "b": "UNCLEAR"
+   },
+   {
+    "item_id": "99acac18b6",
+    "a": "S-UNHELPFUL",
+    "b": "S-USEFUL"
+   },
+   {
+    "item_id": "aa12567ab6",
+    "a": "S-UNHELPFUL",
+    "b": "UNCLEAR"
+   },
+   {
+    "item_id": "b232d88590",
+    "a": "S-UNHELPFUL",
+    "b": "S-PARTIAL"
+   },
+   {
+    "item_id": "b92bf08866",
+    "a": "S-PARTIAL",
+    "b": "S-USEFUL"
+   },
+   {
+    "item_id": "c79567fb58",
+    "a": "S-USEFUL",
+    "b": "UNCLEAR"
+   },
+   {
+    "item_id": "c89908de36",
+    "a": "S-UNHELPFUL",
+    "b": "S-PARTIAL"
+   },
+   {
+    "item_id": "cc3beced90",
+    "a": "S-UNHELPFUL",
+    "b": "UNCLEAR"
+   },
+   {
+    "item_id": "f1287674c0",
+    "a": "S-UNHELPFUL",
+    "b": "UNCLEAR"
+   },
+   {
+    "item_id": "f20c6f570e",
+    "a": "S-UNHELPFUL",
+    "b": "UNCLEAR"
+   }
+  ],
+  "missing_codes": 0
+ },
+ "second_annotator": {
+  "missing_codes": 0,
+  "code_counts": {
+   "S-PARTIAL": 18,
+   "S-USEFUL": 5,
+   "F-WRONG": 3,
+   "F-CORRECT": 11,
+   "S-UNHELPFUL": 11,
+   "F-PARTIAL": 2
+  },
+  "vs_first": {
+   "n": 50,
+   "agreement": {
+    "k": 29,
+    "n": 50,
+    "share": 0.58,
+    "wilson95": [
+     0.4423319668777783,
+     0.7062520276543307
+    ]
+   },
+   "kappa": 0.4731560461615654,
+   "kappa_ci95": [
+    0.309462915601023,
+    0.6195113670221241
+   ],
+   "search_useful_or_partial": {
+    "n": 34,
+    "agreement": {
+     "k": 18,
+     "n": 34,
+     "share": 0.5294117647058824,
+     "wilson95": [
+      0.3673644042005483,
+      0.6854874836688863
+     ]
+    },
+    "kappa": 0.19287833827893178,
+    "kappa_ci95": [
+     -0.017964071856287414,
+     0.41379310344827597
+    ]
+   },
+   "differ": [
+    {
+     "item_id": "0c7f31c2cd",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "20a5c38621",
+     "a": "S-UNHELPFUL",
+     "b": "S-USEFUL"
+    },
+    {
+     "item_id": "35b69c1690",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "3c43df456a",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "4dd67c94c6",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "52a93ff98f",
+     "a": "S-USEFUL",
+     "b": "S-UNHELPFUL"
+    },
+    {
+     "item_id": "860851f6ba",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "99acac18b6",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "a0ccc9324b",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "aa12567ab6",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "b92bf08866",
+     "a": "S-PARTIAL",
+     "b": "S-USEFUL"
+    },
+    {
+     "item_id": "c4abeea768",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "c79567fb58",
+     "a": "S-USEFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "c89908de36",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "cc3beced90",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "d39d65f0ab",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "d527822235",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "f1287674c0",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "f140859665",
+     "a": "S-USEFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "f3f7fb6112",
+     "a": "S-PARTIAL",
+     "b": "S-USEFUL"
+    },
+    {
+     "item_id": "f764f37c83",
+     "a": "F-WRONG",
+     "b": "F-PARTIAL"
+    }
+   ]
+  },
+  "vs_repeat": {
+   "n": 50,
+   "agreement": {
+    "k": 29,
+    "n": 50,
+    "share": 0.58,
+    "wilson95": [
+     0.4423319668777783,
+     0.7062520276543307
+    ]
+   },
+   "kappa": 0.4905385735080058,
+   "kappa_ci95": [
+    0.326664981744003,
+    0.6350409341361584
+   ],
+   "search_useful_or_partial": {
+    "n": 25,
+    "agreement": {
+     "k": 18,
+     "n": 25,
+     "share": 0.72,
+     "wilson95": [
+      0.5242302810344169,
+      0.8571632616261843
+     ]
+    },
+    "kappa": 0.41471571906354515,
+    "kappa_ci95": [
+     0.01960784313725501,
+     0.7540983606557377
+    ]
+   },
+   "differ": [
+    {
+     "item_id": "0c7f31c2cd",
+     "a": "UNCLEAR",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "18023cec99",
+     "a": "UNCLEAR",
+     "b": "S-UNHELPFUL"
+    },
+    {
+     "item_id": "1dba5dd498",
+     "a": "S-PARTIAL",
+     "b": "S-UNHELPFUL"
+    },
+    {
+     "item_id": "3c43df456a",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "7c6e11011b",
+     "a": "F-CORRECT",
+     "b": "F-PARTIAL"
+    },
+    {
+     "item_id": "82a8f4c560",
+     "a": "UNCLEAR",
+     "b": "S-UNHELPFUL"
+    },
+    {
+     "item_id": "860851f6ba",
+     "a": "UNCLEAR",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "99acac18b6",
+     "a": "S-USEFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "a0ccc9324b",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "aa12567ab6",
+     "a": "UNCLEAR",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "b232d88590",
+     "a": "S-PARTIAL",
+     "b": "S-UNHELPFUL"
+    },
+    {
+     "item_id": "c4abeea768",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "c79567fb58",
+     "a": "UNCLEAR",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "cc3beced90",
+     "a": "UNCLEAR",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "d39d65f0ab",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "d527822235",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "f1287674c0",
+     "a": "UNCLEAR",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "f140859665",
+     "a": "S-USEFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "f20c6f570e",
+     "a": "UNCLEAR",
+     "b": "S-UNHELPFUL"
+    },
+    {
+     "item_id": "f3f7fb6112",
+     "a": "S-PARTIAL",
+     "b": "S-USEFUL"
+    },
+    {
+     "item_id": "f764f37c83",
+     "a": "F-WRONG",
+     "b": "F-PARTIAL"
+    }
+   ]
+  }
+ },
+ "llm_annotator": {
+  "missing_codes": 0,
+  "code_counts": {
+   "S-UNHELPFUL": 1404,
+   "S-PARTIAL": 744,
+   "S-USEFUL": 364,
+   "F-CORRECT": 49,
+   "F-GOLD-ISSUE": 3,
+   "F-WRONG": 18,
+   "UNCLEAR": 1,
+   "F-PARTIAL": 2
+  },
+  "vs_first": {
+   "n": 243,
+   "agreement": {
+    "k": 159,
+    "n": 243,
+    "share": 0.654320987654321,
+    "wilson95": [
+     0.5925400852759065,
+     0.7112984897454838
+    ]
+   },
+   "kappa": 0.5476464852406702,
+   "kappa_ci95": [
+    0.47579059517812666,
+    0.6196585610075525
+   ],
+   "search_useful_or_partial": {
+    "n": 168,
+    "agreement": {
+     "k": 109,
+     "n": 168,
+     "share": 0.6488095238095238,
+     "wilson95": [
+      0.5740343095988593,
+      0.7169313238682408
+     ]
+    },
+    "kappa": 0.34130781499202556,
+    "kappa_ci95": [
+     0.2316610184438621,
+     0.45635634629962807
+    ]
+   },
+   "differ": [
+    {
+     "item_id": "05ddb5e6b1",
+     "a": "F-PARTIAL",
+     "b": "F-CORRECT"
+    },
+    {
+     "item_id": "0c7f31c2cd",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "0e25007d1a",
+     "a": "S-UNHELPFUL",
+     "b": "S-USEFUL"
+    },
+    {
+     "item_id": "107beebe06",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "12e30a7e5b",
+     "a": "S-UNHELPFUL",
+     "b": "S-USEFUL"
+    },
+    {
+     "item_id": "1525f5a324",
+     "a": "S-UNHELPFUL",
+     "b": "S-USEFUL"
+    },
+    {
+     "item_id": "18023cec99",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "1c13aa833c",
+     "a": "F-PARTIAL",
+     "b": "F-CORRECT"
+    },
+    {
+     "item_id": "1c844ee22f",
+     "a": "F-WRONG",
+     "b": "F-GOLD-ISSUE"
+    },
+    {
+     "item_id": "20a5c38621",
+     "a": "S-UNHELPFUL",
+     "b": "S-USEFUL"
+    },
+    {
+     "item_id": "246cf11e38",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "2a1d9a9513",
+     "a": "F-WRONG",
+     "b": "F-GOLD-ISSUE"
+    },
+    {
+     "item_id": "2a81aad58e",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "33e016fd25",
+     "a": "UNCLEAR",
+     "b": "S-UNHELPFUL"
+    },
+    {
+     "item_id": "34ebf7dae8",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "35b69c1690",
+     "a": "S-UNHELPFUL",
+     "b": "S-USEFUL"
+    },
+    {
+     "item_id": "36cc951d2c",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "381e070a8c",
+     "a": "S-PARTIAL",
+     "b": "S-USEFUL"
+    },
+    {
+     "item_id": "3a944dec7c",
+     "a": "S-UNHELPFUL",
+     "b": "S-USEFUL"
+    },
+    {
+     "item_id": "3e351d8153",
+     "a": "S-UNHELPFUL",
+     "b": "S-USEFUL"
+    },
+    {
+     "item_id": "455468cb44",
+     "a": "S-PARTIAL",
+     "b": "S-USEFUL"
+    },
+    {
+     "item_id": "463653c244",
+     "a": "S-USEFUL",
+     "b": "S-UNHELPFUL"
+    },
+    {
+     "item_id": "4c76358a4d",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "4dd67c94c6",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "52a93ff98f",
+     "a": "S-USEFUL",
+     "b": "S-UNHELPFUL"
+    },
+    {
+     "item_id": "5372c8372a",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "59137ffff8",
+     "a": "S-PARTIAL",
+     "b": "S-USEFUL"
+    },
+    {
+     "item_id": "5a6916971b",
+     "a": "S-PARTIAL",
+     "b": "S-USEFUL"
+    },
+    {
+     "item_id": "640645f102",
+     "a": "UNCLEAR",
+     "b": "F-CORRECT"
+    },
+    {
+     "item_id": "65fe932cc6",
+     "a": "S-UNHELPFUL",
+     "b": "S-USEFUL"
+    },
+    {
+     "item_id": "70b555387a",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "75ad835e45",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "80731e697e",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "80ac616d16",
+     "a": "S-UNHELPFUL",
+     "b": "S-USEFUL"
+    },
+    {
+     "item_id": "860851f6ba",
+     "a": "S-UNHELPFUL",
+     "b": "S-USEFUL"
+    },
+    {
+     "item_id": "8657870bc6",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "875fb0ebea",
+     "a": "UNCLEAR",
+     "b": "F-CORRECT"
+    },
+    {
+     "item_id": "885177833c",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "8985d9e3fe",
+     "a": "F-WRONG",
+     "b": "F-CORRECT"
+    },
+    {
+     "item_id": "8af0f09839",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "90aacd38ce",
+     "a": "S-PARTIAL",
+     "b": "S-USEFUL"
+    },
+    {
+     "item_id": "91460ed837",
+     "a": "UNCLEAR",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "929aed67e2",
+     "a": "S-UNHELPFUL",
+     "b": "S-USEFUL"
+    },
+    {
+     "item_id": "933bf34a11",
+     "a": "S-UNHELPFUL",
+     "b": "S-USEFUL"
+    },
+    {
+     "item_id": "99acac18b6",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "9ffcee316c",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "a0ccc9324b",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "a0e402efbf",
+     "a": "S-UNHELPFUL",
+     "b": "S-USEFUL"
+    },
+    {
+     "item_id": "a4a8281102",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "a4bb64efa2",
+     "a": "S-UNHELPFUL",
+     "b": "S-USEFUL"
+    },
+    {
+     "item_id": "a898bfd44f",
+     "a": "S-PARTIAL",
+     "b": "S-USEFUL"
+    },
+    {
+     "item_id": "a9dc550ade",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "a9f6f2d276",
+     "a": "UNCLEAR",
+     "b": "S-USEFUL"
+    },
+    {
+     "item_id": "aa12567ab6",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "aa6c7797b3",
+     "a": "S-USEFUL",
+     "b": "S-UNHELPFUL"
+    },
+    {
+     "item_id": "ab32cae6fe",
+     "a": "S-UNHELPFUL",
+     "b": "S-USEFUL"
+    },
+    {
+     "item_id": "ac2fae17a6",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "accd675165",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "ad747b1207",
+     "a": "F-WRONG",
+     "b": "F-GOLD-ISSUE"
+    },
+    {
+     "item_id": "adfabbf32c",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "b1c10d77a5",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "b6ce36f7c1",
+     "a": "S-PARTIAL",
+     "b": "S-USEFUL"
+    },
+    {
+     "item_id": "b775f5dba9",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "b92bf08866",
+     "a": "S-PARTIAL",
+     "b": "S-USEFUL"
+    },
+    {
+     "item_id": "ba8cdbe3f3",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "bab0b87780",
+     "a": "F-WRONG",
+     "b": "F-PARTIAL"
+    },
+    {
+     "item_id": "c1421cdf55",
+     "a": "S-UNHELPFUL",
+     "b": "S-USEFUL"
+    },
+    {
+     "item_id": "c1425fc8c8",
+     "a": "S-PARTIAL",
+     "b": "S-USEFUL"
+    },
+    {
+     "item_id": "c57bcca5fd",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "c7b7a98a0b",
+     "a": "S-PARTIAL",
+     "b": "S-USEFUL"
+    },
+    {
+     "item_id": "c915e027ce",
+     "a": "S-UNHELPFUL",
+     "b": "S-USEFUL"
+    },
+    {
+     "item_id": "ccec3094f2",
+     "a": "S-PARTIAL",
+     "b": "S-USEFUL"
+    },
+    {
+     "item_id": "cd078aa2f3",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "cecc84a9c0",
+     "a": "S-UNHELPFUL",
+     "b": "S-USEFUL"
+    },
+    {
+     "item_id": "d39d65f0ab",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "d742effe50",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "e8c027167e",
+     "a": "S-UNHELPFUL",
+     "b": "S-USEFUL"
+    },
+    {
+     "item_id": "ebd9fc18a7",
+     "a": "S-PARTIAL",
+     "b": "S-USEFUL"
+    },
+    {
+     "item_id": "ec284855b2",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "f1287674c0",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "f3f7fb6112",
+     "a": "S-PARTIAL",
+     "b": "S-USEFUL"
+    },
+    {
+     "item_id": "f67c803244",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "f7b3868ff6",
+     "a": "S-USEFUL",
+     "b": "S-UNHELPFUL"
+    },
+    {
+     "item_id": "f8024e6085",
+     "a": "S-UNHELPFUL",
+     "b": "S-USEFUL"
+    }
+   ]
+  },
+  "distractor_check": {
+   "hotpot": {
+    "codes": {
+     "S-PARTIAL": 10,
+     "S-UNHELPFUL": 14,
+     "S-USEFUL": 6
+    },
+    "n_decisive": 30,
+    "S-USEFUL": {
+     "k": 6,
+     "n": 30,
+     "share": 0.2,
+     "wilson95": [
+      0.09504978102401235,
+      0.37306047381027446
+     ]
+    },
+    "S-PARTIAL": {
+     "k": 10,
+     "n": 30,
+     "share": 0.3333333333333333,
+     "wilson95": [
+      0.19230295526846194,
+      0.5122027418616973
+     ]
+    },
+    "useful_or_partial": {
+     "k": 16,
+     "n": 30,
+     "share": 0.5333333333333333,
+     "wilson95": [
+      0.3614201328152505,
+      0.6976787277587178
+     ]
+    },
+    "with_unclear_as_useful": {
+     "k": 16,
+     "n": 30,
+     "share": 0.5333333333333333,
+     "wilson95": [
+      0.3614201328152505,
+      0.6976787277587178
+     ]
+    },
+    "limits_P3_reading": true
+   },
+   "musique": {
+    "codes": {
+     "S-UNHELPFUL": 18,
+     "S-PARTIAL": 9,
+     "S-USEFUL": 3
+    },
+    "n_decisive": 30,
+    "S-USEFUL": {
+     "k": 3,
+     "n": 30,
+     "share": 0.1,
+     "wilson95": [
+      0.03459925995971615,
+      0.25621441315266624
+     ]
+    },
+    "S-PARTIAL": {
+     "k": 9,
+     "n": 30,
+     "share": 0.3,
+     "wilson95": [
+      0.16664562643958933,
+      0.4787612101166018
+     ]
+    },
+    "useful_or_partial": {
+     "k": 12,
+     "n": 30,
+     "share": 0.4,
+     "wilson95": [
+      0.24590394326083403,
+      0.5767994750172616
+     ]
+    },
+    "with_unclear_as_useful": {
+     "k": 12,
+     "n": 30,
+     "share": 0.4,
+     "wilson95": [
+      0.24590394326083403,
+      0.5767994750172616
+     ]
+    },
+    "limits_P3_reading": true
+   },
+   "2wiki": {
+    "codes": {
+     "S-UNHELPFUL": 20,
+     "S-PARTIAL": 9,
+     "S-USEFUL": 1
+    },
+    "n_decisive": 30,
+    "S-USEFUL": {
+     "k": 1,
+     "n": 30,
+     "share": 0.03333333333333333,
+     "wilson95": [
+      0.0059084379948573795,
+      0.16670751396958874
+     ]
+    },
+    "S-PARTIAL": {
+     "k": 9,
+     "n": 30,
+     "share": 0.3,
+     "wilson95": [
+      0.16664562643958933,
+      0.4787612101166018
+     ]
+    },
+    "useful_or_partial": {
+     "k": 10,
+     "n": 30,
+     "share": 0.3333333333333333,
+     "wilson95": [
+      0.19230295526846194,
+      0.5122027418616973
+     ]
+    },
+    "with_unclear_as_useful": {
+     "k": 10,
+     "n": 30,
+     "share": 0.3333333333333333,
+     "wilson95": [
+      0.19230295526846194,
+      0.5122027418616973
+     ]
+    },
+    "limits_P3_reading": true
+   }
+  },
+  "vs_repeat": {
+   "n": 50,
+   "agreement": {
+    "k": 32,
+    "n": 50,
+    "share": 0.64,
+    "wilson95": [
+     0.5014076201030195,
+     0.7586143703281711
+    ]
+   },
+   "kappa": 0.5616171456405261,
+   "kappa_ci95": [
+    0.3990384615384615,
+    0.702543226709535
+   ],
+   "search_useful_or_partial": {
+    "n": 25,
+    "agreement": {
+     "k": 20,
+     "n": 25,
+     "share": 0.8,
+     "wilson95": [
+      0.6086866446346177,
+      0.9113954589934752
+     ]
+    },
+    "kappa": 0.5980707395498394,
+    "kappa_ci95": [
+     0.26470588235294135,
+     0.8407643312101912
+    ]
+   },
+   "differ": [
+    {
+     "item_id": "0c7f31c2cd",
+     "a": "UNCLEAR",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "18023cec99",
+     "a": "UNCLEAR",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "1dba5dd498",
+     "a": "S-PARTIAL",
+     "b": "S-UNHELPFUL"
+    },
+    {
+     "item_id": "35b69c1690",
+     "a": "S-PARTIAL",
+     "b": "S-USEFUL"
+    },
+    {
+     "item_id": "7c6e11011b",
+     "a": "F-CORRECT",
+     "b": "F-PARTIAL"
+    },
+    {
+     "item_id": "82a8f4c560",
+     "a": "UNCLEAR",
+     "b": "S-UNHELPFUL"
+    },
+    {
+     "item_id": "860851f6ba",
+     "a": "UNCLEAR",
+     "b": "S-USEFUL"
+    },
+    {
+     "item_id": "99acac18b6",
+     "a": "S-USEFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "a0ccc9324b",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "aa12567ab6",
+     "a": "UNCLEAR",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "b232d88590",
+     "a": "S-PARTIAL",
+     "b": "S-UNHELPFUL"
+    },
+    {
+     "item_id": "c79567fb58",
+     "a": "UNCLEAR",
+     "b": "S-USEFUL"
+    },
+    {
+     "item_id": "c89908de36",
+     "a": "S-PARTIAL",
+     "b": "S-UNHELPFUL"
+    },
+    {
+     "item_id": "cc3beced90",
+     "a": "UNCLEAR",
+     "b": "S-UNHELPFUL"
+    },
+    {
+     "item_id": "d39d65f0ab",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "f1287674c0",
+     "a": "UNCLEAR",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "f20c6f570e",
+     "a": "UNCLEAR",
+     "b": "S-UNHELPFUL"
+    },
+    {
+     "item_id": "f3f7fb6112",
+     "a": "S-PARTIAL",
+     "b": "S-USEFUL"
+    }
+   ]
+  },
+  "vs_second": {
+   "n": 50,
+   "agreement": {
+    "k": 39,
+    "n": 50,
+    "share": 0.78,
+    "wilson95": [
+     0.6475818431054045,
+     0.8724621377569771
+    ]
+   },
+   "kappa": 0.7215189873417722,
+   "kappa_ci95": [
+    0.5749946848424212,
+    0.8501573202470512
+   ],
+   "search_useful_or_partial": {
+    "n": 34,
+    "agreement": {
+     "k": 28,
+     "n": 34,
+     "share": 0.8235294117647058,
+     "wilson95": [
+      0.6648593225994784,
+      0.9165114439643031
+     ]
+    },
+    "kappa": 0.631768953068592,
+    "kappa_ci95": [
+     0.3510984696300084,
+     0.8811188811188811
+    ]
+   },
+   "differ": [
+    {
+     "item_id": "18023cec99",
+     "a": "S-UNHELPFUL",
+     "b": "S-PARTIAL"
+    },
+    {
+     "item_id": "35b69c1690",
+     "a": "S-PARTIAL",
+     "b": "S-USEFUL"
+    },
+    {
+     "item_id": "3c43df456a",
+     "a": "S-PARTIAL",
+     "b": "S-UNHELPFUL"
+    },
+    {
+     "item_id": "860851f6ba",
+     "a": "S-PARTIAL",
+     "b": "S-USEFUL"
+    },
+    {
+     "item_id": "c4abeea768",
+     "a": "S-PARTIAL",
+     "b": "S-UNHELPFUL"
+    },
+    {
+     "item_id": "c79567fb58",
+     "a": "S-PARTIAL",
+     "b": "S-USEFUL"
+    },
+    {
+     "item_id": "c89908de36",
+     "a": "S-PARTIAL",
+     "b": "S-UNHELPFUL"
+    },
+    {
+     "item_id": "cc3beced90",
+     "a": "S-PARTIAL",
+     "b": "S-UNHELPFUL"
+    },
+    {
+     "item_id": "d527822235",
+     "a": "S-PARTIAL",
+     "b": "S-UNHELPFUL"
+    },
+    {
+     "item_id": "f140859665",
+     "a": "S-PARTIAL",
+     "b": "S-USEFUL"
+    },
+    {
+     "item_id": "f764f37c83",
+     "a": "F-PARTIAL",
+     "b": "F-WRONG"
+    }
+   ]
+  },
+  "train_distractors": {
+   "2wiki": {
+    "codes": {
+     "S-UNHELPFUL": 285,
+     "S-PARTIAL": 178,
+     "S-USEFUL": 14
+    },
+    "n_decisive": 477,
+    "useful_or_partial": {
+     "k": 192,
+     "n": 477,
+     "share": 0.4025157232704403,
+     "wilson95": [
+      0.3594537779528486,
+      0.44713533580103626
+     ]
+    },
+    "S-USEFUL": {
+     "k": 14,
+     "n": 477,
+     "share": 0.029350104821802937,
+     "wilson95": [
+      0.017562154017102996,
+      0.04865840593444862
+     ]
+    }
+   },
+   "hotpot": {
+    "codes": {
+     "S-PARTIAL": 165,
+     "S-UNHELPFUL": 285,
+     "S-USEFUL": 131
+    },
+    "n_decisive": 581,
+    "useful_or_partial": {
+     "k": 296,
+     "n": 581,
+     "share": 0.5094664371772806,
+     "wilson95": [
+      0.4688879716909148,
+      0.5499205398787136
+     ]
+    },
+    "S-USEFUL": {
+     "k": 131,
+     "n": 581,
+     "share": 0.22547332185886404,
+     "wilson95": [
+      0.19335958484766885,
+      0.26119357963310674
+     ]
+    }
+   },
+   "llama3.1-8b:2wiki": {
+    "codes": {
+     "S-UNHELPFUL": 137,
+     "S-PARTIAL": 60,
+     "S-USEFUL": 6
+    },
+    "n_decisive": 203,
+    "useful_or_partial": {
+     "k": 66,
+     "n": 203,
+     "share": 0.3251231527093596,
+     "wilson95": [
+      0.26445138268311685,
+      0.39229078136898876
+     ]
+    },
+    "S-USEFUL": {
+     "k": 6,
+     "n": 203,
+     "share": 0.029556650246305417,
+     "wilson95": [
+      0.0136148410989714,
+      0.06297323402711541
+     ]
+    }
+   },
+   "llama3.1-8b:hotpot": {
+    "codes": {
+     "S-PARTIAL": 63,
+     "S-UNHELPFUL": 92,
+     "S-USEFUL": 50
+    },
+    "n_decisive": 205,
+    "useful_or_partial": {
+     "k": 113,
+     "n": 205,
+     "share": 0.551219512195122,
+     "wilson95": [
+      0.48281378848338097,
+      0.6177408902779387
+     ]
+    },
+    "S-USEFUL": {
+     "k": 50,
+     "n": 205,
+     "share": 0.24390243902439024,
+     "wilson95": [
+      0.19017998996695418,
+      0.3070466162264479
+     ]
+    }
+   },
+   "llama3.1-8b:musique": {
+    "codes": {
+     "S-UNHELPFUL": 298,
+     "S-PARTIAL": 145,
+     "S-USEFUL": 62
+    },
+    "n_decisive": 505,
+    "useful_or_partial": {
+     "k": 207,
+     "n": 505,
+     "share": 0.4099009900990099,
+     "wilson95": [
+      0.3678424711474893,
+      0.4533199495350963
+     ]
+    },
+    "S-USEFUL": {
+     "k": 62,
+     "n": 505,
+     "share": 0.12277227722772277,
+     "wilson95": [
+      0.09696351342273253,
+      0.15427695119336804
+     ]
+    }
+   },
+   "musique": {
+    "codes": {
+     "S-UNHELPFUL": 813,
+     "S-PARTIAL": 391,
+     "S-USEFUL": 169,
+     "UNCLEAR": 1
+    },
+    "n_decisive": 1373,
+    "useful_or_partial": {
+     "k": 560,
+     "n": 1373,
+     "share": 0.40786598689002185,
+     "wilson95": [
+      0.382163088625456,
+      0.4340830213119543
+     ]
+    },
+    "S-USEFUL": {
+     "k": 169,
+     "n": 1373,
+     "share": 0.12308812818645302,
+     "wilson95": [
+      0.10675391325887058,
+      0.14152562739417182
+     ]
+    }
+   },
+   "qwen2.5-7b:2wiki": {
+    "codes": {
+     "S-UNHELPFUL": 80,
+     "S-PARTIAL": 61,
+     "S-USEFUL": 3
+    },
+    "n_decisive": 144,
+    "useful_or_partial": {
+     "k": 64,
+     "n": 144,
+     "share": 0.4444444444444444,
+     "wilson95": [
+      0.36577544524654837,
+      0.5260006177830725
+     ]
+    },
+    "S-USEFUL": {
+     "k": 3,
+     "n": 144,
+     "share": 0.020833333333333332,
+     "wilson95": [
+      0.007109990612497532,
+      0.059458553017982654
+     ]
+    }
+   },
+   "qwen2.5-7b:hotpot": {
+    "codes": {
+     "S-PARTIAL": 53,
+     "S-UNHELPFUL": 105,
+     "S-USEFUL": 37
+    },
+    "n_decisive": 195,
+    "useful_or_partial": {
+     "k": 90,
+     "n": 195,
+     "share": 0.46153846153846156,
+     "wilson95": [
+      0.392985447897035,
+      0.5315776214003355
+     ]
+    },
+    "S-USEFUL": {
+     "k": 37,
+     "n": 195,
+     "share": 0.18974358974358974,
+     "wilson95": [
+      0.1409089829934304,
+      0.25056644267202394
+     ]
+    }
+   },
+   "qwen2.5-7b:musique": {
+    "codes": {
+     "S-UNHELPFUL": 284,
+     "S-PARTIAL": 123,
+     "S-USEFUL": 55
+    },
+    "n_decisive": 462,
+    "useful_or_partial": {
+     "k": 178,
+     "n": 462,
+     "share": 0.3852813852813853,
+     "wilson95": [
+      0.3420232134828785,
+      0.4304316295367229
+     ]
+    },
+    "S-USEFUL": {
+     "k": 55,
+     "n": 462,
+     "share": 0.11904761904761904,
+     "wilson95": [
+      0.09261330860643424,
+      0.1517650380246953
+     ]
+    }
+   },
+   "qwen3-8b:2wiki": {
+    "codes": {
+     "S-UNHELPFUL": 68,
+     "S-PARTIAL": 57,
+     "S-USEFUL": 5
+    },
+    "n_decisive": 130,
+    "useful_or_partial": {
+     "k": 62,
+     "n": 130,
+     "share": 0.47692307692307695,
+     "wilson95": [
+      0.3929639354034779,
+      0.5622069531692827
+     ]
+    },
+    "S-USEFUL": {
+     "k": 5,
+     "n": 130,
+     "share": 0.038461538461538464,
+     "wilson95": [
+      0.016538182454457935,
+      0.08687958900075479
+     ]
+    }
+   },
+   "qwen3-8b:hotpot": {
+    "codes": {
+     "S-USEFUL": 44,
+     "S-UNHELPFUL": 88,
+     "S-PARTIAL": 49
+    },
+    "n_decisive": 181,
+    "useful_or_partial": {
+     "k": 93,
+     "n": 181,
+     "share": 0.5138121546961326,
+     "wilson95": [
+      0.4414701318708354,
+      0.585580055965669
+     ]
+    },
+    "S-USEFUL": {
+     "k": 44,
+     "n": 181,
+     "share": 0.2430939226519337,
+     "wilson95": [
+      0.1863639202487802,
+      0.31050258599223907
+     ]
+    }
+   },
+   "qwen3-8b:musique": {
+    "codes": {
+     "S-PARTIAL": 123,
+     "S-UNHELPFUL": 231,
+     "S-USEFUL": 52,
+     "UNCLEAR": 1
+    },
+    "n_decisive": 406,
+    "useful_or_partial": {
+     "k": 175,
+     "n": 406,
+     "share": 0.43103448275862066,
+     "wilson95": [
+      0.3837311552902699,
+      0.47963068987137303
+     ]
+    },
+    "S-USEFUL": {
+     "k": 52,
+     "n": 406,
+     "share": 0.12807881773399016,
+     "wilson95": [
+      0.0990238968527652,
+      0.16410605384038074
+     ]
+    }
+   }
+  }
+ }
+}

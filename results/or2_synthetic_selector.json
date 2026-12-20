@@ -1,0 +1,353 @@
+{
+  "synthetic": true,
+  "questions_per_dataset": 400,
+  "seed": 12,
+  "bootstrap_seed": 0,
+  "bootstrap_reps": 2000,
+  "outer": 5,
+  "inner": 3,
+  "base_C": 1,
+  "stage_grid": [
+    0.1,
+    1.0,
+    10.0
+  ],
+  "cases": {
+    "noise": {
+      "prefixes": 1809,
+      "eligible_mass": 0.9995833333333324,
+      "chosen_C": [
+        {
+          "pair_TL": 0.1,
+          "pair_TLH": 10.0,
+          "monitor_TL": 1.0,
+          "monitor_TLH": 0.1
+        },
+        {
+          "pair_TL": 0.1,
+          "pair_TLH": 1.0,
+          "monitor_TL": 10.0,
+          "monitor_TLH": 0.1
+        },
+        {
+          "pair_TL": 10.0,
+          "pair_TLH": 1.0,
+          "monitor_TL": 10.0,
+          "monitor_TLH": 10.0
+        },
+        {
+          "pair_TL": 0.1,
+          "pair_TLH": 10.0,
+          "monitor_TL": 10.0,
+          "monitor_TLH": 10.0
+        },
+        {
+          "pair_TL": 0.1,
+          "pair_TLH": 10.0,
+          "monitor_TL": 0.1,
+          "monitor_TLH": 0.1
+        }
+      ],
+      "pair": {
+        "q1": -0.000375,
+        "delta": 0.008124999999999988,
+        "q_a": 0.402388888888889,
+        "q1_interval": {
+          "invalid": 0,
+          "ci": [
+            -0.0012638888888888888,
+            0.0005416666666666665
+          ]
+        },
+        "conditional_gain": -0.0009319342813751205,
+        "conditional_interval": {
+          "invalid": 0,
+          "ci": [
+            -0.0031469315797281222,
+            0.0013207197286607066
+          ]
+        },
+        "opportunity": 0.2011944444444445,
+        "sigma_delta": 0.0007178016421901418
+      },
+      "monitor": {
+        "q1": -0.00018055555555555595,
+        "delta": 0.022833333333333344,
+        "q_a": 0.402388888888889,
+        "q1_interval": {
+          "invalid": 0,
+          "ci": [
+            -0.0017920138888888894,
+            0.0012364583333333314
+          ]
+        },
+        "conditional_gain": -0.0004487090984398738,
+        "conditional_interval": {
+          "invalid": 0,
+          "ci": [
+            -0.004522211459659902,
+            0.0030800416475811484
+          ]
+        },
+        "opportunity": 0.2011944444444445,
+        "sigma_delta": 0.0016150574274084372,
+        "reference_auroc": [
+          0.6070698546647912,
+          0.6049007657446474
+        ]
+      }
+    },
+    "difficulty": {
+      "prefixes": 1809,
+      "eligible_mass": 0.9995833333333324,
+      "chosen_C": [
+        {
+          "pair_TL": 0.1,
+          "pair_TLH": 0.1,
+          "monitor_TL": 1.0,
+          "monitor_TLH": 0.1
+        },
+        {
+          "pair_TL": 0.1,
+          "pair_TLH": 0.1,
+          "monitor_TL": 10.0,
+          "monitor_TLH": 10.0
+        },
+        {
+          "pair_TL": 10.0,
+          "pair_TLH": 10.0,
+          "monitor_TL": 10.0,
+          "monitor_TLH": 10.0
+        },
+        {
+          "pair_TL": 0.1,
+          "pair_TLH": 0.1,
+          "monitor_TL": 10.0,
+          "monitor_TLH": 10.0
+        },
+        {
+          "pair_TL": 0.1,
+          "pair_TLH": 0.1,
+          "monitor_TL": 0.1,
+          "monitor_TLH": 0.1
+        }
+      ],
+      "pair": {
+        "q1": 0.0,
+        "delta": 0.0,
+        "q_a": 0.402388888888889,
+        "q1_interval": {
+          "invalid": 0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "conditional_gain": 0.0,
+        "conditional_interval": {
+          "invalid": 0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "opportunity": 0.2011944444444445,
+        "sigma_delta": 0.0
+      },
+      "monitor": {
+        "q1": -0.0011249999999999997,
+        "delta": 0.02679166666666673,
+        "q_a": 0.402388888888889,
+        "q1_interval": {
+          "invalid": 0,
+          "ci": [
+            -0.002708680555555557,
+            0.0005420138888888872
+          ]
+        },
+        "conditional_gain": -0.0027958028441253608,
+        "conditional_interval": {
+          "invalid": 0,
+          "ci": [
+            -0.006711675729805602,
+            0.0013623220000435884
+          ]
+        },
+        "opportunity": 0.2011944444444445,
+        "sigma_delta": 0.00148805687781245,
+        "reference_auroc": [
+          0.6070698546647912,
+          0.7701321387022277
+        ]
+      }
+    },
+    "quality": {
+      "prefixes": 1809,
+      "eligible_mass": 0.9995833333333324,
+      "chosen_C": [
+        {
+          "pair_TL": 0.1,
+          "pair_TLH": 10.0,
+          "monitor_TL": 1.0,
+          "monitor_TLH": 1.0
+        },
+        {
+          "pair_TL": 0.1,
+          "pair_TLH": 1.0,
+          "monitor_TL": 10.0,
+          "monitor_TLH": 10.0
+        },
+        {
+          "pair_TL": 10.0,
+          "pair_TLH": 10.0,
+          "monitor_TL": 10.0,
+          "monitor_TLH": 1.0
+        },
+        {
+          "pair_TL": 0.1,
+          "pair_TLH": 0.1,
+          "monitor_TL": 10.0,
+          "monitor_TLH": 10.0
+        },
+        {
+          "pair_TL": 0.1,
+          "pair_TLH": 0.1,
+          "monitor_TL": 0.1,
+          "monitor_TLH": 10.0
+        }
+      ],
+      "pair": {
+        "q1": 0.07983333333333349,
+        "delta": 0.3127499999999998,
+        "q_a": 0.402388888888889,
+        "q1_interval": {
+          "invalid": 0,
+          "ci": [
+            0.07223437499999999,
+            0.08763888888888886
+          ]
+        },
+        "conditional_gain": 0.19839845367941494,
+        "conditional_interval": {
+          "invalid": 0,
+          "ci": [
+            0.18045788940826718,
+            0.2164182419730545
+          ]
+        },
+        "opportunity": 0.2011944444444445,
+        "sigma_delta": 0.010869899115912867
+      },
+      "monitor": {
+        "q1": 0.07872222222222236,
+        "delta": 0.2965555555555553,
+        "q_a": 0.402388888888889,
+        "q1_interval": {
+          "invalid": 0,
+          "ci": [
+            0.07141562499999998,
+            0.08630659722222223
+          ]
+        },
+        "conditional_gain": 0.1956371669197849,
+        "conditional_interval": {
+          "invalid": 0,
+          "ci": [
+            0.17783918086634018,
+            0.21371709312029571
+          ]
+        },
+        "opportunity": 0.2011944444444445,
+        "sigma_delta": 0.010356045827688539,
+        "reference_auroc": [
+          0.6070698546647912,
+          0.7551596603635983
+        ]
+      }
+    },
+    "duplicates": {
+      "prefixes": 1809,
+      "eligible_mass": 0.9208333333333324,
+      "chosen_C": [
+        {
+          "pair_TL": 0.1,
+          "pair_TLH": 0.1,
+          "monitor_TL": 1.0,
+          "monitor_TLH": 1.0
+        },
+        {
+          "pair_TL": 0.1,
+          "pair_TLH": 0.1,
+          "monitor_TL": 10.0,
+          "monitor_TLH": 10.0
+        },
+        {
+          "pair_TL": 0.1,
+          "pair_TLH": 10.0,
+          "monitor_TL": 10.0,
+          "monitor_TLH": 1.0
+        },
+        {
+          "pair_TL": 0.1,
+          "pair_TLH": 0.1,
+          "monitor_TL": 10.0,
+          "monitor_TLH": 10.0
+        },
+        {
+          "pair_TL": 1.0,
+          "pair_TLH": 0.1,
+          "monitor_TL": 0.1,
+          "monitor_TLH": 10.0
+        }
+      ],
+      "pair": {
+        "q1": 0.02499999999999999,
+        "delta": 0.10402777777777747,
+        "q_a": 0.11666666666666611,
+        "q1_interval": {
+          "invalid": 0,
+          "ci": [
+            0.019444444444444445,
+            0.03097222222222222
+          ]
+        },
+        "conditional_gain": 0.21428571428571522,
+        "conditional_interval": {
+          "invalid": 0,
+          "ci": [
+            0.16833186505674458,
+            0.2613954669597655
+          ]
+        },
+        "opportunity": 0.05833333333333306,
+        "sigma_delta": 0.005142641272659338
+      },
+      "monitor": {
+        "q1": 0.024305555555555563,
+        "delta": 0.09902777777777755,
+        "q_a": 0.11666666666666611,
+        "q1_interval": {
+          "invalid": 0,
+          "ci": [
+            0.01875,
+            0.02972222222222222
+          ]
+        },
+        "conditional_gain": 0.2083333333333344,
+        "conditional_interval": {
+          "invalid": 0,
+          "ci": [
+            0.16395284428115792,
+            0.2520170133230417
+          ]
+        },
+        "opportunity": 0.05833333333333306,
+        "sigma_delta": 0.004998070615401828,
+        "reference_auroc": [
+          0.6070698546647912,
+          0.7551596603635983
+        ]
+      }
+    }
+  }
+}

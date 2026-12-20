@@ -1,0 +1,36 @@
+{
+  "archive": "or2-pilot-2026-12-13-r3.tar.gz",
+  "sha256": "4a72272d9ec3cd2b0b03ba7f92f4152d944e8f4c12ccac0f4c7f20b89b92c87e",
+  "prior_archive": "or2-pilot-2026-12-13-r3-c77c4d64.tar.gz",
+  "prior_sha256": "c77c4d64b5b89396e6a1d6e25c9bca8644b02f62451fcb3b0fa88b9742ab52d8",
+  "release_delta": [
+    "agentconf/or2/c1.py",
+    "agentconf/or2/frames.py",
+    "scripts/41_or2_confirm.py",
+    "OR2_SERVER.md",
+    "OR2_CONFIRM.md",
+    "tests/test_or2_pilot.py",
+    "tests/test_or2_confirm.py"
+  ],
+  "python": "3.10.10",
+  "libraries": {
+    "torch": "2.6.0+cu124",
+    "accelerate": "1.15.0",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2",
+    "numpy": "1.26.4",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.7.2",
+    "pandas": "2.3.3",
+    "pyarrow": "25.0.1",
+    "threadpoolctl": "3.7.0",
+    "pytest": "9.1.1"
+  },
+  "verified_files": 60,
+  "protocol_sha256_lf": "c4423cd625c9640e169e0fcdd09a1e20cf24ec018f9355b8821e7c96362b3061",
+  "or1_questions_sha256_lf": "f60f545d425a8a8cf7a254e273e67a8448378c9bbfc293624e6268373cfc303b",
+  "repository_tests": 99,
+  "packaged_tests": 49,
+  "bash_launcher": "Git Bash on Windows, no arguments, offline synthetic A1",
+  "formal_server_gpu_preflight": false
+}

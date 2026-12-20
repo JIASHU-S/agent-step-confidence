@@ -1,0 +1,26 @@
+{
+  "synthetic": true,
+  "model": "qwen3-8b",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "torch": "2.6.0+cu124",
+  "transformers": "4.57.6",
+  "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+  "tokens": {
+    "joined_prefix_changes": [
+      "\"Atlas\"",
+      "-20",
+      "(test)",
+      "pine",
+      "/alpha"
+    ],
+    "converted_greedy_boundaries": [
+      "\"Atlas\"",
+      "-20",
+      "(test)",
+      "pine",
+      "/alpha"
+    ],
+    "aligned_cases": 26,
+    "siblings": 6
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "status": "Aggregate capacity only. No question list frozen.",
+  "datasets": {
+    "hotpot": {
+      "before_similarity": 4605,
+      "excluded": {
+        "same_text": 0,
+        "near_duplicate": 0
+      },
+      "available": 4605,
+      "historical_gold_title_sample": 500,
+      "historical_overlap": null
+    },
+    "musique": {
+      "before_similarity": 447,
+      "excluded": {
+        "same_text": 0,
+        "near_duplicate": 2
+      },
+      "available": 445,
+      "historical_gold_title_sample": 500,
+      "historical_overlap": null
+    },
+    "2wiki": {
+      "before_similarity": 1226,
+      "excluded": {
+        "same_text": 0,
+        "near_duplicate": 212
+      },
+      "available": 1014,
+      "historical_gold_title_sample": 500,
+      "historical_overlap": null
+    }
+  },
+  "musique": {
+    "full_dev": 2417,
+    "excluded_components": 280,
+    "available_components": 263,
+    "available_component_sizes": {
+      "1": 184,
+      "2": 25,
+      "3": 27,
+      "4": 15,
+      "5": 6,
+      "6": 4,
+      "8": 2
+    }
+  },
+  "reference_counts": {
+    "hotpot_legacy": 900,
+    "hotpot_heldout_v1": 800,
+    "triviaqa_validation": 9960,
+    "2wiki_old_source": 4200
+  },
+  "cosine": 0.8,
+  "historical_overlap_status": "No ID lists located for the three 500-question OR1 gold-title checks.",
+  "similarity_recheck": "passed",
+  "questions_v1_sha256_lf": "f60f545d425a8a8cf7a254e273e67a8448378c9bbfc293624e6268373cfc303b"
+}

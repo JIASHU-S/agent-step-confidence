@@ -1,0 +1,93 @@
+{
+  "archive_sha256": "4a72272d9ec3cd2b0b03ba7f92f4152d944e8f4c12ccac0f4c7f20b89b92c87e",
+  "collection_hash": "c3e3d6566d628034ce0c8bc84f7733f01b281f858a7d45bb68628b987c07166f",
+  "pilot_hash": "13119ef87b93ea3c30c0c967cc22f309365fd3f8cd21ea89964d27f07d0195ae",
+  "analysis_hash": "88a8a6421b8f1dcd2a9efc496ecd1bb761007f47c8da4fd56ee979a7aa59c4d3",
+  "files_verified": 60,
+  "isolated_tests": 49,
+  "launcher": "Python entry point",
+  "synthetic_dry_runs": {
+    "A1": {
+      "questions": 36,
+      "prefixes": 66,
+      "converted": {
+        "2wiki": 0,
+        "hotpot": 0,
+        "musique": 0
+      },
+      "scopes": [
+        "all",
+        "first"
+      ]
+    },
+    "A2": {
+      "questions": 36,
+      "prefixes": 66,
+      "converted": {
+        "2wiki": 0,
+        "hotpot": 0,
+        "musique": 0
+      },
+      "scopes": [
+        "all",
+        "first"
+      ]
+    }
+  },
+  "tokenizers": {
+    "qwen2.5-7b": {
+      "joined_prefix_changes": [
+        "\"Atlas\"",
+        "-20",
+        "(test)",
+        "pine",
+        "/alpha"
+      ],
+      "converted_greedy_boundaries": [
+        "\"Atlas\"",
+        "-20",
+        "(test)",
+        "pine",
+        "/alpha"
+      ],
+      "aligned_cases": 26,
+      "siblings": 6
+    },
+    "llama3.1-8b": {
+      "joined_prefix_changes": [
+        "\"Atlas\"",
+        "-20",
+        "(test)",
+        "pine",
+        "/alpha"
+      ],
+      "converted_greedy_boundaries": [
+        "\"Atlas\"",
+        "-20",
+        "(test)",
+        "pine",
+        "/alpha"
+      ],
+      "aligned_cases": 26,
+      "siblings": 6
+    },
+    "qwen3-8b": {
+      "joined_prefix_changes": [
+        "\"Atlas\"",
+        "-20",
+        "(test)",
+        "pine",
+        "/alpha"
+      ],
+      "converted_greedy_boundaries": [
+        "\"Atlas\"",
+        "-20",
+        "(test)",
+        "pine",
+        "/alpha"
+      ],
+      "aligned_cases": 26,
+      "siblings": 6
+    }
+  }
+}

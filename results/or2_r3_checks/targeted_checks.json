@@ -1,0 +1,52 @@
+{
+  "synthetic": true,
+  "analysis_hash": "88a8a6421b8f1dcd2a9efc496ecd1bb761007f47c8da4fd56ee979a7aa59c4d3",
+  "tokenizer_cases": {
+    "qwen2.5-7b": {
+      "A1": [
+        5,
+        13
+      ],
+      "A2": [
+        0,
+        13
+      ]
+    },
+    "llama3.1-8b": {
+      "A1": [
+        5,
+        13
+      ],
+      "A2": [
+        0,
+        13
+      ]
+    },
+    "qwen3-8b": {
+      "A1": [
+        5,
+        13
+      ],
+      "A2": [
+        0,
+        13
+      ]
+    }
+  },
+  "c1_simulated": {
+    "replayable_steps_by_question": [
+      0,
+      1,
+      2,
+      7,
+      5,
+      3,
+      6
+    ],
+    "questions_checked_per_dataset": 5,
+    "checks_per_dataset": 18,
+    "latest_step": 7,
+    "simulated_step5_divergence_stopped_evaluation": true,
+    "short_first_five_cover_only_step1": true
+  }
+}

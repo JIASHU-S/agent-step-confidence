@@ -1,0 +1,69 @@
+{
+  "synthetic": true,
+  "model": "llama3.1-8b",
+  "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+  "torch": "2.6.0+cu124",
+  "transformers": "4.57.6",
+  "tokenizer_sha256": "79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4",
+  "tokens": {
+    "joined_prefix_changes": [
+      "\"Atlas\"",
+      "-20",
+      "(test)",
+      "pine",
+      "/alpha"
+    ],
+    "converted_greedy_boundaries": [
+      "\"Atlas\"",
+      "-20",
+      "(test)",
+      "pine",
+      "/alpha"
+    ],
+    "aligned_cases": 26,
+    "siblings": 6
+  },
+  "replay": {
+    "device": "NVIDIA GeForce RTX 4070 Ti",
+    "cpu_offload": true,
+    "dtype": "torch.bfloat16",
+    "layers": [
+      0,
+      5,
+      9,
+      14,
+      18,
+      23,
+      27,
+      32
+    ],
+    "batch_size": 6,
+    "input_tokens": 100,
+    "seconds": 1.214501400012523,
+    "input_tokens_per_second": 82.33831595333598,
+    "peak_allocated_bytes": 7389636608,
+    "differences": {
+      "full_logits": {
+        "hidden_relative_l2": 0.0,
+        "lp_absolute": 3.725290298461914e-09
+      },
+      "single_repeat": {
+        "hidden_relative_l2": 0.0,
+        "lp_absolute": 0.0
+      },
+      "single_vs_batch": {
+        "hidden_relative_l2": 0.015875177457928658,
+        "lp_absolute": 0.021869659423828125
+      },
+      "reorder": {
+        "hidden_relative_l2": 0.0,
+        "lp_absolute": 0.0
+      }
+    },
+    "tolerances": {
+      "hidden_relative_l2": 0.05,
+      "lp_absolute": 0.25
+    },
+    "passed": true
+  }
+}

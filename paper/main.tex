@@ -1,5 +1,5 @@
 \documentclass[10pt,twocolumn]{article}
-\usepackage[a4paper,margin=0.75in,columnsep=0.25in]{geometry}
+\usepackage[a4paper,margin=0.7in,columnsep=0.25in]{geometry}
 \usepackage{iftex}
 \ifTUTeX
   \usepackage{fontspec} % XeTeX/Tectonic: OpenType Latin Modern keeps ligatures searchable
@@ -18,30 +18,30 @@
 \usepackage{titlesec}
 \titlespacing*{\section}{0pt}{6pt}{3pt}
 \titlespacing*{\subsection}{0pt}{4pt}{2pt}
-\setlength{\textfloatsep}{6pt}
+\setlength{\textfloatsep}{8pt}
+\setlength{\floatsep}{8pt}
+\setlength{\dbltextfloatsep}{9pt}
+\setlength{\dblfloatsep}{8pt}
+\usepackage[font=small,skip=4pt]{caption}
 
 \title{\vspace{-1.2em}\textbf{Where Does an Agent Go Wrong? Step-Level Confidence\\from Internal States in Multi-Step LLM Agents}\vspace{-0.4em}}
-\author{Jiashu Shi\\ \small The University of Queensland}
-\date{\vspace{-1.5em}}
+\author{Jiashu Shi\\ \small The University of Queensland\\ \small \texttt{shijiashu0203@gmail.com}}
+\date{\vspace{-0.5em}\small December 2026\vspace{-1em}}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-LLM agents fail in the middle of a trajectory, yet most uncertainty estimates are computed once, for a final answer.
-We study confidence at the level of individual agent steps. ReAct agents built on Qwen2.5-7B-Instruct and
-Llama-3.1-8B-Instruct answer HotpotQA questions by searching a fixed set of paragraphs, and every step receives an
-automatic correctness label. We ask three questions. (1)~Which signal best detects a wrong step? A linear probe on
-mid-to-late hidden states, read after the action is written, reaches AUROC 0.835 and 0.878, ahead of sampling
-consistency (0.732, 0.773), the visible action text and history (0.745, 0.746), verbalized confidence (0.589,
-0.701), token log-probability (0.556, 0.496) and step index with action type (0.693, 0.686); the advantage comes from
-search steps. Before the step is generated it reaches 0.78--0.80, partly reflecting step position. (2)~Do probes
-trained on single-step QA transfer to agent steps? Only from middle and upper layers: a TriviaQA probe reaches
-0.72--0.73 with a read-out chosen on agent labels and 0.62--0.76 with one chosen on TriviaQA alone. (3)~Are step errors coupled, and does that matter for trajectory
-confidence? A Bayesian model with a previous-error term is preferred under PSIS-LOO in both models (signal ratio
-1.49 and 1.73, $g\approx-0.6$), but only for Llama once question difficulty is modelled. Marginalising the unknown previous error repairs the severe
-underconfidence of multiplied step confidences, but it is not better calibrated than the last step's confidence
-alone and does not improve ranking or hand-off.
+LLM agents fail in the middle of a trajectory, yet most uncertainty estimates are computed once, for a final answer. We
+study confidence in the individual steps of ReAct agents (Qwen2.5-7B, Llama-3.1-8B) that answer HotpotQA questions by
+searching a fixed set of paragraphs. The main claims were developed on 900 questions, pre-registered, and scored once on
+600 held-out questions. A linear probe on hidden states, read once the action is written, detects wrong steps better
+than sampling consistency (AUROC 0.822 against 0.737 for Qwen, 0.878 against 0.769 for Llama) and than the registered
+text baselines. Follow-up checks narrow this claim: a stronger text model with task-specific features matches the probe,
+although combining the two still helps, and much of the lead over sampling comes from detecting repeated searches. What
+a transferred probe detects depends on its source task: one trained on document choice is better at spotting distractor
+retrievals than one trained on answer correctness. Finally, errors at consecutive steps are associated, but modelling
+this does not reliably improve on the last step's confidence.
 \end{abstract}
 
 \section{Introduction}
@@ -60,36 +60,35 @@ question \citep{lin2026uqagents}, and representation-based detectors are known t
 step errors in agents are positively coupled \citep{lin2026uqagents}.
 
 Our contributions are: (i)~an offline agent benchmark with automatic step labels and four step-level signals;
-(ii)~evidence that hidden-state probes detect wrong steps better than output-based signals, step position and the
-visible action text, mainly on retrieval steps, and carry part of this signal before the step is written; (iii)~a layer-dependent picture of probe transfer from single-step QA; and (iv)~a Bayesian model
-comparison, in the style of our earlier work on count time series \citep{shi2026bayesian}, showing that step errors
-are coupled (for Qwen largely through question difficulty), and that marginalising the coupling avoids the underconfidence of multiplied step confidences, although
-it is not consistently better than the last step's confidence alone.
+(ii)~a pre-registered, held-out comparison of hidden-state probes with output-based signals, step position and text
+baselines, with follow-up checks that bound the result; (iii)~a held-out test of which agent errors a transferred probe
+detects, depending on its source task; and (iv)~a Bayesian model comparison, in the style of our earlier work on count
+time series \citep{shi2026bayesian}, which finds no reliable gain from modelling dependence between step errors.
 
 \begin{table*}[t]
 \centering\small
-\caption{Step-level detection on the test split (Qwen: 902 steps, 68.5\% correct; Llama: 1028 steps, 68.2\%
-correct). $\Delta$ = AUROC gap to the action-token probe (point estimate) with 95\% episode-bootstrap CI. Probe
-layers chosen on the training split: Qwen layer 20 of 28 for all read-out points (mean pooling); Llama layer 23 of 32
-(last token) for action tokens and layer 18 for the earlier points. Visible text: step index, action type, query
-repetition, overlap with earlier queries and retrieved titles, argument length, answer seen in an earlier observation.}
+\caption{Step-level detection on the 600 held-out questions (Qwen: 1862 steps, 65.7\% correct; Llama: 2059 steps,
+66.5\% correct): AUROC over all steps with 95\% question-bootstrap CI, and within \texttt{Search} and \texttt{Finish}
+steps. Everything is fitted on the development training split. Probe layers: Qwen 20 of 28 for all read-out points
+(mean pooling for action tokens); Llama 23 of 32 (last token) for action tokens and 18 for the earlier points.}
 \label{tab:rq1}
-\begin{tabular}{@{}lcccc@{}}
+\begin{tabular}{@{}lcccccc@{}}
 \toprule
-& \multicolumn{2}{c}{Qwen2.5-7B} & \multicolumn{2}{c}{Llama-3.1-8B} \\
-\cmidrule(lr){2-3}\cmidrule(l){4-5}
-Signal & AUROC & $\Delta$ [95\% CI] & AUROC & $\Delta$ [95\% CI] \\
+& \multicolumn{3}{c}{Qwen2.5-7B} & \multicolumn{3}{c}{Llama-3.1-8B} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Signal & All steps & Search & Finish & All steps & Search & Finish \\
 \midrule
-Probe: action tokens & \textbf{0.835} & -- & \textbf{0.878} & -- \\
-Probe: before action & 0.788 & $-0.046$ [$-0.072$, $-0.022$] & 0.791 & $-0.087$ [$-0.112$, $-0.063$] \\
-Probe: before step & 0.778 & $-0.056$ [$-0.083$, $-0.031$] & 0.795 & $-0.084$ [$-0.110$, $-0.058$] \\
-Sampling consistency & 0.732 & $-0.102$ [$-0.136$, $-0.067$] & 0.773 & $-0.106$ [$-0.140$, $-0.071$] \\
-Verbalized confidence & 0.589 & $-0.246$ [$-0.298$, $-0.197$] & 0.701 & $-0.177$ [$-0.212$, $-0.143$] \\
-Token log-prob (mean) & 0.556 & $-0.278$ [$-0.322$, $-0.237$] & 0.496 & $-0.382$ [$-0.421$, $-0.343$] \\
+Probe: action tokens & \textbf{0.822} [0.800, 0.842] & \textbf{0.859} & \textbf{0.715} & \textbf{0.878} [0.861, 0.894] & \textbf{0.915} & 0.685 \\
+Probe: before action & 0.788 [0.763, 0.811] & 0.821 & 0.700 & 0.816 [0.791, 0.837] & 0.852 & 0.670 \\
+Probe: before step & 0.767 [0.742, 0.792] & 0.804 & 0.666 & 0.821 [0.797, 0.843] & 0.861 & 0.665 \\
+Sampling consistency & 0.737 [0.714, 0.758] & 0.750 & 0.706 & 0.769 [0.746, 0.792] & 0.791 & \textbf{0.717} \\
+Verbalized confidence & 0.591 [0.561, 0.622] & 0.596 & 0.648 & 0.687 [0.659, 0.713] & 0.692 & 0.619 \\
+Token log-prob (mean) & 0.592 [0.566, 0.618] & 0.588 & 0.681 & 0.525 [0.499, 0.551] & 0.431 & 0.699 \\
 \midrule
-Visible text + history & 0.745 & $-0.090$ [$-0.126$, $-0.056$] & 0.746 & $-0.133$ [$-0.168$, $-0.101$] \\
-Step index & 0.696 & $-0.139$ [$-0.171$, $-0.107$] & 0.675 & $-0.204$ [$-0.236$, $-0.172$] \\
-Step index + action type & 0.693 & $-0.142$ [$-0.178$, $-0.106$] & 0.686 & $-0.193$ [$-0.228$, $-0.160$] \\
+Registered text baseline (TF-IDF) & 0.769 [0.742, 0.794] & 0.814 & 0.627 & 0.796 [0.771, 0.819] & 0.837 & 0.644 \\
+Question-only probe + step index & 0.730 [0.703, 0.756] & 0.790 & 0.594 & 0.770 [0.744, 0.793] & 0.827 & 0.625 \\
+Step index & 0.685 [0.657, 0.710] & 0.743 & 0.511 & 0.713 [0.686, 0.737] & 0.778 & 0.538 \\
+Step index + action type & 0.692 [0.663, 0.719] & 0.743 & 0.511 & 0.727 [0.699, 0.753] & 0.778 & 0.538 \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -98,137 +97,210 @@ Step index + action type & 0.693 & $-0.142$ [$-0.178$, $-0.106$] & 0.686 & $-0.1
 \textbf{Environment.} We use the distractor setting of HotpotQA \citep{yang2018hotpotqa}: each question comes with
 ten paragraphs, two of which are supporting. The agent follows ReAct \citep{yao2023react} with two actions:
 \texttt{Search[q]} returns the best-matching paragraph (exact title match, otherwise BM25), and \texttt{Finish[a]}
-ends the episode. Episodes are capped at six steps. We sample 900 validation questions (600 train, 300 test).
+ends the episode. The prompt lists the ten titles. Episodes are capped at six steps.
+
+\textbf{Data roles.} A development set of 900 validation questions (600 train, 300 test) was used to build and analyse
+the methods. A further 600 questions were drawn once by a fixed hash order, after excluding exact and near duplicates
+of the development and source questions. We call these \emph{held-out}; unless marked as development, all results
+below are on them.
 
 \textbf{Step labels.} A \texttt{Search} is correct if it returns a supporting paragraph not retrieved before; a
 \texttt{Finish} is correct if its token F1 with the gold answer is at least 0.5; unparsable actions are incorrect.
-No judge model is needed. An episode succeeds if its final answer is correct.
+An episode succeeds if its final answer is correct. The labels measure correctness as the
+benchmark defines it: a repeated search can still be useful, and token F1 can misjudge a paraphrase.
 
 \textbf{Signals.} For every step we record: hidden states of eight evenly spaced layers, mean-pooled over the
 action tokens and at the last action token (teacher-forced, i.e.\ once the action is written and before the tool
-runs); the mean and minimum token log-probability of the
-action; sampling consistency, the share of five sampled alternatives ($T=0.7$) whose action is equivalent to the
-greedy one (two searches are equivalent if they return the same paragraph); and verbalized confidence, a 0--100
-rating from the same model in a separate prompt.
+runs); the mean token log-probability of the action; sampling consistency, the share of five sampled alternatives
+($T=0.7$) whose action is equivalent to the greedy one (two searches are equivalent if they return the same
+paragraph); and verbalized confidence, a 0--100 rating from the same model in a separate prompt.
 
 \textbf{Models.} Qwen2.5-7B-Instruct \citep{qwen2024qwen25} and Llama-3.1-8B-Instruct \citep{grattafiori2024llama3},
-both in 4-bit NF4 on a single RTX 4070 Ti, with identical prompts, questions and settings. The Qwen agent takes 3.0
-steps per question (2744 steps), succeeds on 60.7\% of test questions and leaves 4.7\% of test episodes unanswered;
-the Llama agent takes 3.4 steps (3077 steps), succeeds on 70.0\% and leaves 10.3\% unanswered.
+both in 4-bit NF4 on a single RTX 4070 Ti, with identical prompts, questions and settings. On the held-out questions
+the Qwen agent takes 3.1 steps per question, succeeds on 62.5\% and leaves 5.0\% unanswered; the Llama agent takes 3.4
+steps, succeeds on 67.0\% and leaves 10.7\% unanswered.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.68\textwidth]{figures/layers_both.png}
-\vspace{-1.6em}
-\caption{Test AUROC by layer: probes trained on agent steps (action tokens and before the step) and a TriviaQA
-probe applied without agent labels. Pooling as selected for the agent probe of each model.}
+\vspace{-0.6em}
+\caption{AUROC by layer on the 300 development test questions: probes trained on agent steps (action tokens and before
+the step) and a TriviaQA probe applied without agent labels. Pooling as selected for the agent probe of each model.}
 \label{fig:layers}
 \end{figure*}
 
 \section{Methods}
 \textbf{Probes.} A probe is standardisation, PCA to 64 dimensions and logistic regression. Pooling and layer are
 chosen by out-of-fold AUROC on the training split, with folds grouped by question. Output-based signals are mapped to
-probabilities by Platt scaling \citep{platt1999probabilistic} on the training split. Position baselines are
-logistic regressions on the one-hot step index, with or without the action type, fitted on the training split.
-Gaps are full-sample point estimates; confidence intervals are percentiles over 2000 resamples of whole test
-episodes.
+probabilities by Platt scaling \citep{platt1999probabilistic} on the same split. Replaying each recorded trajectory, we
+also read the residual stream at the last token of ``\texttt{Thought $t$:}'' (before the step) and at the last token
+before ``\texttt{Action $t$:}'' (before the action).
 
-\textbf{Earlier read-out points.} Replaying each recorded trajectory, we also read the residual stream at the last
-token of ``\texttt{Thought $t$:}'' (before the step) and at the last token before ``\texttt{Action $t$:}''
-(after the thought, before the action).
+\textbf{Baselines from the visible context.} Three text baselines were registered, all logistic regressions on what
+the agent can see when the action is written: 14 handcrafted features (such as step index, query repetition and overlap
+with retrieved titles), TF-IDF, and sentence embeddings, the last two with the handcrafted features added. The one with
+the best out-of-fold AUROC on the training split, TF-IDF for both models, is the comparator. Two controls are
+step index with action type, and a probe on the state before the first step, which contains only the
+prompt and the question, combined with step index.
 
-\textbf{Transfer.} For RQ2 the model answers 2000 TriviaQA questions \citep{joshi2017triviaqa} closed-book; a probe
-trained on the answer-span states is applied to agent steps without agent labels for its weights, and after Platt
-scaling on 50 agent steps; its read-out is the agent probe's, or the best by five-fold AUROC on TriviaQA.
+\textbf{Transfer and source swap.} A source probe is trained on another task and applied to agent steps. S0 labels
+whether a closed-book TriviaQA answer \citep{joshi2017triviaqa} is correct. S2-QA labels document choice: given a
+2WikiMultihopQA question \citep{ho2020constructing} and ten paragraph titles, the model names the paragraph to read
+next, and the label is whether it is supporting and new. About half of the items are second-hop decisions, which also
+show one supporting paragraph as already read. C1 asks the TriviaQA questions in the ReAct format. Each
+source is balanced to 446 (Qwen) or 693 (Llama) items per class. We score \texttt{Finish} steps ($A_\text{fin}$) and correct searches
+against \emph{distractor} searches, which return a new non-supporting paragraph ($A_\text{dis}$), comparing only steps
+with the same index. The registered quantities are the retrieval gain
+$G=A_\text{dis}(\text{S2-QA})-A_\text{dis}(\text{S0})$, the finish difference
+$C=A_\text{fin}(\text{S2-QA})-A_\text{fin}(\text{S0})$, and $I=G-C$.
 
-\textbf{Coupled step errors.} Let $s_t$ be the out-of-fold probe logit of step $t$, $k_t$ its action type, and
-$e_{t-1}=1-y_{t-1}$ an error at the previous step ($e_0=0$). We compare
+\textbf{Dependent step errors.} Let $s_t$ be the probe logit of step $t$ (out-of-fold in training), $k_t$ its action
+type, and $e_{t-1}=1-y_{t-1}$ an error at the previous step ($e_0=0$). We compare
 \begin{align*}
 \text{M0: } & \operatorname{logit} P(y_t=1) = a_{k_t} + b_{k_t} s_t,\\
 \text{M1: } & \operatorname{logit} P(y_t=1) = a_{k_t} + b_{k_t} s_t + g\, e_{t-1},
 \end{align*}
-with $\mathcal{N}(0,2^2)$ priors, fitted in PyMC \citep{abrilpla2023pymc} and compared by PSIS-LOO
-\citep{vehtari2017practical}. We report the signal ratio $\mathrm{SR}=\Delta\mathrm{ELPD}/\mathrm{SE}$
+with $\mathcal{N}(0,2^2)$ priors, fitted in PyMC \citep{abrilpla2023pymc}, and report PSIS-LOO
+\citep{vehtari2017practical} through the signal ratio $\mathrm{SR}=\Delta\mathrm{ELPD}/\mathrm{SE}$
 \citep{shi2026bayesian}. At test time $y_{t-1}$ is unknown, so M1's trajectory confidence marginalises it with a
-two-state forward recursion, $q_0=1$, $q_t = q_{t-1}\sigma(\eta_t) + (1-q_{t-1})\sigma(\eta_t+g)$, and
-$q_T$ estimates the probability that the final answer is correct. Baselines aggregate M0's step probabilities by
-product, minimum, or the last step only. A hand-off policy passes an episode to a person at the first step whose
-running confidence falls below $\tau$.
+two-state forward recursion, $q_0=1$, $q_t = q_{t-1}\sigma(\eta_t) + (1-q_{t-1})\sigma(\eta_t+g)$, where $\eta_t$ is
+M1's logit without the error term; $q_T$ estimates the probability that the final answer is correct. M0's last-step
+probability targets the same event and is the main baseline; we also report the product and minimum of M0's step
+probabilities.
+
+\textbf{Pre-registration.} Both held-out analyses, with their decision rules, were fixed and hashed before scoring, and
+each was scored once. The source swap was scored first, so the held-out labels had been used for that analysis before
+the RQ1 and RQ3 analysis was registered; no agent-trained probe, baseline or trajectory metric had been computed on
+them. A claim counts as confirmed only if it holds in both models. The follow-up checks in
+Table~\ref{tab:strong} and on repeated searches were designed after these results were known; they were fixed before
+being run on the held-out questions, run once, and are exploratory. Intervals are percentiles over 2000 resamples of
+whole questions.
 
 \section{Results}
-
-
-\textbf{RQ1: hidden states detect wrong steps best.} In both models the action-token probe outperforms every
-output-based signal by at least 0.10 AUROC (Table~\ref{tab:rq1}), and is well calibrated (ECE 0.032 and 0.026). The
-advantage comes from \texttt{Search} steps (Qwen 0.871 versus 0.751 for consistency; Llama 0.916 versus 0.803); on
-\texttt{Finish} steps the probe is level with consistency (0.739 versus 0.699, gap CI [$-0.026$, 0.105]; 0.676
-versus 0.692, CI [$-0.098$, 0.066]). As the probe reads the state after the action is written, we also fit a
-baseline on what the agent can see. It is level with consistency (0.745, 0.746), and the probe exceeds it by 0.090
-and 0.133 (0.082 and 0.115 on searches). On first searches, where nothing can be repeated, the probe still reaches
-0.806 and 0.845 against 0.676 and 0.753 for consistency. Verbalized
-confidence is compressed: 46\% (Qwen) and 51\% (Llama) of steps are rated 80. Token log-probability is weak
-overall, and for Llama's searches it ranks in the wrong direction (AUROC 0.378). Detection peaks about two-thirds of the way
-up the network and declines slightly towards the output layer (Fig.~\ref{fig:layers}). Most of the signal is present
-before the step is generated: a probe on the state before ``\texttt{Thought $t$:}'' reaches 0.778 and 0.795 from a
-single forward pass. This beats five-sample consistency for Qwen (+0.046, CI [0.004, 0.088]) and matches it for
-Llama (+0.022, CI [$-0.023$, 0.060]). The ranking is unchanged under a lenient label that does not penalise repeated
-searches (probe versus consistency: 0.774 versus 0.692; 0.799 versus 0.732).
-
-\textbf{Controlling for step position.} Later searches are more often repeats, so position alone predicts errors
-(Table~\ref{tab:rq1}). The action-token probe beats step index and action type by 0.142 (CI
-[0.106, 0.178]) and 0.193 (CI [0.160, 0.228]), adding position to the probe changes AUROC by at most 0.002, and
-within each step index the probe keeps AUROC 0.77--0.85 (Qwen) and 0.81--0.89 (Llama). Before the action is known,
-the fair baseline is step index alone; the pre-step probe adds 0.079 (CI [0.055, 0.103]) and 0.116 (CI [0.090,
-0.140]) to it. Within a step index, however, the pre-step probe is roughly level with consistency (Qwen 0.66--0.72
-versus 0.68--0.74; Llama 0.71--0.81 versus 0.64--0.77), and on late searches ($t\ge3$, 49--115 steps each) it is
-close to chance (0.50--0.64). Part of its overall advantage over consistency is therefore positional.
-
-\textbf{Steps within the same question.} Pooled AUROC mostly compares steps from different questions, so it may
-partly reflect question difficulty \citep{esfandyari2026disentangling}. We therefore also pool, over test questions,
-only the pairs of one correct and one wrong step from the same trajectory (Qwen: 134 of 300 questions have both
-labels, 368 pairs; Llama: 137, 502 pairs; CIs resample questions). Probe AUROC falls by 0.07 and 0.09, but stays
-above consistency and above step index (gap $+0.065$, CI [0.003, 0.125], and $+0.191$, CI [0.138, 0.245]), and keeps
-0.74--0.80 after its logit is residualised on step index and action type by least squares on the training split
-(Table~\ref{tab:within}). Weighting questions equally instead of pooling pairs gives 0.789 and 0.780 against 0.697
-and 0.686 for consistency (gap CI [0.043, 0.141]; [0.046, 0.143]). This compares different steps within one run, not repeated runs of the
-same question; that comparison would need new runs.
+\textbf{RQ1: the probe beats output-based signals, mainly on searches.} All three primary claims are confirmed in both
+models (Table~\ref{tab:confirm}): the action-token probe beats sampling consistency and the registered text baseline,
+and the pre-step probe beats step index. Its Brier score is also lower (0.157 and
+0.128, against 0.188 and 0.176 for consistency and 0.167 and 0.148 for the text baseline). Its advantage over
+consistency comes from \texttt{Search} steps ($+0.109$, $+0.124$); on \texttt{Finish} steps the two cannot be separated
+($+0.009$, CI [$-0.034$, 0.055]; $-0.032$, CI [$-0.081$, 0.014]). On development data, detection
+peaks about two-thirds of the way up the network (Fig.~\ref{fig:layers}).
 
 \begin{table}[t]
-\centering\small
-\caption{Within-question AUROC (test): correct/wrong step pairs from one trajectory, 95\% question-bootstrap CI.
-Residualised: probe logit minus a least-squares fit on step index and action type.}
-\label{tab:within}
-\footnotesize\setlength{\tabcolsep}{3pt}
+\centering
+\caption{Registered AUROC gaps on the held-out questions. Primary claims: 98.3\% CIs (Bonferroni over three);
+secondary: 95\%. All hold in both models.}
+\label{tab:confirm}
+\footnotesize\setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{@{}lcc@{}}
 \toprule
-Signal & Qwen2.5-7B & Llama-3.1-8B \\
+Gap & Qwen2.5-7B & Llama-3.1-8B \\
 \midrule
-Probe: action tokens & 0.764 [0.704, 0.821] & 0.793 [0.748, 0.837] \\
-\quad residualised & 0.736 [0.679, 0.793] & 0.795 [0.752, 0.838] \\
-\quad \texttt{Search} only & 0.751 [0.661, 0.835] & 0.822 [0.774, 0.866] \\
-Consistency & 0.700 [0.642, 0.752] & 0.655 [0.590, 0.717] \\
-Step index ($-t$) & 0.698 [0.622, 0.773] & 0.602 [0.533, 0.665] \\
+\multicolumn{3}{@{}l}{\emph{Primary}} \\
+Probe $-$ consistency & .085 [.053, .119] & .109 [.083, .136] \\
+Probe $-$ text baseline & .053 [.028, .080] & .082 [.059, .108] \\
+Pre-step $-$ step index & .083 [.058, .107] & .108 [.086, .130] \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Secondary}} \\
+Probe $-$ consistency & & \\
+\quad Search steps & .109 [.077, .140] & .124 [.101, .148] \\
+\quad all steps, same question & .066 [.018, .114] & .092 [.051, .131] \\
+Probe $-$ index + type & .130 [.107, .155] & .151 [.128, .175] \\
+Pre-step $-$ question + index & .037 [.019, .055] & .050 [.035, .067] \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-
-
-\textbf{RQ2: transfer happens only from middle layers up.} A probe trained on closed-book TriviaQA answers (52\%
-and 65\% correct) transfers to agent steps only above a model-specific depth (Fig.~\ref{fig:layers}). For Qwen it is
-near chance up to layer 16 (AUROC 0.47--0.57) and reaches 0.717 at layer 20; for Llama the rise comes earlier,
-staying at 0.73--0.76 from layer 14 to 27, with 0.727 at the selected layer. These read-outs were chosen on agent
-training labels; choosing them on TriviaQA alone (last token, layers 20 and 14) gives 0.623 and 0.762. Raw
-probabilities are badly calibrated (ECE 0.471 and 0.248); Platt scaling on 50 agent steps reduces this (mean ECE
-0.093 and 0.122, SD 0.031 and 0.034 over 20 draws of the 50 steps) without changing the ranking. For Qwen this matches an in-domain probe trained on the
-same 50 steps (AUROC 0.731, SD 0.043); for Llama the small in-domain probe is better (0.779, SD 0.031). Transfer is
-therefore partial and depends on the read-out, rather than absent as reported for broad hallucination detectors
-\citep{dubanowska2025representation}.
+\textbf{How much is already in the text?} Hidden states are computed from the visible context, so a text model might recover the same information. We built a stronger baseline on development data, adding features
+that match the query to the listed titles and to paragraphs already read, and boosted trees. On the held-out questions
+it matches the probe (Table~\ref{tab:strong}). The lead over text in Table~\ref{tab:confirm} therefore holds for the
+registered baselines only. The two are complementary: adding the probe to the text model helps in both models. Adding
+sampling consistency helps about as much, at the price of five extra generations per step, and for Qwen its estimate is
+higher. The probe needs labelled training steps, but no sampling or hand-made features.
 
 \begin{table}[t]
+\centering
+\caption{Exploratory: a stronger text baseline (T), chosen and fitted on the development training split and scored on
+the 600 held-out questions. Gaps with 95\% CIs.}
+\label{tab:strong}
+\footnotesize\setlength{\tabcolsep}{1pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+& Qwen2.5-7B & Llama-3.1-8B \\
+\midrule
+Stronger text (T) & .825 & .873 \\
+Probe: action tokens & .822 & .878 \\
+T + probe & .843 & .900 \\
+T + consistency & .854 & .896 \\
+\midrule
+Probe $-$ T & $-$.003 [$-$.022, .017] & .005 [$-$.011, .022] \\
+(T+cons.) $-$ T & .029 [.019, .040] & .023 [.015, .032] \\
+(T+probe) $-$ T & .018 [.009, .029] & .027 [.017, .038] \\
+(T+probe) $-$ (T+cons.) & $-$.011 [$-$.021, .000] & .004 [$-$.004, .013] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Position and question difficulty.} Later searches are more often repeats, so position alone predicts
+errors, and pooled AUROC may partly reflect question difficulty \citep{esfandyari2026disentangling}. The probe beats
+step index with action type by 0.130 and 0.151 and is above consistency at every step index. Comparing only correct and
+wrong steps of the same trajectory (274 and 266 questions with both), it reaches 0.749 and 0.808 against 0.683 and 0.716
+for consistency. The signal before the step is written also goes beyond the question and the position
+(Table~\ref{tab:confirm}, last row), although at the first three step indices the pre-step probe is not consistently
+better than consistency.
+
+\textbf{Repeated searches.} A repeated search counts as wrong. If a repeat of a supporting paragraph counts as correct
+instead (132 and 183 steps), the gap between the probe and consistency falls from 0.085 and 0.109 to 0.027 (CI
+[$-0.002$, 0.058]) and 0.035 (CI [0.008, 0.062]). This probe was trained to flag repeats, but refitting it with the new
+labels recovers little: 0.035 (CI [0.003, 0.068]) and 0.045 (CI [0.017, 0.072]). Among searches that return a paragraph not read before, the probe leads by
+0.024 (CI [$-0.020$, 0.067]) for Qwen and 0.078 (CI [0.050, 0.108]) for Llama. For Qwen, much of the advantage over sampling is thus the detection of repeats; for Llama it also separates distractors.
+
+\begin{table*}[t]
 \centering\small
-\caption{Trajectory confidence on finished test episodes (Qwen: 286, 63.6\% correct; Llama: 269, 78.1\% correct).
-ECE: ten equal-width bins.}
+\caption{Source swap on the 600 held-out questions: same-step AUROC averaged over eight upper-layer read-outs (four
+layers, two poolings), and the registered differences with 95\% CIs. S0: TriviaQA answers; C1: the same in ReAct
+format; S2-QA: document choice.}
+\label{tab:swap}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+& \multicolumn{3}{c}{Distractor searches, $A_\text{dis}$} & \multicolumn{3}{c}{Final answers, $A_\text{fin}$} & & & \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+& S0 & C1 & S2-QA & S0 & C1 & S2-QA & Retrieval gain $G$ & Finish difference $C$ & $I=G-C$ \\
+\midrule
+Qwen & .554 & .606 & \textbf{.681} & .633 & \textbf{.641} & .615 & .127 [.094, .158] & $-$.018 [$-$.055, .018] & .145 [.101, .192] \\
+Llama & .663 & .645 & \textbf{.728} & \textbf{.687} & .681 & .636 & .066 [.038, .094] & $-$.051 [$-$.086, $-$.017] & .117 [.070, .162] \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\textbf{RQ2: what transfers depends on the source task.} A probe trained on TriviaQA answers, with its read-out also
+chosen on TriviaQA, reaches AUROC 0.620 and 0.745 on agent steps without any agent labels. A probe trained on only 50 agent steps ranks better (0.718 and 0.785 on average). On development data, transfer appears only from
+the middle layers up (Fig.~\ref{fig:layers}).
+
+The source swap asks which errors are covered (Table~\ref{tab:swap}). Training on document choice instead of answer
+correctness improves the detection of distractor retrievals in both models. On final answers the difference is
+inconclusive for Qwen and a loss for Llama, so we claim the retrieval gain only. The ReAct format alone (C1 $-$ S0) has no
+consistent effect on distractors (0.052, CI [0.025, 0.080]; $-0.017$, CI [$-0.053$, 0.017]). The sources also differ in
+questions and input, so this is an effect of the source task, not of the label alone.
+
+The result concerns the mean AUROC over a fixed set of upper-layer read-outs, a rule adopted after seeing development
+data and before held-out collection. Taken one by one, the gain is positive in 7 of these 8 read-outs for Qwen and in all
+8 for Llama; they are correlated, so this is descriptive. Our first rule, one read-out per source chosen by source validation AUROC, is fragile: it gives 0.065 (CI [0.001, 0.128]) for Qwen and $-0.033$ (CI [$-0.077$, 0.015]) for Llama,
+where it picks layer 14, outside the fixed set
+and already negative on development data.
+
+\textbf{RQ3: modelling dependence adds little over the last step.} Fitted on the held-out steps, M1 gives
+$g=-0.58$ $[-0.82,-0.33]$ for Qwen and $-0.47$ $[-0.72,-0.22]$ for Llama (90\% intervals): after an error, the odds that
+the next step is correct are about 0.56 and 0.63 times as high, given the probe signal. PSIS-LOO mildly favours M1 (SR
+1.55 and 1.14). This is an association, not evidence that one error causes the next; on development data, adding a question random intercept removed the LOO preference for Qwen (SR $-0.87$) but not for Llama
+(1.32). On new trajectories, where the previous label is unknown, the forward recursion is not reliably better than the
+last step (Table~\ref{tab:rq3}; AUROC gap $+0.008$, CI [$-0.003$, 0.019]; $+0.010$, CI [$-0.003$, 0.024]), and the
+calibration gaps also include zero. The product is badly underconfident, since agents often
+recover from a wasted search.
+
+\begin{table}[t]
+\centering
+\caption{Trajectory confidence on finished held-out episodes (570 and 536; 65.8\% and 75.0\% correct). M0 and M1 are fitted on the development training split. ECE: ten bins.}
 \label{tab:rq3}
 \footnotesize\setlength{\tabcolsep}{2.6pt}
 \begin{tabular}{@{}lcccccc@{}}
@@ -237,64 +309,29 @@ ECE: ten equal-width bins.}
 \cmidrule(lr){2-4}\cmidrule(l){5-7}
 Aggregation & AUROC & ECE & Brier & AUROC & ECE & Brier \\
 \midrule
-M1 forward & 0.735 & \textbf{0.027} & 0.193 & 0.682 & 0.104 & \textbf{0.170} \\
-M0 last step & 0.739 & 0.057 & \textbf{0.192} & 0.676 & \textbf{0.096} & \textbf{0.170} \\
-M0 minimum & 0.702 & 0.082 & 0.212 & 0.659 & 0.206 & 0.230 \\
-M0 product & 0.664 & 0.200 & 0.260 & 0.642 & 0.326 & 0.299 \\
+M1 forward & 0.723 & 0.043 & 0.190 & 0.696 & 0.068 & 0.173 \\
+M0 last step & 0.715 & 0.031 & 0.191 & 0.685 & 0.065 & 0.173 \\
+M0 minimum & 0.692 & 0.093 & 0.215 & 0.692 & 0.167 & 0.213 \\
+M0 product & 0.660 & 0.229 & 0.272 & 0.683 & 0.287 & 0.273 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{RQ3: error coupling is partly question difficulty and adds little over the last step.} M1 is preferred to M0 in both models
-(Qwen: $\Delta$ELPD $=5.58$, SE $=3.75$, SR $=1.49$, all Pareto $k<0.16$; Llama: $\Delta$ELPD $=7.22$, SE $=4.17$,
-SR $=1.73$, maximum Pareto $k=0.76$, above the 0.7 reliability threshold, so the Llama comparison needs caution). The coupling coefficients agree closely:
-$g=-0.58$ $[-0.84,-0.33]$ and $g=-0.62$ $[-0.87,-0.37]$ (90\% intervals). After an error, the odds that the next step
-is correct fall to about 0.55 of their value, even given the probe signal. This LOO keeps the previous label as a
-covariate, so it measures a conditional association; Table~\ref{tab:rq3} tests new questions with unknown history.
-Hard questions could also cause runs of errors. With a question random intercept, $g$ is $-0.44$ $[-0.76,-0.10]$
-for Qwen and $-0.59$ $[-0.85,-0.33]$ for Llama, but PSIS-LOO then prefers M1 only for Llama (SR $-0.87$ and 1.32;
-$-1.34$ and 1.13 after adding step index and a repeated-query indicator). Coupling thus holds for Llama, while for
-Qwen it is largely explained by question difficulty. Multiplying step confidences badly underestimates success (mean confidence 0.44 and 0.45 versus 63.6\%
-and 78.1\% observed), because a wasted search is often recovered. The forward recursion removes most of this error
-(ECE 0.027 versus 0.200 for the product, gap CI [0.082, 0.186]; 0.104 versus 0.326, CI [0.189, 0.244];
-Table~\ref{tab:rq3}). Its calibration, however, does not differ significantly from the last step alone (ECE gap
-last $-$ forward 0.030, CI [$-0.030$, 0.055]; $-0.008$, CI [$-0.024$, 0.033]; Brier scores within 0.002), and in
-neither model does it rank episodes better than the last step (AUROC gap $-0.004$, CI [$-0.017$, 0.009]; $+0.006$, CI [$-0.015$, 0.028]). The hand-off
-curve of M1 lies at or above that of M0's running product (Fig.~\ref{fig:handoff}), but the difference in area under
-the risk--coverage curve is not significant (0.019, CI [$-0.003$, 0.041]; 0.005, CI [$-0.010$, 0.020]). The same
-first-drop rule on M0's current-step probability matches M1 ($-0.001$, CI [$-0.005$, 0.003]; $-0.001$, CI
-[$-0.004$, 0.001]), so the gap comes from the aggregation rule, not the history term.
-Hand-offs typically occur at steps 2--3.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{figures/handoff_both.png}
-\vspace{-1.2em}
-\caption{Hand-off on finished test episodes (286 and 269 of 300; unfinished ones all fail) at the first step whose
-running quantity falls below $\tau$. Bands: 95\% episode bootstrap; points keeping under 10\% are omitted.}
-\label{fig:handoff}
-\end{figure}
-
 \section{Discussion and Limitations}
-Internal states carry information about step correctness that output-based signals, step position and the visible
-action text miss. Some
-of it is available before the agent acts, beyond what step position gives, which suggests that cheap pre-emptive
-hand-off is feasible; within a step index, however, the pre-step probe is only level with sampling consistency. The two models differ in how well they
-verbalize confidence and in how many steps they take, yet the probe advantage, the layer profile and the sign of the
-error coupling are shared. The layer profile, peaking about two-thirds of the way up and shared across
-read-out points and, for transfer, across tasks, suggests a reusable representation of ``this is going well'' that
-deserves mechanistic study. The probe's advantage is concentrated on retrieval steps; judging a final answer
-remains as hard for the probe as for sampling.
+A linear read-out of an agent's own hidden states detects wrong steps better than sampling, and part of the signal is
+present before the step is written. Three findings bound this claim. A text model with features designed for the task does as well. Much of the lead over sampling comes from repeated
+searches, and on final answers there is no clear lead. And a probe trained
+elsewhere is not a generic ``something is wrong'' detector: which errors it covers depends on its source task.
 
-The study has clear limits. It uses one task, one seed and two 7--8B models in 4-bit precision. Each test split has
-fewer than 300 finished trajectories, so differences between hand-off policies are within noise. Trajectory-level
-results use finished episodes only; the excluded unfinished episodes (4.7\% and 10.3\% of the test split) are all
-failures, so kept accuracy in the hand-off curves is optimistic. Step labels are automatic and
-conservative. Features are extracted from recorded trajectories; we have not yet triggered hand-offs online.
-Future work: online intervention with pre-step probes, longer-horizon environments, and trajectory-level
-calibration with guarantees under history dependence.
+The study has clear limits. It uses one task, one seed and two 7--8B models in 4-bit precision, and the agent sees the
+candidate titles, which is easier than open retrieval and favours title-based text features. Step labels are automatic
+and have not been audited by hand. We have not triggered hand-offs online.
 
-\textbf{Reproducibility.} Code, configuration and per-step results are available at \url{https://github.com/JIASHU-S/agent-step-confidence}.
+Ongoing work moves to retrieval from a large paragraph pool without listed titles, with three multi-hop datasets, a
+third model, matched source tasks, and strong text baselines fixed before scoring.
+
+\textbf{Reproducibility.} Code, protocols, configuration and analysis results are available at
+\url{https://github.com/JIASHU-S/agent-step-confidence}.
 
 \footnotesize
 \setlength{\bibsep}{0pt plus 0.3pt}

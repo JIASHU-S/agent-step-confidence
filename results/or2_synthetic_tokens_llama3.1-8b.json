@@ -1,0 +1,26 @@
+{
+  "synthetic": true,
+  "model": "llama3.1-8b",
+  "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+  "torch": "2.6.0+cu124",
+  "transformers": "4.57.6",
+  "tokenizer_sha256": "79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4",
+  "tokens": {
+    "joined_prefix_changes": [
+      "\"Atlas\"",
+      "-20",
+      "(test)",
+      "pine",
+      "/alpha"
+    ],
+    "converted_greedy_boundaries": [
+      "\"Atlas\"",
+      "-20",
+      "(test)",
+      "pine",
+      "/alpha"
+    ],
+    "aligned_cases": 26,
+    "siblings": 6
+  }
+}

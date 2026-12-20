@@ -1,0 +1,15 @@
+{
+  "archive_sha256": "4a72272d9ec3cd2b0b03ba7f92f4152d944e8f4c12ccac0f4c7f20b89b92c87e",
+  "placeholder_rejected": [
+    "scripts/39_or2_pilot.py collect",
+    "scripts/39_or2_pilot.py fit",
+    "scripts/39_or2_pilot.py review",
+    "scripts/41_or2_confirm.py b1-pilot",
+    "scripts/41_or2_confirm.py predict",
+    "scripts/41_or2_confirm.py c1",
+    "scripts/41_or2_confirm.py score",
+    "scripts/42_or2_freeze.py --registration",
+    "scripts/43_or2_collect_test.py --freeze"
+  ],
+  "outputs_created": false
+}
